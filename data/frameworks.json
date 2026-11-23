@@ -479,7 +479,7 @@
     "description": "Server‑side Java UI framework generating modern web components.",
     "initial_release_year": 2002,
     "current_status": "active",
-    "latest_stable_version": "25.3.7",
+    "latest_stable_version": "25.3.8",
     "website_or_repo": "https://vaadin.com",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -496,7 +496,7 @@
     ],
     "logo_url": "./assets/images/tech/vaadin.png",
     "github_repo": "vaadin/flow",
-    "version_updated_at": "2026-11-09"
+    "version_updated_at": "2026-11-23"
   },
   {
     "slug": "apache-sling",
@@ -1549,7 +1549,7 @@
     "description": "Write once, deploy native mobile apps with Java.",
     "initial_release_year": 2013,
     "current_status": "active",
-    "latest_stable_version": "7.0.282",
+    "latest_stable_version": "7.0.283",
     "website_or_repo": "https://www.codenameone.com",
     "license": "GPL-2.0-with-classpath-exception",
     "notable_use_cases": [
@@ -1562,7 +1562,7 @@
     ],
     "logo_url": "./assets/images/placeholder.png",
     "github_repo": "codenameone/CodenameOne",
-    "version_updated_at": "2026-11-16"
+    "version_updated_at": "2026-11-23"
   },
   {
     "slug": "robovm",
@@ -1845,7 +1845,7 @@
     "description": "Flexible build system with Groovy/Kotlin DSL and incremental execution.",
     "initial_release_year": 2007,
     "current_status": "active",
-    "latest_stable_version": "9.9.1",
+    "latest_stable_version": "9.9.2",
     "website_or_repo": "https://gradle.org",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -1861,7 +1861,7 @@
     ],
     "logo_url": "./assets/images/tech/gradle.svg",
     "github_repo": "gradle/gradle",
-    "version_updated_at": "2026-11-16"
+    "version_updated_at": "2026-11-23"
   },
   {
     "slug": "apache-ant",
@@ -1893,7 +1893,7 @@
     "description": "Interactive Scala/Java build tool with fast incremental compiler.",
     "initial_release_year": 2008,
     "current_status": "active",
-    "latest_stable_version": "2.1.0",
+    "latest_stable_version": "2.1.1",
     "website_or_repo": "https://www.scala-sbt.org",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -1908,7 +1908,7 @@
     ],
     "logo_url": "./assets/images/tech/sbt.svg",
     "github_repo": "sbt/sbt",
-    "version_updated_at": "2026-11-16"
+    "version_updated_at": "2026-11-23"
   },
   {
     "slug": "bazel",
@@ -1917,7 +1917,7 @@
     "description": "Google’s fast, reproducible multi‑language build system.",
     "initial_release_year": 2015,
     "current_status": "active",
-    "latest_stable_version": "9.3.2",
+    "latest_stable_version": "9.3.3",
     "website_or_repo": "https://bazel.build",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -1932,7 +1932,7 @@
     ],
     "logo_url": "./assets/images/tech/bazel.svg",
     "github_repo": "bazelbuild/bazel",
-    "version_updated_at": "2026-11-09"
+    "version_updated_at": "2026-11-23"
   },
   {
     "slug": "buck",
@@ -1941,7 +1941,7 @@
     "description": "Meta’s opinionated build tool focused on caching and parallelism.",
     "initial_release_year": 2013,
     "current_status": "maintenance-only",
-    "latest_stable_version": "2025.07.15",
+    "latest_stable_version": "0.3.7",
     "website_or_repo": "https://buck.build",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -1954,7 +1954,8 @@
       "build"
     ],
     "logo_url": "./assets/images/placeholder.png",
-    "github_repo": "facebook/buck2"
+    "github_repo": "facebook/buck2",
+    "version_updated_at": "2026-11-23"
   },
   {
     "slug": "pants",
@@ -2751,7 +2752,7 @@
     "description": "Apple's modern compiled language replacing Objective-C for iOS, macOS, and other Apple platforms. Also runs on Linux for server-side use.",
     "initial_release_year": 2014,
     "current_status": "active",
-    "latest_stable_version": "6.4.2-RELEASE",
+    "latest_stable_version": "6.4.3-RELEASE",
     "website_or_repo": "https://swift.org",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -2767,7 +2768,7 @@
     ],
     "logo_url": "./assets/images/tech/swift.svg",
     "github_repo": "swiftlang/swift",
-    "version_updated_at": "2026-11-02"
+    "version_updated_at": "2026-11-23"
   },
   {
     "slug": "csharp",
@@ -2803,7 +2804,7 @@
     "description": "Dynamic, expressive language optimised for developer happiness. Powers Ruby on Rails and a rich ecosystem of gems. Widely used in startups and web development.",
     "initial_release_year": 1995,
     "current_status": "active",
-    "latest_stable_version": "4.0.9",
+    "latest_stable_version": "4.0.10",
     "website_or_repo": "https://www.ruby-lang.org",
     "license": "Ruby / BSD-2-Clause",
     "notable_use_cases": [
@@ -2821,7 +2822,7 @@
     ],
     "logo_url": "./assets/images/tech/ruby.svg",
     "github_repo": "ruby/ruby",
-    "version_updated_at": "2026-10-26"
+    "version_updated_at": "2026-11-23"
   },
   {
     "slug": "php",
@@ -2830,7 +2831,7 @@
     "description": "Server-side scripting language that powers a large share of the web, including WordPress. Modern PHP 8.x has strong typing, JIT compilation, and fibers.",
     "initial_release_year": 1994,
     "current_status": "active",
-    "latest_stable_version": "8.5.12",
+    "latest_stable_version": "8.6.0",
     "website_or_repo": "https://www.php.net",
     "license": "PHP-3.01",
     "notable_use_cases": [
@@ -2848,7 +2849,7 @@
     ],
     "logo_url": "./assets/images/tech/php.svg",
     "github_repo": "php/php-src",
-    "version_updated_at": "2026-10-26"
+    "version_updated_at": "2026-11-23"
   },
   {
     "slug": "dart",
@@ -3048,7 +3049,7 @@
     "description": "Modern, async Python web framework for building APIs with automatic OpenAPI docs. Leverages type hints for validation and serialisation via Pydantic.",
     "initial_release_year": 2018,
     "current_status": "active",
-    "latest_stable_version": "0.163.1",
+    "latest_stable_version": "0.165.0",
     "website_or_repo": "https://fastapi.tiangolo.com",
     "license": "MIT",
     "notable_use_cases": [
@@ -3071,7 +3072,7 @@
     "logo_url": "./assets/images/tech/fastapi.svg",
     "github_repo": "fastapi/fastapi",
     "pypi_package": "fastapi",
-    "version_updated_at": "2026-11-16"
+    "version_updated_at": "2026-11-23"
   },
   {
     "slug": "starlette",
@@ -3170,7 +3171,7 @@
     "description": "Progressive Node.js framework for building efficient, scalable server-side applications. Uses TypeScript, Angular-style decorators, and a modular architecture.",
     "initial_release_year": 2017,
     "current_status": "active",
-    "latest_stable_version": "12.5.0",
+    "latest_stable_version": "12.6.0",
     "website_or_repo": "https://nestjs.com",
     "license": "MIT",
     "notable_use_cases": [
@@ -3192,7 +3193,7 @@
     "logo_url": "./assets/images/tech/nestjs.svg",
     "github_repo": "nestjs/nest",
     "npm_package": "@nestjs/core",
-    "version_updated_at": "2026-11-16"
+    "version_updated_at": "2026-11-23"
   },
   {
     "slug": "nextjs",
@@ -3264,7 +3265,7 @@
     "description": "Full-stack framework for Svelte with file-based routing, SSR, and adapter-based deployment. Zero-cost reactivity via compiled components.",
     "initial_release_year": 2021,
     "current_status": "active",
-    "latest_stable_version": "3.2.0",
+    "latest_stable_version": "3.4.0",
     "website_or_repo": "https://kit.svelte.dev",
     "license": "MIT",
     "notable_use_cases": [
@@ -3286,7 +3287,7 @@
     "logo_url": "./assets/images/tech/sveltekit.svg",
     "github_repo": "sveltejs/kit",
     "npm_package": "@sveltejs/kit",
-    "version_updated_at": "2026-11-16"
+    "version_updated_at": "2026-11-23"
   },
   {
     "slug": "astro",
@@ -3295,7 +3296,7 @@
     "description": "Content-focused web framework that ships zero JS by default. Islands architecture allows embedding any UI framework (React, Vue, Svelte) selectively.",
     "initial_release_year": 2021,
     "current_status": "active",
-    "latest_stable_version": "7.4.12",
+    "latest_stable_version": "7.4.13",
     "website_or_repo": "https://astro.build",
     "license": "MIT",
     "notable_use_cases": [
@@ -3317,7 +3318,7 @@
     "logo_url": "./assets/images/tech/astro.svg",
     "github_repo": "withastro/astro",
     "npm_package": "astro",
-    "version_updated_at": "2026-11-16"
+    "version_updated_at": "2026-11-23"
   },
   {
     "slug": "remix",
@@ -3386,7 +3387,7 @@
     "description": "Elegant PHP web framework with expressive syntax. Includes Eloquent ORM, Blade templating, queues, broadcasting, and a rich ecosystem.",
     "initial_release_year": 2011,
     "current_status": "active",
-    "latest_stable_version": "13.42.0",
+    "latest_stable_version": "13.43.0",
     "website_or_repo": "https://laravel.com",
     "license": "MIT",
     "notable_use_cases": [
@@ -3406,7 +3407,7 @@
     ],
     "logo_url": "./assets/images/tech/laravel.svg",
     "github_repo": "laravel/framework",
-    "version_updated_at": "2026-11-16"
+    "version_updated_at": "2026-11-23"
   },
   {
     "slug": "aspnet-core",
@@ -3502,7 +3503,7 @@
     "description": "High-performance, minimalist Go web framework with a focus on clean API design and extensibility. Includes built-in middleware, data binding, and validation.",
     "initial_release_year": 2015,
     "current_status": "active",
-    "latest_stable_version": "5.4.6",
+    "latest_stable_version": "5.4.7",
     "website_or_repo": "https://echo.labstack.com",
     "license": "MIT",
     "notable_use_cases": [
@@ -3521,7 +3522,7 @@
     ],
     "logo_url": "./assets/images/tech/echo.svg",
     "github_repo": "labstack/echo",
-    "version_updated_at": "2026-11-16"
+    "version_updated_at": "2026-11-23"
   },
   {
     "slug": "docker",
@@ -3678,7 +3679,7 @@
     "description": "Self-hosted, open-source CI/CD automation server. Thousands of plugins cover build, test, and deployment pipelines.",
     "initial_release_year": 2011,
     "current_status": "active",
-    "latest_stable_version": "2.590",
+    "latest_stable_version": "2.591",
     "website_or_repo": "https://www.jenkins.io",
     "license": "MIT",
     "notable_use_cases": [
@@ -3698,7 +3699,7 @@
     ],
     "logo_url": "./assets/images/tech/jenkins.svg",
     "github_repo": "jenkinsci/jenkins",
-    "version_updated_at": "2026-11-16"
+    "version_updated_at": "2026-11-23"
   },
   {
     "slug": "github-actions",
@@ -3736,7 +3737,7 @@
     "description": "Declarative GitOps continuous delivery tool for Kubernetes. Syncs application state from Git repositories to clusters automatically.",
     "initial_release_year": 2018,
     "current_status": "active",
-    "latest_stable_version": "3.6.1",
+    "latest_stable_version": "3.6.2",
     "website_or_repo": "https://argo-cd.readthedocs.io",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -3757,7 +3758,7 @@
     ],
     "logo_url": "./assets/images/tech/argocd.svg",
     "github_repo": "argoproj/argo-cd",
-    "version_updated_at": "2026-11-09"
+    "version_updated_at": "2026-11-23"
   },
   {
     "slug": "tensorflow",
@@ -3892,7 +3893,7 @@
     "description": "Library of pre-trained transformer models for NLP, vision, and audio. Hub hosts 500k+ models. The standard API for working with LLMs and foundation models.",
     "initial_release_year": 2018,
     "current_status": "active",
-    "latest_stable_version": "5.23.0",
+    "latest_stable_version": "5.24.0",
     "website_or_repo": "https://huggingface.co/docs/transformers",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -3915,7 +3916,7 @@
     "logo_url": "./assets/images/tech/hugging-face-transformers.svg",
     "github_repo": "huggingface/transformers",
     "pypi_package": "transformers",
-    "version_updated_at": "2026-11-16"
+    "version_updated_at": "2026-11-23"
   },
   {
     "slug": "langchain",
@@ -3924,7 +3925,7 @@
     "description": "Framework for building applications powered by large language models. Provides chains, agents, retrieval-augmented generation (RAG), and tool-calling abstractions.",
     "initial_release_year": 2022,
     "current_status": "active",
-    "latest_stable_version": "1.5.0",
+    "latest_stable_version": "1.5.2",
     "website_or_repo": "https://www.langchain.com",
     "license": "MIT",
     "notable_use_cases": [
@@ -3946,7 +3947,7 @@
     "logo_url": "./assets/images/tech/langchain.svg",
     "github_repo": "langchain-ai/langchain",
     "pypi_package": "langchain",
-    "version_updated_at": "2026-11-16"
+    "version_updated_at": "2026-11-23"
   },
   {
     "slug": "opencv",
@@ -3955,7 +3956,7 @@
     "description": "Open-source computer vision and image processing library. Covers classical CV algorithms and DNN inference. Available in C++ and Python.",
     "initial_release_year": 1999,
     "current_status": "active",
-    "latest_stable_version": "5.0.0.93",
+    "latest_stable_version": "5.1.0.95",
     "website_or_repo": "https://opencv.org",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -3978,7 +3979,7 @@
     "logo_url": "./assets/images/tech/opencv.svg",
     "github_repo": "opencv/opencv",
     "pypi_package": "opencv-python",
-    "version_updated_at": "2026-07-06"
+    "version_updated_at": "2026-11-23"
   },
   {
     "slug": "sqlalchemy",
@@ -3987,7 +3988,7 @@
     "description": "Python SQL toolkit and ORM. Provides both a Core expression language for raw SQL and a full ORM layer. The de-facto Python ORM for production.",
     "initial_release_year": 2006,
     "current_status": "active",
-    "latest_stable_version": "2.1.8",
+    "latest_stable_version": "2.1.9",
     "website_or_repo": "https://www.sqlalchemy.org",
     "license": "MIT",
     "notable_use_cases": [
@@ -4008,7 +4009,7 @@
     "logo_url": "./assets/images/tech/sqlalchemy.svg",
     "github_repo": "sqlalchemy/sqlalchemy",
     "pypi_package": "SQLAlchemy",
-    "version_updated_at": "2026-11-09"
+    "version_updated_at": "2026-11-23"
   },
   {
     "slug": "prisma",
@@ -4017,7 +4018,7 @@
     "description": "Next-generation TypeScript/JavaScript ORM with a schema-first approach and auto-generated client. Supports PostgreSQL, MySQL, SQLite, and MongoDB.",
     "initial_release_year": 2019,
     "current_status": "active",
-    "latest_stable_version": "8.0.0-rc.33",
+    "latest_stable_version": "8.0.0-rc.35",
     "website_or_repo": "https://www.prisma.io",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -4039,7 +4040,7 @@
     "logo_url": "./assets/images/tech/prisma.svg",
     "github_repo": "prisma/prisma",
     "npm_package": "prisma",
-    "version_updated_at": "2026-11-09"
+    "version_updated_at": "2026-11-23"
   },
   {
     "slug": "typeorm",
@@ -4197,7 +4198,7 @@
     "description": "Type-safe API layer for TypeScript full-stack apps. Eliminates the API schema layer by sharing types directly between server and client. Zero code generation.",
     "initial_release_year": 2021,
     "current_status": "active",
-    "latest_stable_version": "11.28.3",
+    "latest_stable_version": "11.29.11",
     "website_or_repo": "https://trpc.io",
     "license": "MIT",
     "notable_use_cases": [
@@ -4219,7 +4220,7 @@
     "logo_url": "./assets/images/tech/trpc.svg",
     "github_repo": "trpc/trpc",
     "npm_package": "@trpc/server",
-    "version_updated_at": "2026-11-16"
+    "version_updated_at": "2026-11-23"
   },
   {
     "slug": "openapi",
@@ -4257,7 +4258,7 @@
     "description": "AWS Cloud Development Kit. Define cloud infrastructure in TypeScript, Python, Java, or C# using familiar languages instead of raw CloudFormation YAML.",
     "initial_release_year": 2018,
     "current_status": "active",
-    "latest_stable_version": "2.277.0",
+    "latest_stable_version": "2.278.0",
     "website_or_repo": "https://aws.amazon.com/cdk/",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -4278,7 +4279,7 @@
     ],
     "logo_url": "./assets/images/tech/aws-cdk.svg",
     "github_repo": "aws/aws-cdk",
-    "version_updated_at": "2026-11-16"
+    "version_updated_at": "2026-11-23"
   },
   {
     "slug": "pulumi",
@@ -4287,7 +4288,7 @@
     "description": "Infrastructure as Code platform using general-purpose languages (TypeScript, Python, Go, C#). Multi-cloud with a rich provider ecosystem and state management.",
     "initial_release_year": 2017,
     "current_status": "active",
-    "latest_stable_version": "3.276.0",
+    "latest_stable_version": "3.277.0",
     "website_or_repo": "https://www.pulumi.com",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -4308,7 +4309,7 @@
     ],
     "logo_url": "./assets/images/tech/pulumi.svg",
     "github_repo": "pulumi/pulumi",
-    "version_updated_at": "2026-11-16"
+    "version_updated_at": "2026-11-23"
   },
   {
     "slug": "serverless-framework",
@@ -4527,7 +4528,7 @@
     "description": "Vite-native unit testing framework compatible with Jest's API. Near-instant startup using Vite's ESM pipeline, with first-class TypeScript and JSX support.",
     "initial_release_year": 2021,
     "current_status": "active",
-    "latest_stable_version": "5.1.0",
+    "latest_stable_version": "5.1.1",
     "website_or_repo": "https://vitest.dev",
     "license": "MIT",
     "notable_use_cases": [
@@ -4548,7 +4549,7 @@
     "logo_url": "./assets/images/tech/vitest.svg",
     "github_repo": "vitest-dev/vitest",
     "npm_package": "vitest",
-    "version_updated_at": "2026-11-09"
+    "version_updated_at": "2026-11-23"
   },
   {
     "slug": "vite",
@@ -4589,7 +4590,7 @@
     "description": "Powerful, highly configurable JavaScript module bundler. Underpins many production build pipelines. Extensive loader and plugin ecosystem.",
     "initial_release_year": 2012,
     "current_status": "active",
-    "latest_stable_version": "5.112.2",
+    "latest_stable_version": "5.113.0",
     "website_or_repo": "https://webpack.js.org",
     "license": "MIT",
     "notable_use_cases": [
@@ -4611,7 +4612,7 @@
     "logo_url": "./assets/images/tech/webpack.svg",
     "github_repo": "webpack/webpack",
     "npm_package": "webpack",
-    "version_updated_at": "2026-10-26"
+    "version_updated_at": "2026-11-23"
   },
   {
     "slug": "esbuild",
@@ -4651,7 +4652,7 @@
     "description": "JavaScript module bundler optimised for libraries. Tree-shaking removes unused code, and multiple output formats (ESM, CJS, UMD) support broad compatibility.",
     "initial_release_year": 2015,
     "current_status": "active",
-    "latest_stable_version": "4.68.4",
+    "latest_stable_version": "4.68.8",
     "website_or_repo": "https://rollupjs.org",
     "license": "MIT",
     "notable_use_cases": [
@@ -4673,7 +4674,7 @@
     "logo_url": "./assets/images/tech/rollup.svg",
     "github_repo": "rollup/rollup",
     "npm_package": "rollup",
-    "version_updated_at": "2026-11-16"
+    "version_updated_at": "2026-11-23"
   },
   {
     "slug": "bun",
@@ -4682,7 +4683,7 @@
     "description": "All-in-one JavaScript runtime, package manager, bundler, and test runner written in Zig. Dramatically faster installs and startup times than Node.js/npm.",
     "initial_release_year": 2022,
     "current_status": "active",
-    "latest_stable_version": "1.4.4",
+    "latest_stable_version": "1.4.5",
     "website_or_repo": "https://bun.sh",
     "license": "MIT",
     "notable_use_cases": [
@@ -4705,7 +4706,7 @@
     "logo_url": "./assets/images/tech/bun.svg",
     "github_repo": "oven-sh/bun",
     "npm_package": "bun",
-    "version_updated_at": "2026-10-26"
+    "version_updated_at": "2026-11-23"
   },
   {
     "slug": "aws",
@@ -5858,7 +5859,7 @@
     "description": "In-memory data structure store used as a cache, message broker, and database. Supports strings, hashes, lists, sets, sorted sets, streams, and pub/sub. Sub-millisecond latency.",
     "initial_release_year": 2009,
     "current_status": "active",
-    "latest_stable_version": "8.10.3",
+    "latest_stable_version": "8.12.0",
     "website_or_repo": "https://redis.io",
     "license": "RSALv2 / SSPLv1",
     "notable_use_cases": [
@@ -5881,7 +5882,7 @@
     ],
     "logo_url": "./assets/images/tech/redis.svg",
     "github_repo": "redis/redis",
-    "version_updated_at": "2026-10-26"
+    "version_updated_at": "2026-11-23"
   },
   {
     "slug": "elasticsearch",
@@ -5890,7 +5891,7 @@
     "description": "Distributed search and analytics engine built on Apache Lucene. The E in the ELK stack (with Logstash and Kibana). Powers full-text search, log analytics, and observability.",
     "initial_release_year": 2010,
     "current_status": "active",
-    "latest_stable_version": "9.5.6",
+    "latest_stable_version": "9.5.7",
     "website_or_repo": "https://www.elastic.co/elasticsearch",
     "license": "SSPL / Elastic-2.0",
     "notable_use_cases": [
@@ -5914,7 +5915,7 @@
     ],
     "logo_url": "./assets/images/tech/elasticsearch.svg",
     "github_repo": "elastic/elasticsearch",
-    "version_updated_at": "2026-11-02"
+    "version_updated_at": "2026-11-23"
   },
   {
     "slug": "clickhouse",
@@ -5923,7 +5924,7 @@
     "description": "Open-source column-oriented OLAP database for real-time analytics. Exceptionally fast for analytical queries over billions of rows. Used by major internet companies for clickstream and log data.",
     "initial_release_year": 2016,
     "current_status": "active",
-    "latest_stable_version": "26.8.38.9-lts",
+    "latest_stable_version": "26.8.45.6-lts",
     "website_or_repo": "https://clickhouse.com",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -5946,7 +5947,7 @@
     ],
     "logo_url": "./assets/images/tech/clickhouse.svg",
     "github_repo": "ClickHouse/ClickHouse",
-    "version_updated_at": "2026-11-16"
+    "version_updated_at": "2026-11-23"
   },
   {
     "slug": "apache-cassandra",
