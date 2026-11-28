@@ -6,7 +6,7 @@
     "description": "Spring’s annotation‑driven Model‑View‑Controller framework for building web apps.",
     "initial_release_year": 2003,
     "current_status": "active",
-    "latest_stable_version": "7.0.0-M6",
+    "latest_stable_version": "7.1.0",
     "website_or_repo": "https://spring.io/projects/spring-framework",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -25,7 +25,7 @@
     "logo_url": "./assets/images/tech/spring.png",
     "github_repo": "spring-projects/spring-framework",
     "maven_artifact": "org.springframework:spring-webmvc",
-    "version_updated_at": "2026-05-18"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "apache-struts",
@@ -206,7 +206,7 @@
     "description": "Opinionated stack for lean RESTful services combining Jetty, Jersey and metrics.",
     "initial_release_year": 2012,
     "current_status": "maintenance-only",
-    "latest_stable_version": "5.0.0-rc.3",
+    "latest_stable_version": "5.0.2",
     "website_or_repo": "https://www.dropwizard.io",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -223,7 +223,7 @@
     "logo_url": "./assets/images/tech/dropwizard.png",
     "github_repo": "dropwizard/dropwizard",
     "maven_artifact": "io.dropwizard:dropwizard-core",
-    "version_updated_at": "2026-05-18"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "micronaut",
@@ -232,7 +232,7 @@
     "description": "Ahead‑of‑time compiled, cloud‑native framework with fast startup.",
     "initial_release_year": 2018,
     "current_status": "active",
-    "latest_stable_version": "4.9.4",
+    "latest_stable_version": "5.2.26",
     "website_or_repo": "https://micronaut.io",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -251,7 +251,7 @@
     "logo_url": "./assets/images/tech/micronaut.png",
     "github_repo": "micronaut-projects/micronaut-core",
     "maven_artifact": "io.micronaut:micronaut-core",
-    "version_updated_at": "2026-05-18"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "quarkus",
@@ -260,7 +260,7 @@
     "description": "Kubernetes‑native Java stack tuned for GraalVM and fast JVM startup.",
     "initial_release_year": 2019,
     "current_status": "active",
-    "latest_stable_version": "3.23.0",
+    "latest_stable_version": "4.0.1",
     "website_or_repo": "https://quarkus.io",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -279,7 +279,7 @@
     "logo_url": "./assets/images/tech/quarkus.png",
     "github_repo": "quarkusio/quarkus",
     "maven_artifact": "io.quarkus:quarkus-core",
-    "version_updated_at": "2026-05-18"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "helidon",
@@ -288,7 +288,7 @@
     "description": "Oracle‑backed microservice framework offering SE and MP flavours.",
     "initial_release_year": 2018,
     "current_status": "active",
-    "latest_stable_version": "4.2.2",
+    "latest_stable_version": "27.0.2",
     "website_or_repo": "https://helidon.io",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -305,7 +305,7 @@
     "logo_url": "./assets/images/tech/helidon.png",
     "github_repo": "helidon-io/helidon",
     "maven_artifact": "io.helidon:helidon",
-    "version_updated_at": "2026-06-01"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "spark-java",
@@ -454,7 +454,7 @@
     "description": "Vert.x toolkit extension providing routing and MVC helpers.",
     "initial_release_year": 2013,
     "current_status": "active",
-    "latest_stable_version": "5.0.0.CR7",
+    "latest_stable_version": "5.2.3",
     "website_or_repo": "https://vertx.io",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -470,7 +470,7 @@
     "logo_url": "./assets/images/tech/vertx.png",
     "github_repo": "eclipse-vertx/vert.x",
     "maven_artifact": "io.vertx:vertx-web",
-    "version_updated_at": "2026-05-18"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "vaadin",
@@ -643,7 +643,7 @@
     "description": "Popular JSF component library with rich widgets.",
     "initial_release_year": 2009,
     "current_status": "active",
-    "latest_stable_version": "15.0.20",
+    "latest_stable_version": "16.0.3",
     "website_or_repo": "https://primefaces.org",
     "license": "MIT",
     "notable_use_cases": [
@@ -658,7 +658,7 @@
     ],
     "logo_url": "./assets/images/tech/primefaces.png",
     "github_repo": "primefaces/primefaces",
-    "version_updated_at": "2026-11-16"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "richfaces",
@@ -736,7 +736,7 @@
     "description": "Comprehensive programming model with powerful dependency injection.",
     "initial_release_year": 2003,
     "current_status": "active",
-    "latest_stable_version": "7.0.0-M6",
+    "latest_stable_version": "7.1.0",
     "website_or_repo": "https://spring.io/projects/spring-framework",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -754,7 +754,7 @@
     "logo_url": "./assets/images/tech/spring.png",
     "github_repo": "spring-projects/spring-framework",
     "maven_artifact": "org.springframework:spring-core",
-    "version_updated_at": "2026-05-25"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "google-guice",
@@ -902,7 +902,7 @@
     "description": "Industry‑standard object‑relational mapping framework.",
     "initial_release_year": 2001,
     "current_status": "active",
-    "latest_stable_version": "7.0.2.Final",
+    "latest_stable_version": "7.4.17.Final",
     "website_or_repo": "https://hibernate.org/orm",
     "license": "LGPL-2.1",
     "notable_use_cases": [
@@ -919,7 +919,7 @@
     "logo_url": "./assets/images/tech/hibernate-orm.svg",
     "github_repo": "hibernate/hibernate-orm",
     "maven_artifact": "org.hibernate.orm:hibernate-core",
-    "version_updated_at": "2026-05-25"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "mybatis",
@@ -928,7 +928,7 @@
     "description": "SQL‑mapping framework giving full control over queries.",
     "initial_release_year": 2010,
     "current_status": "active",
-    "latest_stable_version": "3.5.19",
+    "latest_stable_version": "3.6.0",
     "website_or_repo": "https://mybatis.org",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -944,7 +944,7 @@
     "logo_url": "./assets/images/placeholder.png",
     "github_repo": "mybatis/mybatis-3",
     "maven_artifact": "org.mybatis:mybatis",
-    "version_updated_at": "2026-05-18"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "eclipselink",
@@ -1045,7 +1045,7 @@
     "description": "Typesafe SQL‑building library generating Java DSL from schema.",
     "initial_release_year": 2012,
     "current_status": "active",
-    "latest_stable_version": "3.20.3",
+    "latest_stable_version": "3.21.10",
     "website_or_repo": "https://www.jooq.org",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -1059,7 +1059,7 @@
     "logo_url": "./assets/images/placeholder.png",
     "github_repo": "jOOQ/jOOQ",
     "maven_artifact": "org.jooq:jooq",
-    "version_updated_at": "2026-06-01"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "apache-torque",
@@ -1108,7 +1108,7 @@
     "description": "MongoDB object‑mapping framework for Java.",
     "initial_release_year": 2009,
     "current_status": "active",
-    "latest_stable_version": "2.5.0",
+    "latest_stable_version": "2.5.3",
     "website_or_repo": "https://morphia.dev",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -1122,7 +1122,7 @@
     "logo_url": "./assets/images/placeholder.png",
     "github_repo": "MorphiaOrg/morphia",
     "maven_artifact": "dev.morphia.morphia:morphia-core",
-    "version_updated_at": "2026-05-18"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "kundera",
@@ -1197,7 +1197,7 @@
     "description": "Reactive Streams implementation powering Spring WebFlux.",
     "initial_release_year": 2013,
     "current_status": "active",
-    "latest_stable_version": "3.8.0-M3",
+    "latest_stable_version": "3.9.0",
     "website_or_repo": "https://projectreactor.io",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -1214,7 +1214,7 @@
     "logo_url": "./assets/images/tech/project-reactor.svg",
     "github_repo": "reactor/reactor-core",
     "maven_artifact": "io.projectreactor:reactor-core",
-    "version_updated_at": "2026-05-18"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "rxjava",
@@ -1223,7 +1223,7 @@
     "description": "Observable sequence library bringing ReactiveX to Java.",
     "initial_release_year": 2012,
     "current_status": "active",
-    "latest_stable_version": "3.1.10",
+    "latest_stable_version": "3.1.12",
     "website_or_repo": "https://github.com/ReactiveX/RxJava",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -1239,7 +1239,7 @@
     "logo_url": "./assets/images/tech/rxjava.svg",
     "github_repo": "ReactiveX/RxJava",
     "maven_artifact": "io.reactivex.rxjava3:rxjava",
-    "version_updated_at": "2026-05-18"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "eclipse-vertx",
@@ -1248,7 +1248,7 @@
     "description": "Toolkit for building polyglot reactive applications on the JVM.",
     "initial_release_year": 2011,
     "current_status": "active",
-    "latest_stable_version": "5.0.0.CR7",
+    "latest_stable_version": "5.2.3",
     "website_or_repo": "https://vertx.io",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -1264,7 +1264,7 @@
     "logo_url": "./assets/images/placeholder.png",
     "github_repo": "eclipse-vertx/vert.x",
     "maven_artifact": "io.vertx:vertx-core",
-    "version_updated_at": "2026-05-25"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "akka",
@@ -1347,7 +1347,7 @@
     "description": "Asynchronous event‑driven network application framework.",
     "initial_release_year": 2004,
     "current_status": "active",
-    "latest_stable_version": "5.0.0.Alpha2",
+    "latest_stable_version": "4.2.21.Final",
     "website_or_repo": "https://netty.io",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -1363,7 +1363,7 @@
     "logo_url": "./assets/images/tech/netty.svg",
     "github_repo": "netty/netty",
     "maven_artifact": "io.netty:netty-all",
-    "version_updated_at": "2026-05-18"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "mutiny",
@@ -1416,7 +1416,7 @@
     "description": "Comprehensive authentication and authorization framework for Spring apps.",
     "initial_release_year": 2004,
     "current_status": "active",
-    "latest_stable_version": "6.5.1",
+    "latest_stable_version": "7.2.0",
     "website_or_repo": "https://spring.io/projects/spring-security",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -1433,7 +1433,7 @@
     "logo_url": "./assets/images/tech/spring.png",
     "github_repo": "spring-projects/spring-security",
     "maven_artifact": "org.springframework.security:spring-security-core",
-    "version_updated_at": "2026-05-25"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "apache-shiro",
@@ -1442,7 +1442,7 @@
     "description": "Easy‑to‑use security framework covering authc, authz, cryptography and session.",
     "initial_release_year": 2009,
     "current_status": "active",
-    "latest_stable_version": "3.0.0-alpha-1",
+    "latest_stable_version": "3.0.2",
     "website_or_repo": "https://shiro.apache.org",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -1455,7 +1455,7 @@
     "logo_url": "./assets/images/tech/apache-shiro.svg",
     "github_repo": "apache/shiro",
     "maven_artifact": "org.apache.shiro:shiro-core",
-    "version_updated_at": "2026-05-18"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "keycloak",
@@ -1464,7 +1464,7 @@
     "description": "Open‑source identity and access management server from Red Hat.",
     "initial_release_year": 2014,
     "current_status": "active",
-    "latest_stable_version": "26.2.5",
+    "latest_stable_version": "26.8.2",
     "website_or_repo": "https://www.keycloak.org",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -1478,7 +1478,7 @@
     "logo_url": "./assets/images/tech/keycloak.svg",
     "github_repo": "keycloak/keycloak",
     "maven_artifact": "org.keycloak:keycloak-core",
-    "version_updated_at": "2026-05-18"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "pac4j",
@@ -1549,7 +1549,7 @@
     "description": "Write once, deploy native mobile apps with Java.",
     "initial_release_year": 2013,
     "current_status": "active",
-    "latest_stable_version": "7.0.283",
+    "latest_stable_version": "7.0.285",
     "website_or_repo": "https://www.codenameone.com",
     "license": "GPL-2.0-with-classpath-exception",
     "notable_use_cases": [
@@ -1562,7 +1562,7 @@
     ],
     "logo_url": "./assets/images/placeholder.png",
     "github_repo": "codenameone/CodenameOne",
-    "version_updated_at": "2026-11-23"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "robovm",
@@ -1820,7 +1820,7 @@
     "description": "Declarative project management and build automation tool.",
     "initial_release_year": 2004,
     "current_status": "active",
-    "latest_stable_version": "4.0.0-rc-5",
+    "latest_stable_version": "3.10.2",
     "website_or_repo": "https://maven.apache.org",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -1836,7 +1836,7 @@
     "logo_url": "./assets/images/tech/apache-maven.svg",
     "github_repo": "apache/maven",
     "maven_artifact": "org.apache.maven:maven-core",
-    "version_updated_at": "2026-05-18"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "gradle",
@@ -2035,7 +2035,7 @@
     "description": "De‑facto standard unit testing framework for Java.",
     "initial_release_year": 1997,
     "current_status": "active",
-    "latest_stable_version": "5.13.0-M3",
+    "latest_stable_version": "6.1.3",
     "website_or_repo": "https://junit.org",
     "license": "EPL-2.0",
     "notable_use_cases": [
@@ -2050,7 +2050,7 @@
     "logo_url": "./assets/images/tech/junit.svg",
     "github_repo": "junit-team/junit5",
     "maven_artifact": "org.junit.jupiter:junit-jupiter",
-    "version_updated_at": "2026-05-18"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "testng",
@@ -2059,7 +2059,7 @@
     "description": "Feature‑rich testing framework inspired by JUnit and NUnit.",
     "initial_release_year": 2004,
     "current_status": "active",
-    "latest_stable_version": "7.11.0",
+    "latest_stable_version": "7.12.0",
     "website_or_repo": "https://testng.org",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -2074,7 +2074,7 @@
     "logo_url": "./assets/images/placeholder.png",
     "github_repo": "cbeust/testng",
     "maven_artifact": "org.testng:testng",
-    "version_updated_at": "2026-05-18"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "spock",
@@ -2083,7 +2083,7 @@
     "description": "Groovy‑based BDD unit and integration testing framework.",
     "initial_release_year": 2009,
     "current_status": "active",
-    "latest_stable_version": "2.4-M6-groovy-4.0",
+    "latest_stable_version": "2.5-groovy-6.0",
     "website_or_repo": "https://spockframework.org",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -2099,7 +2099,7 @@
     "logo_url": "./assets/images/placeholder.png",
     "github_repo": "spockframework/spock",
     "maven_artifact": "org.spockframework:spock-core",
-    "version_updated_at": "2026-05-18"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "mockito",
@@ -2108,7 +2108,7 @@
     "description": "Popular mocking framework enabling fluent stubbing and verification.",
     "initial_release_year": 2008,
     "current_status": "active",
-    "latest_stable_version": "5.18.0",
+    "latest_stable_version": "5.25.0",
     "website_or_repo": "https://site.mockito.org",
     "license": "MIT",
     "notable_use_cases": [
@@ -2122,7 +2122,7 @@
     "logo_url": "./assets/images/tech/mockito.svg",
     "github_repo": "mockito/mockito",
     "maven_artifact": "org.mockito:mockito-core",
-    "version_updated_at": "2026-05-18"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "easymock",
@@ -2220,7 +2220,7 @@
     "description": "Behavior‑driven development framework executing Gherkin specs.",
     "initial_release_year": 2011,
     "current_status": "active",
-    "latest_stable_version": "7.22.1",
+    "latest_stable_version": "8.1.0",
     "website_or_repo": "https://cucumber.io",
     "license": "MIT",
     "notable_use_cases": [
@@ -2234,7 +2234,7 @@
     "logo_url": "./assets/images/tech/cucumber-jvm.svg",
     "github_repo": "cucumber/cucumber-jvm",
     "maven_artifact": "io.cucumber:cucumber-core",
-    "version_updated_at": "2026-05-18"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "serenity-bdd",
@@ -2267,7 +2267,7 @@
     "description": "Collection of tools for distributed systems patterns on Spring.",
     "initial_release_year": 2015,
     "current_status": "active",
-    "latest_stable_version": "2025.0.0",
+    "latest_stable_version": "2026.0.0",
     "website_or_repo": "https://spring.io/projects/spring-cloud",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -2284,7 +2284,7 @@
     "logo_url": "./assets/images/tech/spring.png",
     "github_repo": "spring-cloud/spring-cloud-build",
     "maven_artifact": "org.springframework.cloud:spring-cloud-dependencies",
-    "version_updated_at": "2026-05-18"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "apache-brooklyn",
@@ -2336,7 +2336,7 @@
     "description": "Enterprise Integration Patterns implementation with 300+ connectors.",
     "initial_release_year": 2007,
     "current_status": "active",
-    "latest_stable_version": "4.20.0",
+    "latest_stable_version": "4.23.0",
     "website_or_repo": "https://camel.apache.org",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -2353,7 +2353,7 @@
     "logo_url": "./assets/images/tech/apache-camel.svg",
     "github_repo": "apache/camel",
     "maven_artifact": "org.apache.camel:camel-core",
-    "version_updated_at": "2026-06-01"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "mule-esb",
@@ -2480,7 +2480,7 @@
     "description": "OSGi‑based lightweight container supporting hot deployment.",
     "initial_release_year": 2009,
     "current_status": "active",
-    "latest_stable_version": "4.4.12",
+    "latest_stable_version": "4.5.0",
     "website_or_repo": "https://karaf.apache.org",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -2496,7 +2496,7 @@
     ],
     "logo_url": "./assets/images/tech/apache-karaf.svg",
     "github_repo": "apache/karaf",
-    "version_updated_at": "2026-09-28"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "apache-hadoop-mapreduce",
@@ -2529,7 +2529,7 @@
     "description": "Distributed real‑time computation system operating on streams.",
     "initial_release_year": 2011,
     "current_status": "maintenance-only",
-    "latest_stable_version": "2.8.8",
+    "latest_stable_version": "3.2.0",
     "website_or_repo": "https://storm.apache.org",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -2544,7 +2544,7 @@
     "logo_url": "./assets/images/tech/apache-storm.svg",
     "github_repo": "apache/storm",
     "maven_artifact": "org.apache.storm:storm-core",
-    "version_updated_at": "2026-06-01"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "apache-flink",
@@ -2553,7 +2553,7 @@
     "description": "Stateful stream and batch data processing engine with exactly‑once guarantees.",
     "initial_release_year": 2015,
     "current_status": "active",
-    "latest_stable_version": "2.2.1",
+    "latest_stable_version": "2.3.0",
     "website_or_repo": "https://flink.apache.org",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -2569,7 +2569,7 @@
     "logo_url": "./assets/images/tech/apache_flink.png",
     "github_repo": "apache/flink",
     "maven_artifact": "org.apache.flink:flink-core",
-    "version_updated_at": "2026-05-18"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "python",
@@ -2668,7 +2668,7 @@
     "description": "Systems programming language guaranteeing memory safety without a garbage collector via its ownership model. High performance with no runtime overhead.",
     "initial_release_year": 2015,
     "current_status": "active",
-    "latest_stable_version": "1.100.0",
+    "latest_stable_version": "1.100.1",
     "website_or_repo": "https://www.rust-lang.org",
     "license": "MIT / Apache-2.0",
     "notable_use_cases": [
@@ -2686,7 +2686,7 @@
     ],
     "logo_url": "./assets/images/tech/rust.svg",
     "github_repo": "rust-lang/rust",
-    "version_updated_at": "2026-11-16"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "go",
@@ -3171,7 +3171,7 @@
     "description": "Progressive Node.js framework for building efficient, scalable server-side applications. Uses TypeScript, Angular-style decorators, and a modular architecture.",
     "initial_release_year": 2017,
     "current_status": "active",
-    "latest_stable_version": "12.6.0",
+    "latest_stable_version": "12.6.3",
     "website_or_repo": "https://nestjs.com",
     "license": "MIT",
     "notable_use_cases": [
@@ -3193,7 +3193,7 @@
     "logo_url": "./assets/images/tech/nestjs.svg",
     "github_repo": "nestjs/nest",
     "npm_package": "@nestjs/core",
-    "version_updated_at": "2026-11-23"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "nextjs",
@@ -3235,7 +3235,7 @@
     "description": "Vue.js meta-framework offering file-system routing, SSR, SSG, and an auto-import system. The Vue equivalent of Next.js.",
     "initial_release_year": 2016,
     "current_status": "active",
-    "latest_stable_version": "4.6.4",
+    "latest_stable_version": "4.7.0",
     "website_or_repo": "https://nuxt.com",
     "license": "MIT",
     "notable_use_cases": [
@@ -3256,7 +3256,7 @@
     "logo_url": "./assets/images/tech/nuxtjs.svg",
     "github_repo": "nuxt/nuxt",
     "npm_package": "nuxt",
-    "version_updated_at": "2026-11-09"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "sveltekit",
@@ -3265,7 +3265,7 @@
     "description": "Full-stack framework for Svelte with file-based routing, SSR, and adapter-based deployment. Zero-cost reactivity via compiled components.",
     "initial_release_year": 2021,
     "current_status": "active",
-    "latest_stable_version": "3.4.0",
+    "latest_stable_version": "3.4.1",
     "website_or_repo": "https://kit.svelte.dev",
     "license": "MIT",
     "notable_use_cases": [
@@ -3287,7 +3287,7 @@
     "logo_url": "./assets/images/tech/sveltekit.svg",
     "github_repo": "sveltejs/kit",
     "npm_package": "@sveltejs/kit",
-    "version_updated_at": "2026-11-23"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "astro",
@@ -3387,7 +3387,7 @@
     "description": "Elegant PHP web framework with expressive syntax. Includes Eloquent ORM, Blade templating, queues, broadcasting, and a rich ecosystem.",
     "initial_release_year": 2011,
     "current_status": "active",
-    "latest_stable_version": "13.43.0",
+    "latest_stable_version": "13.44.1",
     "website_or_repo": "https://laravel.com",
     "license": "MIT",
     "notable_use_cases": [
@@ -3407,7 +3407,7 @@
     ],
     "logo_url": "./assets/images/tech/laravel.svg",
     "github_repo": "laravel/framework",
-    "version_updated_at": "2026-11-23"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "aspnet-core",
@@ -3531,7 +3531,7 @@
     "description": "Platform for building, packaging, and running applications in lightweight containers. Standardised the container image format and popularised containerisation.",
     "initial_release_year": 2013,
     "current_status": "active",
-    "latest_stable_version": "29.10.0",
+    "latest_stable_version": "29.10.1",
     "website_or_repo": "https://www.docker.com",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -3552,7 +3552,7 @@
     ],
     "logo_url": "./assets/images/tech/docker.svg",
     "github_repo": "moby/moby",
-    "version_updated_at": "2026-11-16"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "kubernetes",
@@ -3561,7 +3561,7 @@
     "description": "Open-source container orchestration system from Google. Automates deployment, scaling, and management of containerised applications across clusters.",
     "initial_release_year": 2014,
     "current_status": "active",
-    "latest_stable_version": "1.37.2",
+    "latest_stable_version": "1.37.3",
     "website_or_repo": "https://kubernetes.io",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -3583,7 +3583,7 @@
     ],
     "logo_url": "./assets/images/tech/kubernetes.svg",
     "github_repo": "kubernetes/kubernetes",
-    "version_updated_at": "2026-11-02"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "terraform",
@@ -3679,7 +3679,7 @@
     "description": "Self-hosted, open-source CI/CD automation server. Thousands of plugins cover build, test, and deployment pipelines.",
     "initial_release_year": 2011,
     "current_status": "active",
-    "latest_stable_version": "2.591",
+    "latest_stable_version": "2.592",
     "website_or_repo": "https://www.jenkins.io",
     "license": "MIT",
     "notable_use_cases": [
@@ -3699,7 +3699,7 @@
     ],
     "logo_url": "./assets/images/tech/jenkins.svg",
     "github_repo": "jenkinsci/jenkins",
-    "version_updated_at": "2026-11-23"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "github-actions",
@@ -3737,7 +3737,7 @@
     "description": "Declarative GitOps continuous delivery tool for Kubernetes. Syncs application state from Git repositories to clusters automatically.",
     "initial_release_year": 2018,
     "current_status": "active",
-    "latest_stable_version": "3.6.2",
+    "latest_stable_version": "3.6.3",
     "website_or_repo": "https://argo-cd.readthedocs.io",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -3758,7 +3758,7 @@
     ],
     "logo_url": "./assets/images/tech/argocd.svg",
     "github_repo": "argoproj/argo-cd",
-    "version_updated_at": "2026-11-23"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "tensorflow",
@@ -3893,7 +3893,7 @@
     "description": "Library of pre-trained transformer models for NLP, vision, and audio. Hub hosts 500k+ models. The standard API for working with LLMs and foundation models.",
     "initial_release_year": 2018,
     "current_status": "active",
-    "latest_stable_version": "5.24.0",
+    "latest_stable_version": "5.24.1",
     "website_or_repo": "https://huggingface.co/docs/transformers",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -3916,7 +3916,7 @@
     "logo_url": "./assets/images/tech/hugging-face-transformers.svg",
     "github_repo": "huggingface/transformers",
     "pypi_package": "transformers",
-    "version_updated_at": "2026-11-23"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "langchain",
@@ -4018,7 +4018,7 @@
     "description": "Next-generation TypeScript/JavaScript ORM with a schema-first approach and auto-generated client. Supports PostgreSQL, MySQL, SQLite, and MongoDB.",
     "initial_release_year": 2019,
     "current_status": "active",
-    "latest_stable_version": "8.0.0-rc.35",
+    "latest_stable_version": "8.0.0-rc.36",
     "website_or_repo": "https://www.prisma.io",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -4040,7 +4040,7 @@
     "logo_url": "./assets/images/tech/prisma.svg",
     "github_repo": "prisma/prisma",
     "npm_package": "prisma",
-    "version_updated_at": "2026-11-23"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "typeorm",
@@ -4169,7 +4169,7 @@
     "description": "High-performance RPC framework from Google using HTTP/2 and Protocol Buffers. Strongly-typed contracts, bi-directional streaming, and multi-language code generation.",
     "initial_release_year": 2015,
     "current_status": "active",
-    "latest_stable_version": "1.73.0",
+    "latest_stable_version": "1.86.0",
     "website_or_repo": "https://grpc.io",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -4189,7 +4189,7 @@
     "logo_url": "./assets/images/placeholder.png",
     "github_repo": "grpc/grpc-java",
     "maven_artifact": "io.grpc:grpc-core",
-    "version_updated_at": "2026-05-18"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "trpc",
@@ -4198,7 +4198,7 @@
     "description": "Type-safe API layer for TypeScript full-stack apps. Eliminates the API schema layer by sharing types directly between server and client. Zero code generation.",
     "initial_release_year": 2021,
     "current_status": "active",
-    "latest_stable_version": "11.29.11",
+    "latest_stable_version": "11.32.2",
     "website_or_repo": "https://trpc.io",
     "license": "MIT",
     "notable_use_cases": [
@@ -4220,7 +4220,7 @@
     "logo_url": "./assets/images/tech/trpc.svg",
     "github_repo": "trpc/trpc",
     "npm_package": "@trpc/server",
-    "version_updated_at": "2026-11-23"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "openapi",
@@ -4288,7 +4288,7 @@
     "description": "Infrastructure as Code platform using general-purpose languages (TypeScript, Python, Go, C#). Multi-cloud with a rich provider ecosystem and state management.",
     "initial_release_year": 2017,
     "current_status": "active",
-    "latest_stable_version": "3.277.0",
+    "latest_stable_version": "3.278.0",
     "website_or_repo": "https://www.pulumi.com",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -4309,7 +4309,7 @@
     ],
     "logo_url": "./assets/images/tech/pulumi.svg",
     "github_repo": "pulumi/pulumi",
-    "version_updated_at": "2026-11-23"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "serverless-framework",
@@ -4318,7 +4318,7 @@
     "description": "CLI-driven framework for building and deploying serverless applications across AWS Lambda, Azure Functions, Google Cloud Functions, and more.",
     "initial_release_year": 2015,
     "current_status": "active",
-    "latest_stable_version": "4.46.0",
+    "latest_stable_version": "4.47.0",
     "website_or_repo": "https://www.serverless.com",
     "license": "MIT",
     "notable_use_cases": [
@@ -4338,7 +4338,7 @@
     ],
     "logo_url": "./assets/images/tech/serverless-framework.svg",
     "github_repo": "serverless/serverless",
-    "version_updated_at": "2026-11-02"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "firebase",
@@ -4528,7 +4528,7 @@
     "description": "Vite-native unit testing framework compatible with Jest's API. Near-instant startup using Vite's ESM pipeline, with first-class TypeScript and JSX support.",
     "initial_release_year": 2021,
     "current_status": "active",
-    "latest_stable_version": "5.1.1",
+    "latest_stable_version": "5.1.2",
     "website_or_repo": "https://vitest.dev",
     "license": "MIT",
     "notable_use_cases": [
@@ -4549,7 +4549,7 @@
     "logo_url": "./assets/images/tech/vitest.svg",
     "github_repo": "vitest-dev/vitest",
     "npm_package": "vitest",
-    "version_updated_at": "2026-11-23"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "vite",
@@ -4558,7 +4558,7 @@
     "description": "Next-generation frontend build tool by Evan You. Dev server uses native ES modules (no bundling in dev), production uses Rollup. Fast HMR and minimal config.",
     "initial_release_year": 2020,
     "current_status": "active",
-    "latest_stable_version": "8.3.8",
+    "latest_stable_version": "8.4.0",
     "website_or_repo": "https://vitejs.dev",
     "license": "MIT",
     "notable_use_cases": [
@@ -4581,7 +4581,7 @@
     "logo_url": "./assets/images/tech/vite.svg",
     "github_repo": "vitejs/vite",
     "npm_package": "vite",
-    "version_updated_at": "2026-11-16"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "webpack",
@@ -4652,7 +4652,7 @@
     "description": "JavaScript module bundler optimised for libraries. Tree-shaking removes unused code, and multiple output formats (ESM, CJS, UMD) support broad compatibility.",
     "initial_release_year": 2015,
     "current_status": "active",
-    "latest_stable_version": "4.68.8",
+    "latest_stable_version": "4.68.9",
     "website_or_repo": "https://rollupjs.org",
     "license": "MIT",
     "notable_use_cases": [
@@ -4674,7 +4674,7 @@
     "logo_url": "./assets/images/tech/rollup.svg",
     "github_repo": "rollup/rollup",
     "npm_package": "rollup",
-    "version_updated_at": "2026-11-23"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "bun",
@@ -5497,7 +5497,7 @@
     "description": "Unified analytics engine for large-scale data processing. Supports batch, streaming, SQL, ML (MLlib), and graph processing. In-memory execution makes it 100x faster than Hadoop MapReduce.",
     "initial_release_year": 2014,
     "current_status": "active",
-    "latest_stable_version": "4.2.0-preview5",
+    "latest_stable_version": "4.3.0",
     "website_or_repo": "https://spark.apache.org",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -5523,7 +5523,7 @@
     "logo_url": "./assets/images/tech/apache-spark.svg",
     "github_repo": "apache/spark",
     "maven_artifact": "org.apache.spark:spark-core_2.13",
-    "version_updated_at": "2026-05-18"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "apache-kafka",
@@ -5532,7 +5532,7 @@
     "description": "Distributed event streaming platform used as a high-throughput message broker and event log. Backbone of real-time data pipelines and event-driven architectures at massive scale.",
     "initial_release_year": 2011,
     "current_status": "active",
-    "latest_stable_version": "4.3.0",
+    "latest_stable_version": "4.4.0",
     "website_or_repo": "https://kafka.apache.org",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -5558,7 +5558,7 @@
     "logo_url": "./assets/images/tech/apache-kafka.svg",
     "github_repo": "apache/kafka",
     "maven_artifact": "org.apache.kafka:kafka-clients",
-    "version_updated_at": "2026-06-01"
+    "version_updated_at": "2026-11-28"
   },
   {
     "slug": "apache-hive",
@@ -6021,7 +6021,7 @@
     "description": "Java library for building LLM-powered applications. Provides integrations with major AI providers, vector stores, and tools for building RAG pipelines, AI agents, and chatbots.",
     "initial_release_year": 2023,
     "current_status": "active",
-    "latest_stable_version": "1.0.0",
+    "latest_stable_version": "1.24.1",
     "website_or_repo": "https://docs.langchain4j.dev",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -6045,6 +6045,6 @@
     "logo_url": "./assets/images/tech/langchain4j.svg",
     "github_repo": "langchain4j/langchain4j",
     "maven_artifact": "dev.langchain4j:langchain4j",
-    "version_updated_at": "2026-05-18"
+    "version_updated_at": "2026-11-28"
   }
 ]

@@ -67,19 +67,40 @@ def from_pypi(package: str) -> str | None:
     return None
 
 
+MAVEN_PRERELEASE_RE = re.compile(
+    r"(?i)(snapshot|alpha|beta|preview|incubat|[.-](m|rc|cr|ea|b)[.-]?\d*($|[.-]))"
+)
+
+
+def _version_key(v: str):
+    """Sort key for Maven versions: numeric parts compare as ints."""
+    return [(0, int(p)) if p.isdigit() else (1, p.lower()) for p in re.split(r"[.\-_]", v)]
+
+
 def from_maven(artifact: str) -> str | None:
-    """artifact format: groupId:artifactId"""
+    """artifact format: groupId:artifactId
+
+    Reads maven-metadata.xml from Maven Central directly; the
+    search.maven.org Solr index is no longer kept up to date.
+    Returns the highest stable version, or <release> if none is stable.
+    """
     if ":" not in artifact:
         return None
     group, art = artifact.split(":", 1)
-    q = f"g:{group}+AND+a:{art}"
-    url = f"https://search.maven.org/solrsearch/select?q={q}&rows=1&wt=json"
-    data = fetch_json(url)
-    if data:
-        docs = data.get("response", {}).get("docs", [])
-        if docs:
-            return docs[0].get("latestVersion")
-    return None
+    url = f"https://repo1.maven.org/maven2/{group.replace('.', '/')}/{art}/maven-metadata.xml"
+    try:
+        with urllib.request.urlopen(url, timeout=20) as resp:
+            xml = resp.read().decode("utf-8", errors="replace")
+    except Exception as e:
+        print(f"  Error fetching {url}: {e}", file=sys.stderr)
+        return None
+
+    versions = re.findall(r"<version>\s*([^<\s]+)\s*</version>", xml)
+    stable = [v for v in versions if SEMVER_RE.match(v) and not MAVEN_PRERELEASE_RE.search(v)]
+    if stable:
+        return max(stable, key=_version_key)
+    m = re.search(r"<release>\s*([^<\s]+)\s*</release>", xml)
+    return m.group(1) if m else None
 
 
 def from_rubygems(package: str) -> str | None:
