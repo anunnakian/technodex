@@ -6046,5 +6046,2258 @@
     "github_repo": "langchain4j/langchain4j",
     "maven_artifact": "dev.langchain4j:langchain4j",
     "version_updated_at": "2026-11-28"
+  },
+  {
+    "slug": "spring-boot",
+    "name": "Spring Boot",
+    "primary_category": "Web",
+    "description": "Opinionated, convention-over-configuration layer on top of the Spring Framework. Auto-configuration, embedded servers, and production-ready starters make it the default way to build Spring applications and microservices.",
+    "initial_release_year": 2014,
+    "current_status": "active",
+    "latest_stable_version": "4.2.0",
+    "website_or_repo": "https://spring.io/projects/spring-boot",
+    "license": "Apache-2.0",
+    "notable_use_cases": [
+      "microservices",
+      "REST APIs",
+      "enterprise backends",
+      "batch jobs"
+    ],
+    "related_frameworks": [
+      "Spring Framework",
+      "Spring MVC",
+      "Spring Cloud",
+      "Spring Security"
+    ],
+    "tags": [
+      "spring",
+      "java",
+      "microservices",
+      "auto-configuration",
+      "starters"
+    ],
+    "logo_url": "./assets/images/tech/spring.png",
+    "github_repo": "spring-projects/spring-boot",
+    "maven_artifact": "org.springframework.boot:spring-boot",
+    "version_updated_at": "2026-11-19"
+  },
+  {
+    "slug": "spring-webflux",
+    "name": "Spring WebFlux",
+    "primary_category": "Web",
+    "description": "Reactive, non-blocking web framework in the Spring Framework, built on Project Reactor. Runs on Netty or Servlet containers with annotated controllers or functional routes.",
+    "initial_release_year": 2017,
+    "current_status": "active",
+    "latest_stable_version": "7.1.0",
+    "website_or_repo": "https://docs.spring.io/spring-framework/reference/web/webflux.html",
+    "license": "Apache-2.0",
+    "notable_use_cases": [
+      "high-concurrency APIs",
+      "streaming endpoints",
+      "API gateways"
+    ],
+    "related_frameworks": [
+      "Project Reactor",
+      "Spring MVC",
+      "Spring Boot",
+      "Netty"
+    ],
+    "tags": [
+      "reactive",
+      "spring",
+      "non-blocking",
+      "web"
+    ],
+    "logo_url": "./assets/images/tech/spring.png",
+    "github_repo": "spring-projects/spring-framework",
+    "maven_artifact": "org.springframework:spring-webflux",
+    "version_updated_at": "2026-11-19"
+  },
+  {
+    "slug": "javalin",
+    "name": "Javalin",
+    "primary_category": "Web",
+    "description": "Lightweight web framework for Java and Kotlin built on Jetty. Favors a simple, explicit API over annotations, with built-in WebSocket and OpenAPI support.",
+    "initial_release_year": 2017,
+    "current_status": "active",
+    "latest_stable_version": "7.3.0",
+    "website_or_repo": "https://javalin.io",
+    "license": "Apache-2.0",
+    "notable_use_cases": [
+      "REST APIs",
+      "microservices",
+      "Kotlin backends",
+      "teaching"
+    ],
+    "related_frameworks": [
+      "Spark Java",
+      "Kotlin",
+      "Micronaut"
+    ],
+    "tags": [
+      "lightweight",
+      "java",
+      "kotlin",
+      "rest",
+      "jetty"
+    ],
+    "logo_url": "./assets/images/tech/javalin.svg",
+    "github_repo": "javalin/javalin",
+    "maven_artifact": "io.javalin:javalin",
+    "version_updated_at": "2026-11-22"
+  },
+  {
+    "slug": "jersey",
+    "name": "Jersey",
+    "primary_category": "Web",
+    "description": "Reference implementation of Jakarta RESTful Web Services (JAX-RS), maintained at the Eclipse Foundation. Powers the REST layer of Dropwizard and many Jakarta EE servers.",
+    "initial_release_year": 2008,
+    "current_status": "active",
+    "latest_stable_version": "4.0.3",
+    "website_or_repo": "https://eclipse-ee4j.github.io/jersey/",
+    "license": "EPL-2.0",
+    "notable_use_cases": [
+      "REST APIs",
+      "Jakarta EE services",
+      "Dropwizard apps"
+    ],
+    "related_frameworks": [
+      "Dropwizard",
+      "Restlet",
+      "Helidon"
+    ],
+    "tags": [
+      "jax-rs",
+      "rest",
+      "jakarta-ee",
+      "reference-implementation"
+    ],
+    "logo_url": "./assets/images/tech/jersey.svg",
+    "github_repo": "eclipse-ee4j/jersey",
+    "maven_artifact": "org.glassfish.jersey.core:jersey-server",
+    "version_updated_at": "2026-10-01"
+  },
+  {
+    "slug": "hono",
+    "name": "Hono",
+    "primary_category": "Web",
+    "description": "Small, ultrafast web framework built on Web Standards. The same code runs on Cloudflare Workers, Deno, Bun, Node.js, and AWS Lambda.",
+    "initial_release_year": 2021,
+    "current_status": "active",
+    "latest_stable_version": "4.13.23",
+    "website_or_repo": "https://hono.dev",
+    "license": "MIT",
+    "notable_use_cases": [
+      "edge APIs",
+      "serverless functions",
+      "Cloudflare Workers apps",
+      "middleware"
+    ],
+    "related_frameworks": [
+      "Express.js",
+      "Fastify",
+      "Bun",
+      "Cloudflare"
+    ],
+    "tags": [
+      "edge",
+      "web-standards",
+      "typescript",
+      "lightweight"
+    ],
+    "logo_url": "./assets/images/tech/hono.svg",
+    "github_repo": "honojs/hono",
+    "npm_package": "hono",
+    "version_updated_at": "2026-11-26"
+  },
+  {
+    "slug": "koa",
+    "name": "Koa",
+    "primary_category": "Web",
+    "description": "Minimalist Node.js web framework from the team behind Express. Built on async functions and a composable middleware stack, with no bundled routing or views.",
+    "initial_release_year": 2013,
+    "current_status": "active",
+    "latest_stable_version": "3.3.0",
+    "website_or_repo": "https://koajs.com",
+    "license": "MIT",
+    "notable_use_cases": [
+      "REST APIs",
+      "middleware layers",
+      "microservices"
+    ],
+    "related_frameworks": [
+      "Express.js",
+      "Fastify",
+      "Node.js"
+    ],
+    "tags": [
+      "node",
+      "middleware",
+      "async",
+      "minimalist"
+    ],
+    "logo_url": "./assets/images/tech/koa.svg",
+    "github_repo": "koajs/koa",
+    "npm_package": "koa",
+    "version_updated_at": "2026-11-03"
+  },
+  {
+    "slug": "phoenix",
+    "name": "Phoenix",
+    "primary_category": "Web",
+    "description": "Productive web framework for Elixir on the Erlang VM. LiveView delivers real-time, server-rendered interactive UIs without writing JavaScript.",
+    "initial_release_year": 2014,
+    "current_status": "active",
+    "latest_stable_version": "1.8.17",
+    "website_or_repo": "https://www.phoenixframework.org",
+    "license": "MIT",
+    "notable_use_cases": [
+      "real-time apps",
+      "chat and collaboration",
+      "LiveView dashboards",
+      "APIs"
+    ],
+    "related_frameworks": [
+      "Elixir",
+      "Ruby on Rails"
+    ],
+    "tags": [
+      "elixir",
+      "beam",
+      "real-time",
+      "liveview",
+      "mvc"
+    ],
+    "logo_url": "./assets/images/tech/phoenix.svg",
+    "github_repo": "phoenixframework/phoenix",
+    "version_updated_at": "2026-11-20"
+  },
+  {
+    "slug": "symfony",
+    "name": "Symfony",
+    "primary_category": "Web",
+    "description": "PHP framework and set of reusable components. Symfony components underpin Laravel, Drupal, and much of the modern PHP ecosystem.",
+    "initial_release_year": 2005,
+    "current_status": "active",
+    "latest_stable_version": "8.2.0",
+    "website_or_repo": "https://symfony.com",
+    "license": "MIT",
+    "notable_use_cases": [
+      "enterprise web apps",
+      "APIs",
+      "CMS platforms"
+    ],
+    "related_frameworks": [
+      "PHP",
+      "Laravel"
+    ],
+    "tags": [
+      "php",
+      "components",
+      "mvc",
+      "web"
+    ],
+    "logo_url": "./assets/images/tech/symfony.svg",
+    "github_repo": "symfony/symfony",
+    "version_updated_at": "2026-11-28"
+  },
+  {
+    "slug": "react",
+    "name": "React",
+    "primary_category": "UI",
+    "description": "Component-based JavaScript library for building user interfaces, created at Meta. Declarative components, hooks, and Server Components made it the most widely used front-end library.",
+    "initial_release_year": 2013,
+    "current_status": "active",
+    "latest_stable_version": "19.3.1",
+    "website_or_repo": "https://react.dev",
+    "license": "MIT",
+    "notable_use_cases": [
+      "single-page apps",
+      "design systems",
+      "server-rendered web apps",
+      "dashboards"
+    ],
+    "related_frameworks": [
+      "Next.js",
+      "Remix",
+      "React Native",
+      "TypeScript"
+    ],
+    "tags": [
+      "frontend",
+      "components",
+      "javascript",
+      "jsx"
+    ],
+    "logo_url": "./assets/images/tech/react.svg",
+    "github_repo": "facebook/react",
+    "npm_package": "react",
+    "version_updated_at": "2026-10-14"
+  },
+  {
+    "slug": "vuejs",
+    "name": "Vue.js",
+    "primary_category": "UI",
+    "description": "Progressive JavaScript framework for building user interfaces, with fine-grained reactivity, single-file components, and an approachable learning curve.",
+    "initial_release_year": 2014,
+    "current_status": "active",
+    "latest_stable_version": "3.5.46",
+    "website_or_repo": "https://vuejs.org",
+    "license": "MIT",
+    "notable_use_cases": [
+      "single-page apps",
+      "progressive enhancement",
+      "admin dashboards"
+    ],
+    "related_frameworks": [
+      "Nuxt.js",
+      "Vite",
+      "TypeScript"
+    ],
+    "tags": [
+      "frontend",
+      "reactive",
+      "components",
+      "javascript"
+    ],
+    "logo_url": "./assets/images/tech/vuejs.svg",
+    "github_repo": "vuejs/core",
+    "npm_package": "vue",
+    "version_updated_at": "2026-11-20"
+  },
+  {
+    "slug": "angular",
+    "name": "Angular",
+    "primary_category": "UI",
+    "description": "TypeScript-based web application platform from Google. Batteries included: dependency injection, router, forms, HTTP client, signals, and a powerful CLI.",
+    "initial_release_year": 2016,
+    "current_status": "active",
+    "latest_stable_version": "22.3.0",
+    "website_or_repo": "https://angular.dev",
+    "license": "MIT",
+    "notable_use_cases": [
+      "enterprise single-page apps",
+      "internal tools",
+      "large team codebases"
+    ],
+    "related_frameworks": [
+      "TypeScript",
+      "RxJS",
+      "NestJS"
+    ],
+    "tags": [
+      "frontend",
+      "typescript",
+      "spa",
+      "google",
+      "signals"
+    ],
+    "logo_url": "./assets/images/tech/angular.svg",
+    "github_repo": "angular/angular",
+    "npm_package": "@angular/core",
+    "version_updated_at": "2026-11-18"
+  },
+  {
+    "slug": "svelte",
+    "name": "Svelte",
+    "primary_category": "UI",
+    "description": "Compiler-first UI framework that turns components into small, efficient JavaScript at build time. Svelte 5 runes bring explicit, fine-grained reactivity.",
+    "initial_release_year": 2016,
+    "current_status": "active",
+    "latest_stable_version": "5.59.2",
+    "website_or_repo": "https://svelte.dev",
+    "license": "MIT",
+    "notable_use_cases": [
+      "interactive websites",
+      "data visualizations",
+      "lightweight web apps"
+    ],
+    "related_frameworks": [
+      "SvelteKit",
+      "Vite",
+      "JavaScript"
+    ],
+    "tags": [
+      "frontend",
+      "compiler",
+      "reactive",
+      "components"
+    ],
+    "logo_url": "./assets/images/tech/svelte.svg",
+    "github_repo": "sveltejs/svelte",
+    "npm_package": "svelte",
+    "version_updated_at": "2026-11-25"
+  },
+  {
+    "slug": "tailwind-css",
+    "name": "Tailwind CSS",
+    "primary_category": "UI",
+    "description": "Utility-first CSS framework for styling directly in markup. Version 4 ships a Rust-powered engine and CSS-first configuration.",
+    "initial_release_year": 2017,
+    "current_status": "active",
+    "latest_stable_version": "4.3.5",
+    "website_or_repo": "https://tailwindcss.com",
+    "license": "MIT",
+    "notable_use_cases": [
+      "design systems",
+      "rapid prototyping",
+      "marketing sites",
+      "component libraries"
+    ],
+    "related_frameworks": [
+      "React",
+      "Vue.js",
+      "Next.js",
+      "Vite"
+    ],
+    "tags": [
+      "css",
+      "utility-first",
+      "styling",
+      "design"
+    ],
+    "logo_url": "./assets/images/tech/tailwind-css.svg",
+    "github_repo": "tailwindlabs/tailwindcss",
+    "npm_package": "tailwindcss",
+    "version_updated_at": "2026-11-06"
+  },
+  {
+    "slug": "electron",
+    "name": "Electron",
+    "primary_category": "UI",
+    "description": "Framework for building cross-platform desktop apps with JavaScript, HTML, and CSS by bundling Chromium and Node.js. Powers VS Code, Slack, and Discord.",
+    "initial_release_year": 2013,
+    "current_status": "active",
+    "latest_stable_version": "45.5.0",
+    "website_or_repo": "https://www.electronjs.org",
+    "license": "MIT",
+    "notable_use_cases": [
+      "desktop apps",
+      "developer tools",
+      "chat clients"
+    ],
+    "related_frameworks": [
+      "Node.js",
+      "JavaScript",
+      "TypeScript",
+      "React"
+    ],
+    "tags": [
+      "desktop",
+      "cross-platform",
+      "chromium",
+      "node"
+    ],
+    "logo_url": "./assets/images/tech/electron.svg",
+    "github_repo": "electron/electron",
+    "npm_package": "electron",
+    "version_updated_at": "2026-11-24"
+  },
+  {
+    "slug": "flutter",
+    "name": "Flutter",
+    "primary_category": "Mobile",
+    "description": "Google's UI toolkit for natively compiled mobile, web, and desktop apps from a single Dart codebase, drawn by its own rendering engine.",
+    "initial_release_year": 2017,
+    "current_status": "active",
+    "latest_stable_version": "3.50.1",
+    "website_or_repo": "https://flutter.dev",
+    "license": "BSD-3-Clause",
+    "notable_use_cases": [
+      "cross-platform mobile apps",
+      "desktop apps",
+      "embedded UIs"
+    ],
+    "related_frameworks": [
+      "Dart",
+      "React Native",
+      ".NET MAUI"
+    ],
+    "tags": [
+      "cross-platform",
+      "dart",
+      "mobile",
+      "google",
+      "widgets"
+    ],
+    "logo_url": "./assets/images/tech/flutter.svg",
+    "version_updated_at": "2026-11-20"
+  },
+  {
+    "slug": "react-native",
+    "name": "React Native",
+    "primary_category": "Mobile",
+    "description": "Framework for building native iOS and Android apps with React. The New Architecture (Fabric, TurboModules) brings synchronous native interop.",
+    "initial_release_year": 2015,
+    "current_status": "active",
+    "latest_stable_version": "0.88.1",
+    "website_or_repo": "https://reactnative.dev",
+    "license": "MIT",
+    "notable_use_cases": [
+      "cross-platform mobile apps",
+      "shared web and mobile teams",
+      "consumer apps"
+    ],
+    "related_frameworks": [
+      "React",
+      "Flutter",
+      "Ionic",
+      "TypeScript"
+    ],
+    "tags": [
+      "mobile",
+      "cross-platform",
+      "react",
+      "javascript"
+    ],
+    "logo_url": "./assets/images/tech/react-native.svg",
+    "github_repo": "facebook/react-native",
+    "npm_package": "react-native",
+    "version_updated_at": "2026-10-27"
+  },
+  {
+    "slug": "ionic",
+    "name": "Ionic",
+    "primary_category": "Mobile",
+    "description": "Open-source UI toolkit for building mobile and desktop apps with web technologies. Works with Angular, React, or Vue, using Capacitor for native device access.",
+    "initial_release_year": 2013,
+    "current_status": "active",
+    "latest_stable_version": "9.0.14",
+    "website_or_repo": "https://ionicframework.com",
+    "license": "MIT",
+    "notable_use_cases": [
+      "hybrid mobile apps",
+      "progressive web apps",
+      "internal enterprise apps"
+    ],
+    "related_frameworks": [
+      "Angular",
+      "React",
+      "Vue.js"
+    ],
+    "tags": [
+      "hybrid",
+      "mobile",
+      "web-components",
+      "pwa"
+    ],
+    "logo_url": "./assets/images/tech/ionic.svg",
+    "github_repo": "ionic-team/ionic-framework",
+    "npm_package": "@ionic/core",
+    "version_updated_at": "2026-11-25"
+  },
+  {
+    "slug": "dotnet-maui",
+    "name": ".NET MAUI",
+    "primary_category": "Mobile",
+    "description": ".NET Multi-platform App UI, the successor to Xamarin.Forms. Builds native Android, iOS, macOS, and Windows apps from a single C# and XAML codebase.",
+    "initial_release_year": 2022,
+    "current_status": "active",
+    "latest_stable_version": "11.0.10",
+    "website_or_repo": "https://dotnet.microsoft.com/apps/maui",
+    "license": "MIT",
+    "notable_use_cases": [
+      "cross-platform business apps",
+      "Xamarin migrations",
+      "Windows and mobile apps"
+    ],
+    "related_frameworks": [
+      "C#",
+      "Flutter",
+      "ASP.NET Core"
+    ],
+    "tags": [
+      "dotnet",
+      "csharp",
+      "cross-platform",
+      "xaml",
+      "mobile"
+    ],
+    "logo_url": "./assets/images/tech/dotnet-maui.svg",
+    "github_repo": "dotnet/maui",
+    "version_updated_at": "2026-11-11"
+  },
+  {
+    "slug": "godot",
+    "name": "Godot Engine",
+    "primary_category": "Game",
+    "description": "Free, open-source 2D and 3D game engine with a node-based scene system, its own GDScript language, and C# support. MIT-licensed with no royalties.",
+    "initial_release_year": 2014,
+    "current_status": "active",
+    "latest_stable_version": "4.7.2-stable",
+    "website_or_repo": "https://godotengine.org",
+    "license": "MIT",
+    "notable_use_cases": [
+      "indie games",
+      "2D games",
+      "3D games",
+      "interactive apps"
+    ],
+    "related_frameworks": [
+      "Bevy",
+      "LibGDX",
+      "jMonkeyEngine"
+    ],
+    "tags": [
+      "game-engine",
+      "2d",
+      "3d",
+      "gdscript",
+      "open-source"
+    ],
+    "logo_url": "./assets/images/tech/godot.svg",
+    "github_repo": "godotengine/godot",
+    "version_updated_at": "2026-08-18"
+  },
+  {
+    "slug": "phaser",
+    "name": "Phaser",
+    "primary_category": "Game",
+    "description": "Fast HTML5 framework for 2D games in the browser, rendering with WebGL or Canvas.",
+    "initial_release_year": 2013,
+    "current_status": "active",
+    "latest_stable_version": "4.2.1",
+    "website_or_repo": "https://phaser.io",
+    "license": "MIT",
+    "notable_use_cases": [
+      "browser games",
+      "playable ads",
+      "educational games"
+    ],
+    "related_frameworks": [
+      "Three.js",
+      "JavaScript",
+      "TypeScript"
+    ],
+    "tags": [
+      "html5",
+      "2d",
+      "webgl",
+      "browser-games"
+    ],
+    "logo_url": "./assets/images/placeholder.png",
+    "github_repo": "phaserjs/phaser",
+    "npm_package": "phaser",
+    "version_updated_at": "2026-07-09"
+  },
+  {
+    "slug": "threejs",
+    "name": "Three.js",
+    "primary_category": "Game",
+    "description": "The most popular JavaScript 3D library: a friendly abstraction over WebGL and WebGPU for scenes, cameras, materials, and lights in the browser.",
+    "initial_release_year": 2010,
+    "current_status": "active",
+    "latest_stable_version": "0.187.0",
+    "website_or_repo": "https://threejs.org",
+    "license": "MIT",
+    "notable_use_cases": [
+      "3D product viewers",
+      "data visualization",
+      "web games",
+      "creative coding"
+    ],
+    "related_frameworks": [
+      "JavaScript",
+      "Phaser",
+      "React"
+    ],
+    "tags": [
+      "3d",
+      "webgl",
+      "webgpu",
+      "graphics"
+    ],
+    "logo_url": "./assets/images/tech/threejs.svg",
+    "github_repo": "mrdoob/three.js",
+    "npm_package": "three",
+    "version_updated_at": "2026-10-30"
+  },
+  {
+    "slug": "bevy",
+    "name": "Bevy",
+    "primary_category": "Game",
+    "description": "Data-driven game engine written in Rust and built around an Entity Component System. Modular, code-first, and free forever.",
+    "initial_release_year": 2020,
+    "current_status": "active",
+    "latest_stable_version": "0.20.1",
+    "website_or_repo": "https://bevy.org",
+    "license": "MIT / Apache-2.0",
+    "notable_use_cases": [
+      "indie games",
+      "simulations",
+      "Rust game development"
+    ],
+    "related_frameworks": [
+      "Rust",
+      "Godot Engine"
+    ],
+    "tags": [
+      "rust",
+      "ecs",
+      "game-engine",
+      "data-driven"
+    ],
+    "logo_url": "./assets/images/tech/bevy.svg",
+    "github_repo": "bevyengine/bevy",
+    "version_updated_at": "2026-10-28"
+  },
+  {
+    "slug": "llamaindex",
+    "name": "LlamaIndex",
+    "primary_category": "AI",
+    "description": "Data framework for LLM applications over your own data: ingestion, indexing, retrieval, and agent workflows for RAG systems.",
+    "initial_release_year": 2022,
+    "current_status": "active",
+    "latest_stable_version": "0.14.26",
+    "website_or_repo": "https://www.llamaindex.ai",
+    "license": "MIT",
+    "notable_use_cases": [
+      "retrieval-augmented generation",
+      "document Q&A",
+      "knowledge assistants",
+      "agent workflows"
+    ],
+    "related_frameworks": [
+      "LangChain",
+      "LangGraph",
+      "Hugging Face Transformers"
+    ],
+    "tags": [
+      "llm",
+      "rag",
+      "agents",
+      "python",
+      "indexing"
+    ],
+    "logo_url": "./assets/images/placeholder.png",
+    "github_repo": "run-llama/llama_index",
+    "pypi_package": "llama-index",
+    "version_updated_at": "2026-11-13"
+  },
+  {
+    "slug": "spring-ai",
+    "name": "Spring AI",
+    "primary_category": "AI",
+    "description": "Spring's framework for AI engineering. Portable APIs for chat, embeddings, vector stores, tool calling, and MCP across major model providers, with Spring Boot auto-configuration.",
+    "initial_release_year": 2024,
+    "current_status": "active",
+    "latest_stable_version": "2.1.0",
+    "website_or_repo": "https://spring.io/projects/spring-ai",
+    "license": "Apache-2.0",
+    "notable_use_cases": [
+      "LLM-powered Java services",
+      "RAG on the JVM",
+      "AI agents in Spring Boot"
+    ],
+    "related_frameworks": [
+      "Spring Boot",
+      "LangChain4j",
+      "LangChain"
+    ],
+    "tags": [
+      "llm",
+      "java",
+      "spring",
+      "rag",
+      "mcp"
+    ],
+    "logo_url": "./assets/images/tech/spring.png",
+    "github_repo": "spring-projects/spring-ai",
+    "maven_artifact": "org.springframework.ai:spring-ai-model",
+    "version_updated_at": "2026-11-19"
+  },
+  {
+    "slug": "langgraph",
+    "name": "LangGraph",
+    "primary_category": "AI",
+    "description": "Low-level orchestration framework from the LangChain team for building stateful, long-running agents as graphs, with persistence, streaming, and human-in-the-loop.",
+    "initial_release_year": 2024,
+    "current_status": "active",
+    "latest_stable_version": "1.2.24",
+    "website_or_repo": "https://www.langchain.com/langgraph",
+    "license": "MIT",
+    "notable_use_cases": [
+      "multi-agent systems",
+      "stateful agents",
+      "human-in-the-loop workflows"
+    ],
+    "related_frameworks": [
+      "LangChain",
+      "LlamaIndex",
+      "CrewAI"
+    ],
+    "tags": [
+      "agents",
+      "llm",
+      "graph",
+      "orchestration",
+      "python"
+    ],
+    "logo_url": "./assets/images/tech/langgraph.svg",
+    "github_repo": "langchain-ai/langgraph",
+    "pypi_package": "langgraph",
+    "version_updated_at": "2026-11-20"
+  },
+  {
+    "slug": "crewai",
+    "name": "CrewAI",
+    "primary_category": "AI",
+    "description": "Python framework for orchestrating role-playing, autonomous AI agents that collaborate as a crew on complex tasks. Built independently of LangChain.",
+    "initial_release_year": 2023,
+    "current_status": "active",
+    "latest_stable_version": "1.15.45",
+    "website_or_repo": "https://www.crewai.com",
+    "license": "MIT",
+    "notable_use_cases": [
+      "multi-agent automation",
+      "research assistants",
+      "content pipelines"
+    ],
+    "related_frameworks": [
+      "LangGraph",
+      "LangChain"
+    ],
+    "tags": [
+      "agents",
+      "multi-agent",
+      "llm",
+      "python"
+    ],
+    "logo_url": "./assets/images/tech/crewai.svg",
+    "github_repo": "crewAIInc/crewAI",
+    "pypi_package": "crewai",
+    "version_updated_at": "2026-11-24"
+  },
+  {
+    "slug": "ollama",
+    "name": "Ollama",
+    "primary_category": "AI",
+    "description": "Run open-weight large language models locally, with a simple CLI and an OpenAI-compatible REST API.",
+    "initial_release_year": 2023,
+    "current_status": "active",
+    "latest_stable_version": "0.40.19",
+    "website_or_repo": "https://ollama.com",
+    "license": "MIT",
+    "notable_use_cases": [
+      "local LLM inference",
+      "offline prototyping",
+      "private AI assistants"
+    ],
+    "related_frameworks": [
+      "vLLM",
+      "LangChain",
+      "LlamaIndex"
+    ],
+    "tags": [
+      "llm",
+      "local",
+      "inference",
+      "go"
+    ],
+    "logo_url": "./assets/images/tech/ollama.svg",
+    "github_repo": "ollama/ollama",
+    "version_updated_at": "2026-11-26"
+  },
+  {
+    "slug": "vllm",
+    "name": "vLLM",
+    "primary_category": "AI",
+    "description": "High-throughput, memory-efficient inference and serving engine for LLMs. PagedAttention and continuous batching made it a standard for self-hosted model serving.",
+    "initial_release_year": 2023,
+    "current_status": "active",
+    "latest_stable_version": "0.34.0",
+    "website_or_repo": "https://docs.vllm.ai",
+    "license": "Apache-2.0",
+    "notable_use_cases": [
+      "LLM serving",
+      "OpenAI-compatible APIs",
+      "batch inference"
+    ],
+    "related_frameworks": [
+      "PyTorch",
+      "Hugging Face Transformers",
+      "Ollama"
+    ],
+    "tags": [
+      "llm",
+      "inference",
+      "serving",
+      "gpu",
+      "python"
+    ],
+    "logo_url": "./assets/images/tech/vllm.svg",
+    "github_repo": "vllm-project/vllm",
+    "pypi_package": "vllm",
+    "version_updated_at": "2026-11-16"
+  },
+  {
+    "slug": "pydantic-ai",
+    "name": "Pydantic AI",
+    "primary_category": "AI",
+    "description": "Python agent framework from the Pydantic team: type-safe agents with structured outputs, dependency injection, and a model-agnostic API.",
+    "initial_release_year": 2024,
+    "current_status": "active",
+    "latest_stable_version": "2.77.0",
+    "website_or_repo": "https://ai.pydantic.dev",
+    "license": "MIT",
+    "notable_use_cases": [
+      "typed AI agents",
+      "structured data extraction",
+      "production LLM apps"
+    ],
+    "related_frameworks": [
+      "FastAPI",
+      "LangGraph",
+      "LangChain"
+    ],
+    "tags": [
+      "agents",
+      "llm",
+      "python",
+      "type-safe"
+    ],
+    "logo_url": "./assets/images/tech/pydantic-ai.svg",
+    "github_repo": "pydantic/pydantic-ai",
+    "pypi_package": "pydantic-ai",
+    "version_updated_at": "2026-11-28"
+  },
+  {
+    "slug": "jax",
+    "name": "JAX",
+    "primary_category": "ML",
+    "description": "Google's library for high-performance numerical computing: NumPy-style APIs with automatic differentiation and XLA compilation for GPUs and TPUs.",
+    "initial_release_year": 2018,
+    "current_status": "active",
+    "latest_stable_version": "0.12.1",
+    "website_or_repo": "https://docs.jax.dev",
+    "license": "Apache-2.0",
+    "notable_use_cases": [
+      "ML research",
+      "large-scale model training",
+      "scientific computing"
+    ],
+    "related_frameworks": [
+      "NumPy",
+      "TensorFlow",
+      "PyTorch"
+    ],
+    "tags": [
+      "autodiff",
+      "xla",
+      "tpu",
+      "numerical-computing"
+    ],
+    "logo_url": "./assets/images/tech/jax.svg",
+    "github_repo": "jax-ml/jax",
+    "pypi_package": "jax",
+    "version_updated_at": "2026-11-18"
+  },
+  {
+    "slug": "xgboost",
+    "name": "XGBoost",
+    "primary_category": "ML",
+    "description": "Optimized distributed gradient boosting library and a long-standing winner on tabular data, with Python, R, JVM, and Spark bindings.",
+    "initial_release_year": 2014,
+    "current_status": "active",
+    "latest_stable_version": "3.4.1",
+    "website_or_repo": "https://xgboost.ai",
+    "license": "Apache-2.0",
+    "notable_use_cases": [
+      "tabular prediction",
+      "ranking",
+      "fraud detection",
+      "Kaggle competitions"
+    ],
+    "related_frameworks": [
+      "scikit-learn",
+      "Apache Spark",
+      "pandas"
+    ],
+    "tags": [
+      "gradient-boosting",
+      "tabular",
+      "ml",
+      "distributed"
+    ],
+    "logo_url": "./assets/images/placeholder.png",
+    "github_repo": "dmlc/xgboost",
+    "pypi_package": "xgboost",
+    "version_updated_at": "2026-08-15"
+  },
+  {
+    "slug": "numpy",
+    "name": "NumPy",
+    "primary_category": "ML",
+    "description": "The fundamental package for array computing in Python. Its N-dimensional array underpins pandas, scikit-learn, SciPy, and most of the scientific Python stack.",
+    "initial_release_year": 2006,
+    "current_status": "active",
+    "latest_stable_version": "2.5.5",
+    "website_or_repo": "https://numpy.org",
+    "license": "BSD-3-Clause",
+    "notable_use_cases": [
+      "numerical computing",
+      "data science",
+      "ML preprocessing",
+      "scientific research"
+    ],
+    "related_frameworks": [
+      "pandas",
+      "scikit-learn",
+      "JAX",
+      "Python"
+    ],
+    "tags": [
+      "arrays",
+      "numerical",
+      "python",
+      "scientific"
+    ],
+    "logo_url": "./assets/images/tech/numpy.svg",
+    "github_repo": "numpy/numpy",
+    "pypi_package": "numpy",
+    "version_updated_at": "2026-11-15"
+  },
+  {
+    "slug": "pandas",
+    "name": "pandas",
+    "primary_category": "Data",
+    "description": "Python library for data analysis and manipulation built around the DataFrame. The de facto tool for loading, cleaning, and transforming tabular data.",
+    "initial_release_year": 2008,
+    "current_status": "active",
+    "latest_stable_version": "3.1.1",
+    "website_or_repo": "https://pandas.pydata.org",
+    "license": "BSD-3-Clause",
+    "notable_use_cases": [
+      "data cleaning",
+      "exploratory analysis",
+      "ETL scripts",
+      "financial analysis"
+    ],
+    "related_frameworks": [
+      "NumPy",
+      "Polars",
+      "scikit-learn",
+      "Python"
+    ],
+    "tags": [
+      "dataframe",
+      "python",
+      "analytics",
+      "tabular"
+    ],
+    "logo_url": "./assets/images/tech/pandas.svg",
+    "github_repo": "pandas-dev/pandas",
+    "pypi_package": "pandas",
+    "version_updated_at": "2026-11-04"
+  },
+  {
+    "slug": "polars",
+    "name": "Polars",
+    "primary_category": "Data",
+    "description": "Fast DataFrame library written in Rust, with a lazy query engine, multi-threaded execution, and Python, Rust, and Node.js APIs.",
+    "initial_release_year": 2020,
+    "current_status": "active",
+    "latest_stable_version": "2.2.0",
+    "website_or_repo": "https://pola.rs",
+    "license": "MIT",
+    "notable_use_cases": [
+      "fast ETL",
+      "large-file analytics",
+      "pandas replacement"
+    ],
+    "related_frameworks": [
+      "pandas",
+      "DuckDB",
+      "Rust",
+      "Apache Spark"
+    ],
+    "tags": [
+      "dataframe",
+      "rust",
+      "lazy",
+      "columnar"
+    ],
+    "logo_url": "./assets/images/tech/polars.svg",
+    "github_repo": "pola-rs/polars",
+    "pypi_package": "polars",
+    "version_updated_at": "2026-11-24"
+  },
+  {
+    "slug": "duckdb",
+    "name": "DuckDB",
+    "primary_category": "Data",
+    "description": "In-process analytical SQL database, often called the SQLite for analytics. A columnar, vectorized engine that queries Parquet, CSV, and JSON files directly.",
+    "initial_release_year": 2019,
+    "current_status": "active",
+    "latest_stable_version": "2.0.1",
+    "website_or_repo": "https://duckdb.org",
+    "license": "MIT",
+    "notable_use_cases": [
+      "local analytics",
+      "data science notebooks",
+      "embedded OLAP",
+      "Parquet querying"
+    ],
+    "related_frameworks": [
+      "SQLite",
+      "ClickHouse",
+      "Polars",
+      "pandas"
+    ],
+    "tags": [
+      "olap",
+      "embedded",
+      "sql",
+      "columnar"
+    ],
+    "logo_url": "./assets/images/tech/duckdb.svg",
+    "github_repo": "duckdb/duckdb",
+    "pypi_package": "duckdb",
+    "version_updated_at": "2026-11-20"
+  },
+  {
+    "slug": "sqlite",
+    "name": "SQLite",
+    "primary_category": "Data",
+    "description": "Self-contained, serverless, zero-configuration SQL database engine stored in a single file. The most widely deployed database in the world, embedded in every phone and browser.",
+    "initial_release_year": 2000,
+    "current_status": "active",
+    "latest_stable_version": "3.54.1",
+    "website_or_repo": "https://sqlite.org",
+    "license": "Public Domain",
+    "notable_use_cases": [
+      "mobile app storage",
+      "embedded devices",
+      "desktop apps",
+      "testing"
+    ],
+    "related_frameworks": [
+      "PostgreSQL",
+      "MySQL",
+      "DuckDB"
+    ],
+    "tags": [
+      "embedded",
+      "sql",
+      "serverless",
+      "relational"
+    ],
+    "logo_url": "./assets/images/tech/sqlite.svg",
+    "version_updated_at": "2026-10-16"
+  },
+  {
+    "slug": "drizzle-orm",
+    "name": "Drizzle ORM",
+    "primary_category": "Data",
+    "description": "Headless TypeScript ORM with a SQL-like query builder, zero dependencies, and serverless-friendly drivers for PostgreSQL, MySQL, and SQLite.",
+    "initial_release_year": 2022,
+    "current_status": "active",
+    "latest_stable_version": "0.45.4",
+    "website_or_repo": "https://orm.drizzle.team",
+    "license": "Apache-2.0",
+    "notable_use_cases": [
+      "TypeScript backends",
+      "serverless apps",
+      "edge functions"
+    ],
+    "related_frameworks": [
+      "Prisma",
+      "TypeORM",
+      "PostgreSQL",
+      "SQLite"
+    ],
+    "tags": [
+      "orm",
+      "typescript",
+      "sql",
+      "serverless"
+    ],
+    "logo_url": "./assets/images/tech/drizzle-orm.svg",
+    "github_repo": "drizzle-team/drizzle-orm",
+    "npm_package": "drizzle-orm",
+    "version_updated_at": "2026-10-08"
+  },
+  {
+    "slug": "mongoose",
+    "name": "Mongoose",
+    "primary_category": "Data",
+    "description": "MongoDB object modeling for Node.js: schemas, validation, middleware, and query building on top of the official MongoDB driver.",
+    "initial_release_year": 2010,
+    "current_status": "active",
+    "latest_stable_version": "9.13.1",
+    "website_or_repo": "https://mongoosejs.com",
+    "license": "MIT",
+    "notable_use_cases": [
+      "Node.js backends",
+      "MERN stack apps",
+      "REST APIs"
+    ],
+    "related_frameworks": [
+      "MongoDB",
+      "Express.js",
+      "Node.js"
+    ],
+    "tags": [
+      "odm",
+      "mongodb",
+      "node",
+      "schema"
+    ],
+    "logo_url": "./assets/images/tech/mongoose.svg",
+    "github_repo": "Automattic/mongoose",
+    "npm_package": "mongoose",
+    "version_updated_at": "2026-11-24"
+  },
+  {
+    "slug": "memcached",
+    "name": "Memcached",
+    "primary_category": "Data",
+    "description": "High-performance, distributed in-memory key-value cache. A simple, battle-tested way to take read load off databases.",
+    "initial_release_year": 2003,
+    "current_status": "active",
+    "latest_stable_version": "1.6.45",
+    "website_or_repo": "https://memcached.org",
+    "license": "BSD-3-Clause",
+    "notable_use_cases": [
+      "database query caching",
+      "session storage",
+      "page fragment caching"
+    ],
+    "related_frameworks": [
+      "Redis",
+      "MySQL"
+    ],
+    "tags": [
+      "cache",
+      "in-memory",
+      "key-value",
+      "distributed"
+    ],
+    "logo_url": "./assets/images/tech/memcached.svg",
+    "github_repo": "memcached/memcached",
+    "version_updated_at": "2026-07-10"
+  },
+  {
+    "slug": "opensearch",
+    "name": "OpenSearch",
+    "primary_category": "Data",
+    "description": "Community-driven search and analytics suite forked from Elasticsearch 7.10 in 2021, now governed by the OpenSearch Software Foundation under the Linux Foundation.",
+    "initial_release_year": 2021,
+    "current_status": "active",
+    "latest_stable_version": "3.10.1",
+    "website_or_repo": "https://opensearch.org",
+    "license": "Apache-2.0",
+    "notable_use_cases": [
+      "full-text search",
+      "log analytics",
+      "observability",
+      "vector search"
+    ],
+    "related_frameworks": [
+      "Elasticsearch",
+      "Kibana",
+      "Apache Kafka"
+    ],
+    "tags": [
+      "search",
+      "analytics",
+      "open-source",
+      "fork"
+    ],
+    "logo_url": "./assets/images/tech/opensearch.svg",
+    "github_repo": "opensearch-project/OpenSearch",
+    "maven_artifact": "org.opensearch:opensearch",
+    "version_updated_at": "2026-11-25"
+  },
+  {
+    "slug": "rabbitmq",
+    "name": "RabbitMQ",
+    "primary_category": "Data",
+    "description": "Widely deployed open-source message broker supporting AMQP, MQTT, and STOMP, with flexible routing, quorum queues, and streams.",
+    "initial_release_year": 2007,
+    "current_status": "active",
+    "latest_stable_version": "4.4.1",
+    "website_or_repo": "https://www.rabbitmq.com",
+    "license": "MPL-2.0",
+    "notable_use_cases": [
+      "task queues",
+      "microservice messaging",
+      "IoT messaging",
+      "event distribution"
+    ],
+    "related_frameworks": [
+      "Apache Kafka",
+      "Spring Integration",
+      "Redis"
+    ],
+    "tags": [
+      "messaging",
+      "amqp",
+      "broker",
+      "queues",
+      "erlang"
+    ],
+    "logo_url": "./assets/images/tech/rabbitmq.svg",
+    "github_repo": "rabbitmq/rabbitmq-server",
+    "version_updated_at": "2026-11-16"
+  },
+  {
+    "slug": "prometheus",
+    "name": "Prometheus",
+    "primary_category": "DevOps",
+    "description": "CNCF-graduated monitoring system and time-series database. Pull-based scraping, PromQL, and alerting form the backbone of Kubernetes observability.",
+    "initial_release_year": 2012,
+    "current_status": "active",
+    "latest_stable_version": "3.16.0",
+    "website_or_repo": "https://prometheus.io",
+    "license": "Apache-2.0",
+    "notable_use_cases": [
+      "infrastructure monitoring",
+      "Kubernetes metrics",
+      "alerting",
+      "SLO tracking"
+    ],
+    "related_frameworks": [
+      "Grafana",
+      "Kubernetes",
+      "Docker"
+    ],
+    "tags": [
+      "monitoring",
+      "metrics",
+      "time-series",
+      "cncf",
+      "observability"
+    ],
+    "logo_url": "./assets/images/tech/prometheus.svg",
+    "github_repo": "prometheus/prometheus",
+    "version_updated_at": "2026-11-05"
+  },
+  {
+    "slug": "grafana",
+    "name": "Grafana",
+    "primary_category": "DevOps",
+    "description": "Open-source observability dashboards. Queries and visualizes metrics, logs, and traces from Prometheus, Loki, Elasticsearch, and dozens of other sources.",
+    "initial_release_year": 2014,
+    "current_status": "active",
+    "latest_stable_version": "13.3.2",
+    "website_or_repo": "https://grafana.com",
+    "license": "AGPL-3.0",
+    "notable_use_cases": [
+      "monitoring dashboards",
+      "alerting",
+      "business metrics",
+      "IoT visualization"
+    ],
+    "related_frameworks": [
+      "Prometheus",
+      "Kibana",
+      "Elasticsearch"
+    ],
+    "tags": [
+      "dashboards",
+      "observability",
+      "visualization",
+      "monitoring"
+    ],
+    "logo_url": "./assets/images/tech/grafana.svg",
+    "github_repo": "grafana/grafana",
+    "version_updated_at": "2026-11-24"
+  },
+  {
+    "slug": "nginx",
+    "name": "NGINX",
+    "primary_category": "DevOps",
+    "description": "High-performance web server, reverse proxy, load balancer, and HTTP cache. Its event-driven architecture serves a large share of the world's busiest sites.",
+    "initial_release_year": 2004,
+    "current_status": "active",
+    "latest_stable_version": "1.31.10",
+    "website_or_repo": "https://nginx.org",
+    "license": "BSD-2-Clause",
+    "notable_use_cases": [
+      "reverse proxy",
+      "load balancing",
+      "static file serving",
+      "Kubernetes ingress"
+    ],
+    "related_frameworks": [
+      "Docker",
+      "Kubernetes"
+    ],
+    "tags": [
+      "web-server",
+      "reverse-proxy",
+      "load-balancer",
+      "http"
+    ],
+    "logo_url": "./assets/images/tech/nginx.svg",
+    "github_repo": "nginx/nginx",
+    "version_updated_at": "2026-11-23"
+  },
+  {
+    "slug": "opentofu",
+    "name": "OpenTofu",
+    "primary_category": "DevOps",
+    "description": "Open-source fork of Terraform created after HashiCorp's 2023 license change. A community-governed, drop-in replacement for infrastructure as code.",
+    "initial_release_year": 2023,
+    "current_status": "active",
+    "latest_stable_version": "1.13.10",
+    "website_or_repo": "https://opentofu.org",
+    "license": "MPL-2.0",
+    "notable_use_cases": [
+      "infrastructure as code",
+      "multi-cloud provisioning",
+      "Terraform migration"
+    ],
+    "related_frameworks": [
+      "Terraform",
+      "Pulumi",
+      "Ansible"
+    ],
+    "tags": [
+      "iac",
+      "terraform-fork",
+      "open-source",
+      "provisioning"
+    ],
+    "logo_url": "./assets/images/tech/opentofu.svg",
+    "github_repo": "opentofu/opentofu",
+    "version_updated_at": "2026-11-23"
+  },
+  {
+    "slug": "kibana",
+    "name": "Kibana",
+    "primary_category": "DevOps",
+    "description": "Elastic's visualization and exploration UI for Elasticsearch, the K in the ELK stack. Dashboards, Discover, and alerting for logs, metrics, and security data.",
+    "initial_release_year": 2013,
+    "current_status": "active",
+    "latest_stable_version": "9.5.7",
+    "website_or_repo": "https://www.elastic.co/kibana",
+    "license": "AGPL-3.0 / SSPL / Elastic-2.0",
+    "notable_use_cases": [
+      "log exploration",
+      "observability dashboards",
+      "SIEM",
+      "APM"
+    ],
+    "related_frameworks": [
+      "Elasticsearch",
+      "Grafana",
+      "OpenSearch"
+    ],
+    "tags": [
+      "dashboards",
+      "elk-stack",
+      "visualization",
+      "logs"
+    ],
+    "logo_url": "./assets/images/tech/kibana.svg",
+    "github_repo": "elastic/kibana",
+    "version_updated_at": "2026-11-23"
+  },
+  {
+    "slug": "podman",
+    "name": "Podman",
+    "primary_category": "DevOps",
+    "description": "Daemonless, rootless container engine with a Docker-compatible CLI. Runs pods natively and generates Kubernetes YAML.",
+    "initial_release_year": 2018,
+    "current_status": "active",
+    "latest_stable_version": "6.2.1",
+    "website_or_repo": "https://podman.io",
+    "license": "Apache-2.0",
+    "notable_use_cases": [
+      "rootless containers",
+      "local development",
+      "CI builds",
+      "systemd services"
+    ],
+    "related_frameworks": [
+      "Docker",
+      "Kubernetes"
+    ],
+    "tags": [
+      "containers",
+      "daemonless",
+      "rootless",
+      "oci"
+    ],
+    "logo_url": "./assets/images/tech/podman.svg",
+    "github_repo": "containers/podman",
+    "version_updated_at": "2026-11-24"
+  },
+  {
+    "slug": "istio",
+    "name": "Istio",
+    "primary_category": "DevOps",
+    "description": "CNCF-graduated service mesh for Kubernetes. Adds mTLS, traffic management, and telemetry, with a sidecar-less ambient mode.",
+    "initial_release_year": 2017,
+    "current_status": "active",
+    "latest_stable_version": "1.32.0",
+    "website_or_repo": "https://istio.io",
+    "license": "Apache-2.0",
+    "notable_use_cases": [
+      "zero-trust networking",
+      "canary releases",
+      "service observability"
+    ],
+    "related_frameworks": [
+      "Kubernetes",
+      "Helm",
+      "Prometheus"
+    ],
+    "tags": [
+      "service-mesh",
+      "kubernetes",
+      "mtls",
+      "envoy",
+      "cncf"
+    ],
+    "logo_url": "./assets/images/tech/istio.svg",
+    "github_repo": "istio/istio",
+    "version_updated_at": "2026-11-09"
+  },
+  {
+    "slug": "selenium",
+    "name": "Selenium",
+    "primary_category": "Testing",
+    "description": "Browser automation framework behind the W3C WebDriver standard. Drives real browsers from Java, Python, C#, JavaScript, and Ruby; Selenium Grid scales tests across machines.",
+    "initial_release_year": 2004,
+    "current_status": "active",
+    "latest_stable_version": "4.54.0",
+    "website_or_repo": "https://www.selenium.dev",
+    "license": "Apache-2.0",
+    "notable_use_cases": [
+      "end-to-end web testing",
+      "cross-browser testing",
+      "browser automation"
+    ],
+    "related_frameworks": [
+      "Playwright",
+      "Cypress",
+      "JUnit"
+    ],
+    "tags": [
+      "e2e",
+      "webdriver",
+      "browser-automation",
+      "cross-browser"
+    ],
+    "logo_url": "./assets/images/tech/selenium.svg",
+    "github_repo": "SeleniumHQ/selenium",
+    "maven_artifact": "org.seleniumhq.selenium:selenium-java",
+    "version_updated_at": "2026-11-23"
+  },
+  {
+    "slug": "mocha",
+    "name": "Mocha",
+    "primary_category": "Testing",
+    "description": "Flexible JavaScript test framework for Node.js and the browser, typically paired with assertion libraries like Chai.",
+    "initial_release_year": 2011,
+    "current_status": "active",
+    "latest_stable_version": "12.0.3",
+    "website_or_repo": "https://mochajs.org",
+    "license": "MIT",
+    "notable_use_cases": [
+      "Node.js unit tests",
+      "integration tests",
+      "browser tests"
+    ],
+    "related_frameworks": [
+      "Jest",
+      "Vitest",
+      "Node.js"
+    ],
+    "tags": [
+      "testing",
+      "javascript",
+      "bdd",
+      "node"
+    ],
+    "logo_url": "./assets/images/tech/mocha.svg",
+    "github_repo": "mochajs/mocha",
+    "npm_package": "mocha",
+    "version_updated_at": "2026-10-01"
+  },
+  {
+    "slug": "testcontainers",
+    "name": "Testcontainers",
+    "primary_category": "Testing",
+    "description": "Spins up real databases, message brokers, and services in throwaway Docker containers for integration tests.",
+    "initial_release_year": 2015,
+    "current_status": "active",
+    "latest_stable_version": "2.0.5",
+    "website_or_repo": "https://testcontainers.com",
+    "license": "MIT",
+    "notable_use_cases": [
+      "integration testing",
+      "database tests",
+      "CI pipelines"
+    ],
+    "related_frameworks": [
+      "JUnit",
+      "Docker",
+      "Spring Boot"
+    ],
+    "tags": [
+      "integration-testing",
+      "docker",
+      "java",
+      "containers"
+    ],
+    "logo_url": "./assets/images/tech/testcontainers.svg",
+    "github_repo": "testcontainers/testcontainers-java",
+    "maven_artifact": "org.testcontainers:testcontainers",
+    "version_updated_at": "2026-04-20"
+  },
+  {
+    "slug": "rspec",
+    "name": "RSpec",
+    "primary_category": "Testing",
+    "description": "Behaviour-driven development framework for Ruby, with expressive describe/it syntax, rich matchers, and built-in mocks.",
+    "initial_release_year": 2005,
+    "current_status": "active",
+    "latest_stable_version": "3.13.2",
+    "website_or_repo": "https://rspec.info",
+    "license": "MIT",
+    "notable_use_cases": [
+      "Rails app testing",
+      "BDD",
+      "Ruby gem testing"
+    ],
+    "related_frameworks": [
+      "Ruby on Rails",
+      "Ruby",
+      "Cucumber-JVM"
+    ],
+    "tags": [
+      "bdd",
+      "ruby",
+      "testing",
+      "matchers"
+    ],
+    "logo_url": "./assets/images/tech/rspec.svg",
+    "github_repo": "rspec/rspec-core",
+    "rubygems_package": "rspec",
+    "version_updated_at": "2025-10-21"
+  },
+  {
+    "slug": "k6",
+    "name": "k6",
+    "primary_category": "Testing",
+    "description": "Grafana's developer-centric load testing tool. Tests are written in JavaScript and executed by a high-performance Go engine.",
+    "initial_release_year": 2017,
+    "current_status": "active",
+    "latest_stable_version": "2.4.0",
+    "website_or_repo": "https://k6.io",
+    "license": "AGPL-3.0",
+    "notable_use_cases": [
+      "load testing",
+      "performance regression in CI",
+      "API stress testing"
+    ],
+    "related_frameworks": [
+      "Grafana",
+      "Prometheus"
+    ],
+    "tags": [
+      "load-testing",
+      "performance",
+      "javascript",
+      "go"
+    ],
+    "logo_url": "./assets/images/tech/k6.svg",
+    "github_repo": "grafana/k6",
+    "version_updated_at": "2026-11-12"
+  },
+  {
+    "slug": "passport-js",
+    "name": "Passport.js",
+    "primary_category": "Security",
+    "description": "Authentication middleware for Node.js with 500+ strategies covering username/password, OAuth, OpenID Connect, and SAML.",
+    "initial_release_year": 2011,
+    "current_status": "active",
+    "latest_stable_version": "0.7.0",
+    "website_or_repo": "https://www.passportjs.org",
+    "license": "MIT",
+    "notable_use_cases": [
+      "Express login flows",
+      "social login",
+      "SSO integration"
+    ],
+    "related_frameworks": [
+      "Express.js",
+      "Node.js",
+      "Keycloak"
+    ],
+    "tags": [
+      "authentication",
+      "oauth",
+      "node",
+      "middleware"
+    ],
+    "logo_url": "./assets/images/tech/passport-js.svg",
+    "github_repo": "jaredhanson/passport",
+    "npm_package": "passport",
+    "version_updated_at": "2023-11-27"
+  },
+  {
+    "slug": "hashicorp-vault",
+    "name": "HashiCorp Vault",
+    "primary_category": "Security",
+    "description": "Secrets management and data protection: dynamic credentials, encryption as a service, PKI, and fine-grained access policies.",
+    "initial_release_year": 2015,
+    "current_status": "active",
+    "latest_stable_version": "2.2.2",
+    "website_or_repo": "https://www.hashicorp.com/products/vault",
+    "license": "BSL-1.1",
+    "notable_use_cases": [
+      "secrets management",
+      "dynamic database credentials",
+      "PKI",
+      "encryption as a service"
+    ],
+    "related_frameworks": [
+      "Terraform",
+      "Kubernetes",
+      "Keycloak"
+    ],
+    "tags": [
+      "secrets",
+      "encryption",
+      "pki",
+      "iam"
+    ],
+    "logo_url": "./assets/images/tech/hashicorp-vault.svg",
+    "github_repo": "hashicorp/vault",
+    "version_updated_at": "2026-11-12"
+  },
+  {
+    "slug": "zap",
+    "name": "ZAP",
+    "primary_category": "Security",
+    "description": "Open-source web application security scanner, formerly OWASP ZAP. Intercepting proxy, automated active and passive scans, and CI-friendly automation.",
+    "initial_release_year": 2010,
+    "current_status": "active",
+    "latest_stable_version": "2.17.0",
+    "website_or_repo": "https://www.zaproxy.org",
+    "license": "Apache-2.0",
+    "notable_use_cases": [
+      "DAST scanning",
+      "penetration testing",
+      "security checks in CI"
+    ],
+    "related_frameworks": [
+      "Selenium",
+      "Spring Security"
+    ],
+    "tags": [
+      "dast",
+      "security-scanner",
+      "proxy",
+      "pentest"
+    ],
+    "logo_url": "./assets/images/tech/zap.svg",
+    "github_repo": "zaproxy/zaproxy",
+    "version_updated_at": "2025-12-15"
+  },
+  {
+    "slug": "resilience4j",
+    "name": "Resilience4j",
+    "primary_category": "Cloud",
+    "description": "Lightweight fault-tolerance library for Java designed for functional programming. Circuit breakers, rate limiters, retries, and bulkheads; the recommended successor to Hystrix.",
+    "initial_release_year": 2017,
+    "current_status": "active",
+    "latest_stable_version": "2.4.0",
+    "website_or_repo": "https://resilience4j.readme.io",
+    "license": "Apache-2.0",
+    "notable_use_cases": [
+      "circuit breaking",
+      "retry policies",
+      "rate limiting",
+      "microservice resilience"
+    ],
+    "related_frameworks": [
+      "Netflix Hystrix",
+      "Spring Cloud",
+      "Spring Boot"
+    ],
+    "tags": [
+      "resilience",
+      "circuit-breaker",
+      "fault-tolerance",
+      "java"
+    ],
+    "logo_url": "./assets/images/tech/resilience4j.svg",
+    "github_repo": "resilience4j/resilience4j",
+    "maven_artifact": "io.github.resilience4j:resilience4j-core",
+    "version_updated_at": "2026-03-14"
+  },
+  {
+    "slug": "dapr",
+    "name": "Dapr",
+    "primary_category": "Cloud",
+    "description": "Distributed Application Runtime, a CNCF-graduated project. Sidecar APIs for service invocation, state, pub/sub, workflows, and secrets in any language.",
+    "initial_release_year": 2019,
+    "current_status": "active",
+    "latest_stable_version": "1.19.2",
+    "website_or_repo": "https://dapr.io",
+    "license": "Apache-2.0",
+    "notable_use_cases": [
+      "microservice building blocks",
+      "event-driven apps",
+      "durable workflows"
+    ],
+    "related_frameworks": [
+      "Kubernetes",
+      "Istio",
+      "Spring Cloud"
+    ],
+    "tags": [
+      "microservices",
+      "sidecar",
+      "cncf",
+      "pub-sub"
+    ],
+    "logo_url": "./assets/images/tech/dapr.svg",
+    "github_repo": "dapr/dapr",
+    "version_updated_at": "2026-11-19"
+  },
+  {
+    "slug": "java",
+    "name": "Java",
+    "primary_category": "Language",
+    "description": "General-purpose, object-oriented language for the JVM. Write once, run anywhere: it powers enterprise backends, Android, and big-data systems, with a new release every six months.",
+    "initial_release_year": 1996,
+    "current_status": "active",
+    "latest_stable_version": "27.0.1",
+    "website_or_repo": "https://openjdk.org",
+    "license": "GPL-2.0-with-classpath-exception",
+    "notable_use_cases": [
+      "enterprise backends",
+      "Android apps",
+      "big data",
+      "financial systems"
+    ],
+    "related_frameworks": [
+      "Kotlin",
+      "Scala",
+      "Spring Framework",
+      "Apache Maven",
+      "Gradle"
+    ],
+    "tags": [
+      "jvm",
+      "object-oriented",
+      "enterprise",
+      "statically-typed"
+    ],
+    "logo_url": "./assets/images/tech/java.svg",
+    "version_updated_at": "2026-11-18"
+  },
+  {
+    "slug": "clojure",
+    "name": "Clojure",
+    "primary_category": "Language",
+    "description": "Dynamic, functional Lisp for the JVM, built around immutable persistent data structures and first-class concurrency primitives.",
+    "initial_release_year": 2007,
+    "current_status": "active",
+    "latest_stable_version": "1.12.7",
+    "website_or_repo": "https://clojure.org",
+    "license": "EPL-1.0",
+    "notable_use_cases": [
+      "data processing",
+      "financial services",
+      "concurrent backends"
+    ],
+    "related_frameworks": [
+      "Java",
+      "Scala",
+      "Kotlin"
+    ],
+    "tags": [
+      "lisp",
+      "functional",
+      "jvm",
+      "immutable"
+    ],
+    "logo_url": "./assets/images/tech/clojure.svg",
+    "github_repo": "clojure/clojure",
+    "maven_artifact": "org.clojure:clojure",
+    "version_updated_at": "2026-11-18"
+  },
+  {
+    "slug": "groovy",
+    "name": "Apache Groovy",
+    "primary_category": "Language",
+    "description": "Dynamic, optionally typed JVM language with concise syntax and strong DSL support. Powers Gradle build scripts, Jenkins pipelines, Grails, and Spock.",
+    "initial_release_year": 2007,
+    "current_status": "active",
+    "latest_stable_version": "6.0.0",
+    "website_or_repo": "https://groovy-lang.org",
+    "license": "Apache-2.0",
+    "notable_use_cases": [
+      "build scripts",
+      "CI pipelines",
+      "DSLs",
+      "scripting"
+    ],
+    "related_frameworks": [
+      "Java",
+      "Gradle",
+      "Grails",
+      "Spock"
+    ],
+    "tags": [
+      "jvm",
+      "dynamic",
+      "scripting",
+      "dsl"
+    ],
+    "logo_url": "./assets/images/tech/groovy.svg",
+    "github_repo": "apache/groovy",
+    "maven_artifact": "org.apache.groovy:groovy",
+    "version_updated_at": "2026-09-19"
+  },
+  {
+    "slug": "nodejs",
+    "name": "Node.js",
+    "primary_category": "Language",
+    "description": "JavaScript runtime built on the V8 engine. Its event-driven, non-blocking I/O brought JavaScript to the server and gave rise to the npm ecosystem.",
+    "initial_release_year": 2009,
+    "current_status": "active",
+    "latest_stable_version": "26.13.1",
+    "website_or_repo": "https://nodejs.org",
+    "license": "MIT",
+    "notable_use_cases": [
+      "web servers",
+      "APIs",
+      "CLI tools",
+      "build tooling"
+    ],
+    "related_frameworks": [
+      "JavaScript",
+      "TypeScript",
+      "Express.js",
+      "Bun",
+      "Deno"
+    ],
+    "tags": [
+      "runtime",
+      "javascript",
+      "v8",
+      "event-loop",
+      "server"
+    ],
+    "logo_url": "./assets/images/tech/nodejs.svg",
+    "version_updated_at": "2026-11-10"
+  },
+  {
+    "slug": "deno",
+    "name": "Deno",
+    "primary_category": "Language",
+    "description": "Secure JavaScript and TypeScript runtime from Node.js creator Ryan Dahl. Sandboxed by default, runs TypeScript natively, and is compatible with Node.js and npm.",
+    "initial_release_year": 2018,
+    "current_status": "active",
+    "latest_stable_version": "2.9.8",
+    "website_or_repo": "https://deno.com",
+    "license": "MIT",
+    "notable_use_cases": [
+      "TypeScript scripts",
+      "edge functions",
+      "web servers"
+    ],
+    "related_frameworks": [
+      "Node.js",
+      "Bun",
+      "TypeScript"
+    ],
+    "tags": [
+      "runtime",
+      "typescript",
+      "secure",
+      "rust"
+    ],
+    "logo_url": "./assets/images/tech/deno.svg",
+    "github_repo": "denoland/deno",
+    "version_updated_at": "2026-10-21"
+  },
+  {
+    "slug": "pnpm",
+    "name": "pnpm",
+    "primary_category": "Build",
+    "description": "Fast, disk-efficient JavaScript package manager. A content-addressable store and strict node_modules layout, with first-class monorepo workspaces.",
+    "initial_release_year": 2016,
+    "current_status": "active",
+    "latest_stable_version": "12.23.0",
+    "website_or_repo": "https://pnpm.io",
+    "license": "MIT",
+    "notable_use_cases": [
+      "monorepos",
+      "CI installs",
+      "dependency management"
+    ],
+    "related_frameworks": [
+      "Node.js",
+      "Turborepo",
+      "Bun"
+    ],
+    "tags": [
+      "package-manager",
+      "monorepo",
+      "node",
+      "fast"
+    ],
+    "logo_url": "./assets/images/tech/pnpm.svg",
+    "github_repo": "pnpm/pnpm",
+    "npm_package": "pnpm",
+    "version_updated_at": "2026-11-22"
+  },
+  {
+    "slug": "turborepo",
+    "name": "Turborepo",
+    "primary_category": "Build",
+    "description": "High-performance build system for JavaScript and TypeScript monorepos, written in Rust. Caches task outputs locally and remotely so work is never done twice.",
+    "initial_release_year": 2021,
+    "current_status": "active",
+    "latest_stable_version": "2.11.13",
+    "website_or_repo": "https://turborepo.com",
+    "license": "MIT",
+    "notable_use_cases": [
+      "monorepo builds",
+      "CI speedups",
+      "remote caching"
+    ],
+    "related_frameworks": [
+      "pnpm",
+      "Next.js",
+      "Vite"
+    ],
+    "tags": [
+      "monorepo",
+      "build-system",
+      "caching",
+      "rust"
+    ],
+    "logo_url": "./assets/images/tech/turborepo.svg",
+    "github_repo": "vercel/turborepo",
+    "npm_package": "turbo",
+    "version_updated_at": "2026-11-18"
+  },
+  {
+    "slug": "babel",
+    "name": "Babel",
+    "primary_category": "Build",
+    "description": "JavaScript compiler that transforms modern syntax and JSX into code for older environments. Its plugin ecosystem powers codemods and language proposals.",
+    "initial_release_year": 2014,
+    "current_status": "active",
+    "latest_stable_version": "8.1.4",
+    "website_or_repo": "https://babeljs.io",
+    "license": "MIT",
+    "notable_use_cases": [
+      "transpiling modern JS",
+      "JSX compilation",
+      "codemods"
+    ],
+    "related_frameworks": [
+      "webpack",
+      "TypeScript",
+      "esbuild"
+    ],
+    "tags": [
+      "compiler",
+      "transpiler",
+      "javascript",
+      "jsx"
+    ],
+    "logo_url": "./assets/images/tech/babel.svg",
+    "github_repo": "babel/babel",
+    "npm_package": "@babel/core",
+    "version_updated_at": "2026-11-27"
+  },
+  {
+    "slug": "rxjs",
+    "name": "RxJS",
+    "primary_category": "Reactive",
+    "description": "Reactive Extensions for JavaScript. Composes asynchronous and event-based programs with observable sequences and a rich operator library; central to Angular.",
+    "initial_release_year": 2012,
+    "current_status": "active",
+    "latest_stable_version": "7.8.2",
+    "website_or_repo": "https://rxjs.dev",
+    "license": "Apache-2.0",
+    "notable_use_cases": [
+      "event stream handling",
+      "Angular apps",
+      "real-time UIs"
+    ],
+    "related_frameworks": [
+      "Angular",
+      "RxJava",
+      "Project Reactor"
+    ],
+    "tags": [
+      "reactive",
+      "observables",
+      "javascript",
+      "streams"
+    ],
+    "logo_url": "./assets/images/tech/rxjs.svg",
+    "github_repo": "ReactiveX/rxjs",
+    "npm_package": "rxjs",
+    "version_updated_at": "2025-02-22"
+  },
+  {
+    "slug": "kotlin-coroutines",
+    "name": "Kotlin Coroutines",
+    "primary_category": "Reactive",
+    "description": "kotlinx.coroutines, JetBrains' library for structured concurrency in Kotlin: suspending functions, Flow for reactive streams, and channels.",
+    "initial_release_year": 2018,
+    "current_status": "active",
+    "latest_stable_version": "1.11.0",
+    "website_or_repo": "https://kotlinlang.org/docs/coroutines-overview.html",
+    "license": "Apache-2.0",
+    "notable_use_cases": [
+      "Android async code",
+      "Kotlin backends",
+      "reactive streams with Flow"
+    ],
+    "related_frameworks": [
+      "Kotlin",
+      "Project Reactor",
+      "RxJava"
+    ],
+    "tags": [
+      "coroutines",
+      "kotlin",
+      "structured-concurrency",
+      "async"
+    ],
+    "logo_url": "./assets/images/tech/kotlin-coroutines.svg",
+    "github_repo": "Kotlin/kotlinx.coroutines",
+    "maven_artifact": "org.jetbrains.kotlinx:kotlinx-coroutines-core",
+    "version_updated_at": "2026-05-07"
+  },
+  {
+    "slug": "apache-pekko",
+    "name": "Apache Pekko",
+    "primary_category": "Reactive",
+    "description": "Apache-licensed fork of Akka 2.6, created after Lightbend's 2022 license change. Actors, streams, clustering, and HTTP for resilient distributed systems.",
+    "initial_release_year": 2023,
+    "current_status": "active",
+    "latest_stable_version": "2.0.0",
+    "website_or_repo": "https://pekko.apache.org",
+    "license": "Apache-2.0",
+    "notable_use_cases": [
+      "actor-based systems",
+      "stream processing",
+      "Akka migration"
+    ],
+    "related_frameworks": [
+      "Akka",
+      "Akka Streams",
+      "Scala"
+    ],
+    "tags": [
+      "actors",
+      "reactive",
+      "scala",
+      "fork"
+    ],
+    "logo_url": "./assets/images/tech/apache-pekko.svg",
+    "github_repo": "apache/pekko",
+    "maven_artifact": "org.apache.pekko:pekko-actor_3",
+    "version_updated_at": "2026-11-02"
+  },
+  {
+    "slug": "koin",
+    "name": "Koin",
+    "primary_category": "IoC",
+    "description": "Pragmatic, lightweight dependency injection framework for Kotlin and Kotlin Multiplatform, configured through a Kotlin DSL without code generation or reflection.",
+    "initial_release_year": 2017,
+    "current_status": "active",
+    "latest_stable_version": "4.2.2",
+    "website_or_repo": "https://insert-koin.io",
+    "license": "Apache-2.0",
+    "notable_use_cases": [
+      "Android apps",
+      "Kotlin Multiplatform",
+      "Ktor backends"
+    ],
+    "related_frameworks": [
+      "Dagger",
+      "Kotlin",
+      "Google Guice"
+    ],
+    "tags": [
+      "dependency-injection",
+      "kotlin",
+      "multiplatform",
+      "dsl"
+    ],
+    "logo_url": "./assets/images/tech/koin.svg",
+    "github_repo": "InsertKoinIO/koin",
+    "maven_artifact": "io.insert-koin:koin-core",
+    "version_updated_at": "2026-06-15"
+  },
+  {
+    "slug": "apollo-graphql",
+    "name": "Apollo GraphQL",
+    "primary_category": "API",
+    "description": "GraphQL platform: Apollo Server for building schemas, Apollo Client for caching data in React and other UIs, and Federation for composing supergraphs.",
+    "initial_release_year": 2016,
+    "current_status": "active",
+    "latest_stable_version": "5.5.2",
+    "website_or_repo": "https://www.apollographql.com",
+    "license": "MIT",
+    "notable_use_cases": [
+      "GraphQL APIs",
+      "client-side data caching",
+      "federated graphs"
+    ],
+    "related_frameworks": [
+      "GraphQL",
+      "React",
+      "Node.js"
+    ],
+    "tags": [
+      "graphql",
+      "federation",
+      "api",
+      "javascript"
+    ],
+    "logo_url": "./assets/images/tech/apollo-graphql.svg",
+    "github_repo": "apollographql/apollo-server",
+    "npm_package": "@apollo/server",
+    "version_updated_at": "2026-11-11"
+  },
+  {
+    "slug": "spring-integration",
+    "name": "Spring Integration",
+    "primary_category": "Other",
+    "description": "Implementation of the Enterprise Integration Patterns on Spring. Lightweight messaging plus adapters for JMS, Kafka, files, FTP, and more.",
+    "initial_release_year": 2008,
+    "current_status": "active",
+    "latest_stable_version": "7.2.0",
+    "website_or_repo": "https://spring.io/projects/spring-integration",
+    "license": "Apache-2.0",
+    "notable_use_cases": [
+      "enterprise integration",
+      "message routing",
+      "file and FTP pipelines"
+    ],
+    "related_frameworks": [
+      "Apache Camel",
+      "Spring Boot",
+      "Mule ESB"
+    ],
+    "tags": [
+      "eip",
+      "messaging",
+      "spring",
+      "integration"
+    ],
+    "logo_url": "./assets/images/tech/spring.png",
+    "github_repo": "spring-projects/spring-integration",
+    "maven_artifact": "org.springframework.integration:spring-integration-core",
+    "version_updated_at": "2026-11-19"
   }
 ]
