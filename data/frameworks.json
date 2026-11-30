@@ -479,7 +479,7 @@
     "description": "Server‑side Java UI framework generating modern web components.",
     "initial_release_year": 2002,
     "current_status": "active",
-    "latest_stable_version": "25.3.8",
+    "latest_stable_version": "25.3.9",
     "website_or_repo": "https://vaadin.com",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -496,7 +496,7 @@
     ],
     "logo_url": "./assets/images/tech/vaadin.png",
     "github_repo": "vaadin/flow",
-    "version_updated_at": "2026-11-23"
+    "version_updated_at": "2026-11-30"
   },
   {
     "slug": "apache-sling",
@@ -1372,7 +1372,7 @@
     "description": "Small‑footprint reactive programming library used by Quarkus.",
     "initial_release_year": 2020,
     "current_status": "active",
-    "latest_stable_version": "3.3.1",
+    "latest_stable_version": "3.3.2",
     "website_or_repo": "https://smallrye.io/smallrye-mutiny",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -1386,7 +1386,7 @@
     ],
     "logo_url": "./assets/images/placeholder.png",
     "github_repo": "smallrye/smallrye-mutiny",
-    "version_updated_at": "2026-10-19"
+    "version_updated_at": "2026-11-30"
   },
   {
     "slug": "quasar",
@@ -1845,7 +1845,7 @@
     "description": "Flexible build system with Groovy/Kotlin DSL and incremental execution.",
     "initial_release_year": 2007,
     "current_status": "active",
-    "latest_stable_version": "9.9.2",
+    "latest_stable_version": "9.9.3",
     "website_or_repo": "https://gradle.org",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -1861,7 +1861,7 @@
     ],
     "logo_url": "./assets/images/tech/gradle.svg",
     "github_repo": "gradle/gradle",
-    "version_updated_at": "2026-11-23"
+    "version_updated_at": "2026-11-30"
   },
   {
     "slug": "apache-ant",
@@ -1893,7 +1893,7 @@
     "description": "Interactive Scala/Java build tool with fast incremental compiler.",
     "initial_release_year": 2008,
     "current_status": "active",
-    "latest_stable_version": "2.1.1",
+    "latest_stable_version": "2.1.2",
     "website_or_repo": "https://www.scala-sbt.org",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -1908,7 +1908,7 @@
     ],
     "logo_url": "./assets/images/tech/sbt.svg",
     "github_repo": "sbt/sbt",
-    "version_updated_at": "2026-11-23"
+    "version_updated_at": "2026-11-30"
   },
   {
     "slug": "bazel",
@@ -3235,7 +3235,7 @@
     "description": "Vue.js meta-framework offering file-system routing, SSR, SSG, and an auto-import system. The Vue equivalent of Next.js.",
     "initial_release_year": 2016,
     "current_status": "active",
-    "latest_stable_version": "4.7.0",
+    "latest_stable_version": "4.7.1",
     "website_or_repo": "https://nuxt.com",
     "license": "MIT",
     "notable_use_cases": [
@@ -3256,7 +3256,7 @@
     "logo_url": "./assets/images/tech/nuxtjs.svg",
     "github_repo": "nuxt/nuxt",
     "npm_package": "nuxt",
-    "version_updated_at": "2026-11-28"
+    "version_updated_at": "2026-11-30"
   },
   {
     "slug": "sveltekit",
@@ -3767,7 +3767,7 @@
     "description": "Open-source ML platform by Google. End-to-end toolkit for building and deploying ML models, from research to production via TF Serving, TF Lite, and TF.js.",
     "initial_release_year": 2015,
     "current_status": "active",
-    "latest_stable_version": "2.21.0",
+    "latest_stable_version": "2.22.0",
     "website_or_repo": "https://www.tensorflow.org",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -3790,7 +3790,7 @@
     "logo_url": "./assets/images/tech/tensorflow.svg",
     "github_repo": "tensorflow/tensorflow",
     "pypi_package": "tensorflow",
-    "version_updated_at": "2026-05-18"
+    "version_updated_at": "2026-11-30"
   },
   {
     "slug": "pytorch",
@@ -4198,7 +4198,7 @@
     "description": "Type-safe API layer for TypeScript full-stack apps. Eliminates the API schema layer by sharing types directly between server and client. Zero code generation.",
     "initial_release_year": 2021,
     "current_status": "active",
-    "latest_stable_version": "11.32.2",
+    "latest_stable_version": "11.35.1",
     "website_or_repo": "https://trpc.io",
     "license": "MIT",
     "notable_use_cases": [
@@ -4220,7 +4220,7 @@
     "logo_url": "./assets/images/tech/trpc.svg",
     "github_repo": "trpc/trpc",
     "npm_package": "@trpc/server",
-    "version_updated_at": "2026-11-28"
+    "version_updated_at": "2026-11-30"
   },
   {
     "slug": "openapi",
@@ -4468,7 +4468,7 @@
     "description": "End-to-end testing framework that runs in-browser. Real-time reload, time-travel debugging, automatic waiting, and screenshots/video on failure.",
     "initial_release_year": 2014,
     "current_status": "active",
-    "latest_stable_version": "16.3.0",
+    "latest_stable_version": "16.4.0",
     "website_or_repo": "https://www.cypress.io",
     "license": "MIT",
     "notable_use_cases": [
@@ -4489,7 +4489,7 @@
     ],
     "logo_url": "./assets/images/tech/cypress.svg",
     "github_repo": "cypress-io/cypress",
-    "version_updated_at": "2026-11-16"
+    "version_updated_at": "2026-11-30"
   },
   {
     "slug": "playwright",
@@ -4652,7 +4652,7 @@
     "description": "JavaScript module bundler optimised for libraries. Tree-shaking removes unused code, and multiple output formats (ESM, CJS, UMD) support broad compatibility.",
     "initial_release_year": 2015,
     "current_status": "active",
-    "latest_stable_version": "4.68.9",
+    "latest_stable_version": "4.69.1",
     "website_or_repo": "https://rollupjs.org",
     "license": "MIT",
     "notable_use_cases": [
@@ -4674,7 +4674,7 @@
     "logo_url": "./assets/images/tech/rollup.svg",
     "github_repo": "rollup/rollup",
     "npm_package": "rollup",
-    "version_updated_at": "2026-11-28"
+    "version_updated_at": "2026-11-30"
   },
   {
     "slug": "bun",
@@ -5795,7 +5795,7 @@
     "description": "The world's most popular open-source relational database. Widely used in LAMP stacks, SaaS applications, and e-commerce. Oracle-owned but community edition is freely available.",
     "initial_release_year": 1995,
     "current_status": "active",
-    "latest_stable_version": "26.10.0",
+    "latest_stable_version": "26.10.0.1",
     "website_or_repo": "https://www.mysql.com",
     "license": "GPL-2.0 / Commercial",
     "notable_use_cases": [
@@ -5818,7 +5818,7 @@
     ],
     "logo_url": "./assets/images/tech/mysql.svg",
     "github_repo": "mysql/mysql-server",
-    "version_updated_at": "2026-10-26"
+    "version_updated_at": "2026-11-30"
   },
   {
     "slug": "mongodb",
@@ -5924,7 +5924,7 @@
     "description": "Open-source column-oriented OLAP database for real-time analytics. Exceptionally fast for analytical queries over billions of rows. Used by major internet companies for clickstream and log data.",
     "initial_release_year": 2016,
     "current_status": "active",
-    "latest_stable_version": "26.8.45.6-lts",
+    "latest_stable_version": "26.3.76.2-lts",
     "website_or_repo": "https://clickhouse.com",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -5947,7 +5947,7 @@
     ],
     "logo_url": "./assets/images/tech/clickhouse.svg",
     "github_repo": "ClickHouse/ClickHouse",
-    "version_updated_at": "2026-11-23"
+    "version_updated_at": "2026-11-30"
   },
   {
     "slug": "apache-cassandra",
@@ -6845,7 +6845,7 @@
     "description": "Python framework for orchestrating role-playing, autonomous AI agents that collaborate as a crew on complex tasks. Built independently of LangChain.",
     "initial_release_year": 2023,
     "current_status": "active",
-    "latest_stable_version": "1.15.45",
+    "latest_stable_version": "1.15.47",
     "website_or_repo": "https://www.crewai.com",
     "license": "MIT",
     "notable_use_cases": [
@@ -6866,7 +6866,7 @@
     "logo_url": "./assets/images/tech/crewai.svg",
     "github_repo": "crewAIInc/crewAI",
     "pypi_package": "crewai",
-    "version_updated_at": "2026-11-24"
+    "version_updated_at": "2026-11-30"
   },
   {
     "slug": "ollama",
@@ -7064,7 +7064,7 @@
     "description": "Python library for data analysis and manipulation built around the DataFrame. The de facto tool for loading, cleaning, and transforming tabular data.",
     "initial_release_year": 2008,
     "current_status": "active",
-    "latest_stable_version": "3.1.1",
+    "latest_stable_version": "3.1.2",
     "website_or_repo": "https://pandas.pydata.org",
     "license": "BSD-3-Clause",
     "notable_use_cases": [
@@ -7088,7 +7088,7 @@
     "logo_url": "./assets/images/tech/pandas.svg",
     "github_repo": "pandas-dev/pandas",
     "pypi_package": "pandas",
-    "version_updated_at": "2026-11-04"
+    "version_updated_at": "2026-11-30"
   },
   {
     "slug": "polars",
@@ -7255,7 +7255,7 @@
     "description": "High-performance, distributed in-memory key-value cache. A simple, battle-tested way to take read load off databases.",
     "initial_release_year": 2003,
     "current_status": "active",
-    "latest_stable_version": "1.6.45",
+    "latest_stable_version": "1.6.46",
     "website_or_repo": "https://memcached.org",
     "license": "BSD-3-Clause",
     "notable_use_cases": [
@@ -7275,7 +7275,7 @@
     ],
     "logo_url": "./assets/images/tech/memcached.svg",
     "github_repo": "memcached/memcached",
-    "version_updated_at": "2026-07-10"
+    "version_updated_at": "2026-11-30"
   },
   {
     "slug": "opensearch",
@@ -7441,7 +7441,7 @@
     "description": "Open-source fork of Terraform created after HashiCorp's 2023 license change. A community-governed, drop-in replacement for infrastructure as code.",
     "initial_release_year": 2023,
     "current_status": "active",
-    "latest_stable_version": "1.13.10",
+    "latest_stable_version": "1.13.11",
     "website_or_repo": "https://opentofu.org",
     "license": "MPL-2.0",
     "notable_use_cases": [
@@ -7462,7 +7462,7 @@
     ],
     "logo_url": "./assets/images/tech/opentofu.svg",
     "github_repo": "opentofu/opentofu",
-    "version_updated_at": "2026-11-23"
+    "version_updated_at": "2026-11-30"
   },
   {
     "slug": "kibana",
@@ -7778,7 +7778,7 @@
     "description": "Open-source web application security scanner, formerly OWASP ZAP. Intercepting proxy, automated active and passive scans, and CI-friendly automation.",
     "initial_release_year": 2010,
     "current_status": "active",
-    "latest_stable_version": "2.17.0",
+    "latest_stable_version": "2.17.1",
     "website_or_repo": "https://www.zaproxy.org",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -7798,7 +7798,7 @@
     ],
     "logo_url": "./assets/images/tech/zap.svg",
     "github_repo": "zaproxy/zaproxy",
-    "version_updated_at": "2025-12-15"
+    "version_updated_at": "2026-11-30"
   },
   {
     "slug": "resilience4j",
@@ -7932,7 +7932,7 @@
     "description": "Dynamic, optionally typed JVM language with concise syntax and strong DSL support. Powers Gradle build scripts, Jenkins pipelines, Grails, and Spock.",
     "initial_release_year": 2007,
     "current_status": "active",
-    "latest_stable_version": "6.0.0",
+    "latest_stable_version": "6.0.1",
     "website_or_repo": "https://groovy-lang.org",
     "license": "Apache-2.0",
     "notable_use_cases": [
@@ -7956,7 +7956,7 @@
     "logo_url": "./assets/images/tech/groovy.svg",
     "github_repo": "apache/groovy",
     "maven_artifact": "org.apache.groovy:groovy",
-    "version_updated_at": "2026-09-19"
+    "version_updated_at": "2026-11-30"
   },
   {
     "slug": "nodejs",
