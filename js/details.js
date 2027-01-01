@@ -34,6 +34,8 @@ let _nextSlug = null;
 // ── Constants ──────────────────────────────────────────────────────────────
 const RAW_JSON = "https://raw.githubusercontent.com/anunnakian/technodex/main/data/frameworks.json";
 
+const SITE_URL = "https://technodex.fr/";
+
 const STATUS_META = {
   active:            { label: "Active",      color: "#15803d", bg: "#f0fdf4", dot: "#22c55e", pulse: true,  shields: "brightgreen" },
   deprecated:        { label: "Deprecated",  color: "#b91c1c", bg: "#fef2f2", dot: "#ef4444", pulse: false, shields: "red"         },
@@ -77,6 +79,39 @@ function buildStatusBadgeUrl(status, name) {
   return `https://img.shields.io/badge/status-${text}-${meta.shields}`;
 }
 
+// ── Page metadata ──────────────────────────────────────────────────────────
+function pageUrl(slug) {
+  return `${SITE_URL}details.html?id=${encodeURIComponent(slug)}`;
+}
+
+function updatePageMeta(fw) {
+  document.title = `${fw.name}: latest version, status and related tools | Technodex`;
+  document.querySelector('meta[name="description"]').content =
+    `${fw.name}: ${fw.description || "framework details"} Latest version, maintenance status and licence.`;
+  const canonical = document.createElement("link");
+  canonical.rel = "canonical";
+  canonical.href = pageUrl(fw.slug);
+  document.head.appendChild(canonical);
+}
+
+// ── Audit offer (outdated tools only) ──────────────────────────────────────
+function auditOffer({ slug, name, current_status }) {
+  const pitch = {
+    deprecated: "Get a written audit of your stack and a plan for replacing it.",
+    "maintenance-only": "Find out whether to keep it, upgrade it or replace it.",
+  }[current_status];
+  if (!pitch) return "";
+  return `
+    <aside class="audit-offer">
+      <div>
+        <strong>Still running ${name}?</strong>
+        <p>${pitch}</p>
+      </div>
+      <a href="./audit.html?tool=${encodeURIComponent(slug)}" class="audit-offer-btn">Get a stack audit</a>
+    </aside>
+  `;
+}
+
 // ── Fetch ──────────────────────────────────────────────────────────────────
 const fetchFrameworkDetails = async () => {
   try {
@@ -90,6 +125,7 @@ const fetchFrameworkDetails = async () => {
       return;
     }
 
+    updatePageMeta(fw);
     displayFrameworkDetails(fw, allFrameworks);
   } catch (err) {
     console.error("Failed to load framework data:", err);
@@ -170,7 +206,12 @@ const displayFrameworkDetails = (fw, allFrameworks) => {
            </div>`
         : ""}
     </div>
+    ${auditOffer(fw)}
   `;
+
+  document.querySelector(".audit-offer-btn")?.addEventListener("click", () => {
+    gtag("event", "audit_offer_click", { tool: fw.slug });
+  });
 
   // ── Tab 2: Details ────────────────────────────────────
   const tagPills = tags.length
@@ -179,10 +220,11 @@ const displayFrameworkDetails = (fw, allFrameworks) => {
 
   const versionBadgeUrl = buildVersionBadgeUrl(fw.slug, name);
   const statusBadgeUrl  = buildStatusBadgeUrl(current_status, name);
-  const mdVersion  = `![${name} version](${versionBadgeUrl})`;
-  const mdStatus   = `![${name} status](${statusBadgeUrl})`;
-  const htmlVersion = `<img alt="${name} version" src="${versionBadgeUrl}">`;
-  const htmlStatus  = `<img alt="${name} status" src="${statusBadgeUrl}">`;
+  const badgeLink  = pageUrl(fw.slug);
+  const mdVersion  = `[![${name} version](${versionBadgeUrl})](${badgeLink})`;
+  const mdStatus   = `[![${name} status](${statusBadgeUrl})](${badgeLink})`;
+  const htmlVersion = `<a href="${badgeLink}"><img alt="${name} version" src="${versionBadgeUrl}"></a>`;
+  const htmlStatus  = `<a href="${badgeLink}"><img alt="${name} status" src="${statusBadgeUrl}"></a>`;
 
   document.getElementById("tab_2").innerHTML = `
     <div class="about">

@@ -1,0 +1,49 @@
+/* Audit offer page. Loaded after main.css, which supplies variables, header and footer. */
+.audit {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 56px 20px 24px;
+  line-height: 1.65;
+}
+
+.audit section + section { margin-top: 48px; }
+
+.audit h1 {
+  font-size: clamp(1.8rem, 6vw, 2.6rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.audit h2 { font-size: 1.3rem; letter-spacing: -0.02em; margin-bottom: 14px; }
+.audit h3 { font-size: 1rem; margin-top: 18px; }
+.audit p, .audit li { color: #4b5563; }
+.audit li strong { color: var(--text-primary); }
+.audit a:not(.audit-btn) { color: #1d4ed8; }
+
+.audit-lead { font-size: 1.1rem; margin-top: 16px; }
+
+.audit-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 28px;
+}
+
+.audit-btn {
+  padding: 13px 24px;
+  border-radius: 10px;
+  background: #1d4ed8;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.audit-btn:hover { background: #1e40af; }
+.audit-btn:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+.audit-price strong { font-size: 1.25rem; }
+.audit-note { margin-top: 14px; font-size: 0.9rem; }
+
+.audit-list { padding-left: 22px; }
+.audit-list li + li { margin-top: 10px; }
