@@ -1,56 +1,89 @@
 // ── State ──────────────────────────────────────────────────────────────────
 const state = {
   all: [],           // raw data from JSON
-  filtered: [],      // after category + sort applied
   category: 'all',
+  status: 'all',
   sort: 'default',
   search: '',
-  favorites: new Set(JSON.parse(localStorage.getItem('tdx_favs') || '[]')),
-  compare: [],       // up to 3 slugs
-  renderedCount: 0,
+  favorites: readFavorites(),
+  compare: [],       // up to MAX_COMPARE slugs
 };
 
-const NEW_DAYS = 30; // version updated within this many days counts as "new"
+const MAX_COMPARE = 3;
+const PLACEHOLDER = './assets/images/placeholder.png';
+
+// In display order, which is also the order used when sorting by status.
+const STATUSES = {
+  'active':           'Active',
+  'maintenance-only': 'Maintenance',
+  'deprecated':       'End of life',
+};
 
 // ── DOM refs ───────────────────────────────────────────────────────────────
-const frameworkGrid  = document.getElementById('framework-grid');
-const loader         = document.querySelector('.spinner');
-const resultsEl      = document.getElementById('search-results');
-const filterBar      = document.getElementById('filterBar');
-const sortSelect     = document.getElementById('sortSelect');
-const compareTray    = document.getElementById('compareTray');
-const compareSlots   = document.getElementById('compareSlots');
-const compareBtn     = document.getElementById('compareBtn');
-const compareClearBtn= document.getElementById('compareClearBtn');
-const compareModal   = document.getElementById('compareModal');
+const searchbar       = document.getElementById('searchbar');
+const categoryList    = document.getElementById('categoryList');
+const statusList      = document.getElementById('statusList');
+const categorySelect  = document.getElementById('categorySelect');
+const statusSelect    = document.getElementById('statusSelect');
+const sortSelect      = document.getElementById('sortSelect');
+const toolCount       = document.getElementById('toolCount');
+const toolsTable      = document.getElementById('toolsTable');
+const toolRows        = document.getElementById('toolRows');
+const tableMessage    = document.getElementById('tableMessage');
+const tableMessageText = document.getElementById('tableMessageText');
+const clearFilters    = document.getElementById('clearFilters');
+const compareTray     = document.getElementById('compareTray');
+const compareSlots    = document.getElementById('compareSlots');
+const compareBtn      = document.getElementById('compareBtn');
+const compareClearBtn = document.getElementById('compareClearBtn');
+const compareModal    = document.getElementById('compareModal');
 const compareModalClose = document.getElementById('compareModalClose');
 const compareModalContent = document.getElementById('compareModalContent');
 
-const PAGE_SIZE = 20;
+// ── Helpers ────────────────────────────────────────────────────────────────
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+}
 
-// ── Sentinel / IntersectionObserver ───────────────────────────────────────
-const sentinel = document.createElement('div');
-sentinel.id = 'scroll-sentinel';
-frameworkGrid.after(sentinel);
+function categorySlug(fw) {
+  return fw.primary_category.toLowerCase().replace(/[^a-z0-9]/g, '-');
+}
 
-const observer = new IntersectionObserver((entries) => {
-  if (entries[0].isIntersecting) renderNextBatch();
-}, { rootMargin: '300px' });
+function statusLabel(fw) {
+  return STATUSES[fw.current_status] || fw.current_status || 'Unknown';
+}
 
+function formatDate(isoDate) {
+  if (!isoDate) return '–';
+  return new Date(isoDate).toLocaleDateString('en-GB', {
+    day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+  });
+}
+
+function logoHTML(fw, size) {
+  return `<img src="${escapeHTML(fw.logo_url || PLACEHOLDER)}" alt="" width="${size}" height="${size}" loading="lazy" onerror="this.onerror=null;this.src='${PLACEHOLDER}'">`;
+}
 
 // ── URL state ──────────────────────────────────────────────────────────────
+// Links can be old or hand-edited, so unknown values fall back to the defaults.
 function readURL() {
   const p = new URLSearchParams(location.search);
-  state.category = p.get('cat') || 'all';
-  state.sort     = p.get('sort') || 'default';
-  state.search   = p.get('q') || '';
-  const cmp = p.get('compare');
-  if (cmp) state.compare = cmp.split(',').filter(Boolean).slice(0, 3);
+  const cat = p.get('cat');
+  const sort = p.get('sort');
+  const status = p.get('status');
+  if (state.all.some(fw => categorySlug(fw) === cat)) state.category = cat;
+  if (Object.hasOwn(STATUSES, status)) state.status = status;
+  if ([...sortSelect.options].some(o => o.value === sort)) state.sort = sort;
+  state.search = (p.get('q') || '').toLowerCase().trim();
+  state.compare = [...new Set((p.get('compare') || '').split(','))]
+    .filter(slug => state.all.some(fw => fw.slug === slug))
+    .slice(0, MAX_COMPARE);
 }
 
 function writeURL() {
   const p = new URLSearchParams();
   if (state.category !== 'all')     p.set('cat',     state.category);
+  if (state.status   !== 'all')     p.set('status',  state.status);
   if (state.sort     !== 'default') p.set('sort',    state.sort);
   if (state.search)                 p.set('q',       state.search);
   if (state.compare.length)         p.set('compare', state.compare.join(','));
@@ -60,457 +93,320 @@ function writeURL() {
 
 // ── Fetch ──────────────────────────────────────────────────────────────────
 async function fetchFrameworks() {
-  loader.classList.add('visible');
-  const res = await fetch('./data/frameworks.json');
-  state.all = await res.json();
-  loader.classList.remove('visible');
+  try {
+    const res = await fetch('./data/frameworks.json');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    state.all = await res.json();
+  } catch (err) {
+    console.error(err);
+    tableMessageText.textContent = 'The list could not be loaded. Please reload the page.';
+    return;
+  }
 
   readURL();
-  buildFilterBar();
-  syncFilterUI();
+  searchbar.value = state.search;
   applyFilters();
-  observer.observe(sentinel);
-
-  if (state.compare.length) {
-    updateCompareTray();
-    if (state.compare.length >= 2) openCompareModal();
-  }
+  updateCompare();
+  if (state.compare.length >= 2) openCompareModal();
 }
 
-// ── Category filter bar ────────────────────────────────────────────────────
-function buildFilterBar() {
-  const cats = [...new Set(state.all.map(fw => fw.primary_category))].sort();
-  cats.forEach(cat => {
-    const btn = document.createElement('button');
-    btn.className = 'filter-btn';
-    btn.dataset.category = cat.toLowerCase().replace(/[^a-z0-9]/g, '-');
-    btn.textContent = cat;
-    btn.addEventListener('click', () => {
-      state.category = btn.dataset.category;
-      writeURL();
-      syncFilterUI();
-      applyFilters();
+// ── Filtering ──────────────────────────────────────────────────────────────
+// `skip` leaves one filter out, so its own options can show how many tools each would give.
+function matches(fw, skip) {
+  if (skip !== 'category' && state.category !== 'all' && categorySlug(fw) !== state.category) return false;
+  if (skip !== 'status' && state.status !== 'all' && fw.current_status !== state.status) return false;
+  return !state.search ||
+    fw.name.toLowerCase().includes(state.search) ||
+    (fw.tags || []).some(t => t.toLowerCase().includes(state.search));
+}
+
+function applyFilters() {
+  const rows = sortFrameworks(state.all.filter(fw => matches(fw)));
+
+  toolCount.textContent = rows.length === state.all.length
+    ? `${rows.length} tools`
+    : `${rows.length} of ${state.all.length} tools`;
+
+  renderFilters();
+  renderSort();
+
+  toolRows.innerHTML = rows.map(rowHTML).join('');
+  toolsTable.classList.toggle('one-category', state.category !== 'all');
+  toolsTable.hidden = rows.length === 0;
+  tableMessage.hidden = rows.length > 0;
+  tableMessageText.textContent = 'No tools match these filters.';
+  clearFilters.hidden = false;
+}
+
+function setFilter(key, value) {
+  state[key] = value;
+  writeURL();
+  applyFilters();
+}
+
+// Called from the oninput attribute in index.html.
+function search_frameworks() {
+  setFilter('search', searchbar.value.toLowerCase().trim());
+}
+
+clearFilters.addEventListener('click', () => {
+  state.category = 'all';
+  state.status = 'all';
+  searchbar.value = '';
+  search_frameworks();
+  searchbar.focus();
+});
+
+// ── Filter lists (sidebar) and menus (small screens) ───────────────────────
+function renderFilters() {
+  const categories = new Map(state.all.map(fw => [categorySlug(fw), fw.primary_category]));
+  const sorted = [...categories].sort((a, b) => a[1].localeCompare(b[1]));
+  renderFilter('category', sorted, categorySlug, categoryList, categorySelect);
+  renderFilter('status', Object.entries(STATUSES), fw => fw.current_status, statusList, statusSelect);
+}
+
+function renderFilter(key, options, valueOf, list, select) {
+  const candidates = state.all.filter(fw => matches(fw, key));
+  const entries = [
+    ['all', 'All', candidates.length],
+    ...options.map(([value, label]) =>
+      [value, label, candidates.filter(fw => valueOf(fw) === value).length]),
+  ];
+
+  // Built once, then updated in place so keyboard focus stays on the clicked filter.
+  if (!list.children.length) {
+    list.innerHTML = entries.map(([value, label]) => `
+      <button type="button" class="filter-btn" data-value="${escapeHTML(value)}">
+        <span>${escapeHTML(label)}</span><span class="filter-count"></span>
+      </button>`).join('');
+    select.innerHTML = entries.map(([value]) => `<option value="${escapeHTML(value)}"></option>`).join('');
+    list.addEventListener('click', e => {
+      const btn = e.target.closest('.filter-btn');
+      if (btn) setFilter(key, btn.dataset.value);
     });
-    filterBar.appendChild(btn);
-  });
+    select.addEventListener('change', () => setFilter(key, select.value));
+  }
 
-  document.querySelector('.filter-btn[data-category="all"]').addEventListener('click', () => {
-    state.category = 'all';
-    writeURL();
-    syncFilterUI();
-    applyFilters();
+  entries.forEach(([value, label, count], i) => {
+    const btn = list.children[i];
+    btn.setAttribute('aria-pressed', String(value === state[key]));
+    btn.classList.toggle('empty', count === 0);
+    btn.querySelector('.filter-count').textContent = count;
+    select.options[i].textContent = `${label} (${count})`;
   });
-}
-
-function syncFilterUI() {
-  filterBar.querySelectorAll('.filter-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.category === state.category);
-  });
-  sortSelect.value = state.sort;
-  if (state.search) document.getElementById('searchbar').value = state.search;
+  select.value = state[key];
 }
 
 // ── Sort ───────────────────────────────────────────────────────────────────
-sortSelect.addEventListener('change', () => {
-  state.sort = sortSelect.value;
-  writeURL();
-  applyFilters();
-});
+// Missing values go last in both directions.
+function compareBy(valueOf, direction) {
+  return (a, b) => {
+    const x = valueOf(a);
+    const y = valueOf(b);
+    if (!x || !y) return (x ? 0 : 1) - (y ? 0 : 1);
+    return direction * (typeof x === 'string' ? x.localeCompare(y) : x - y);
+  };
+}
+
+const SORTS = {
+  'az':           compareBy(fw => fw.name, 1),
+  'za':           compareBy(fw => fw.name, -1),
+  'status':       compareBy(statusRank, 1),
+  'status-desc':  compareBy(statusRank, -1),
+  'year-asc':     compareBy(fw => fw.initial_release_year, 1),
+  'year-desc':    compareBy(fw => fw.initial_release_year, -1),
+  'updated-asc':  compareBy(fw => fw.version_updated_at, 1),
+  'updated-desc': compareBy(fw => fw.version_updated_at, -1),
+};
+
+function statusRank(fw) {
+  return Object.keys(STATUSES).indexOf(fw.current_status) + 1;
+}
 
 function sortFrameworks(arr) {
-  const copy = [...arr];
-  switch (state.sort) {
-    case 'az':        return copy.sort((a, b) => a.name.localeCompare(b.name));
-    case 'za':        return copy.sort((a, b) => b.name.localeCompare(a.name));
-    case 'year-asc':  return copy.sort((a, b) => (a.initial_release_year || 9999) - (b.initial_release_year || 9999));
-    case 'year-desc': return copy.sort((a, b) => (b.initial_release_year || 0) - (a.initial_release_year || 0));
-    case 'status':    return copy.sort((a, b) => (a.current_status || '').localeCompare(b.current_status || ''));
-    default:          return copy;
-  }
+  return SORTS[state.sort] ? [...arr].sort(SORTS[state.sort]) : arr;
 }
 
-// ── Apply filters + re-render ──────────────────────────────────────────────
-function applyFilters() {
-  let result = state.all;
-
-  if (state.category !== 'all') {
-    result = result.filter(fw =>
-      fw.primary_category.toLowerCase().replace(/[^a-z0-9]/g, '-') === state.category
-    );
-  }
-
-  state.filtered = sortFrameworks(result);
-  state.renderedCount = 0;
-  frameworkGrid.innerHTML = '';
-
-  const countEl = document.getElementById('toolCount');
-  if (countEl) {
-    countEl.textContent = state.filtered.length === state.all.length
-      ? `${state.all.length} tools`
-      : `${state.filtered.length} of ${state.all.length}`;
-  }
-
-  renderNextBatch();
+function renderSort() {
+  sortSelect.value = state.sort;
+  toolsTable.querySelectorAll('th[data-sort]').forEach(th => {
+    if (!th.dataset.sort.split(',').includes(state.sort)) {
+      th.removeAttribute('aria-sort');
+      return;
+    }
+    const ascending = ['az', 'status', 'year-asc', 'updated-asc'].includes(state.sort);
+    th.setAttribute('aria-sort', ascending ? 'ascending' : 'descending');
+  });
 }
 
-// ── Render batch ───────────────────────────────────────────────────────────
-function renderNextBatch() {
-  if (state.search) return;
-  if (state.renderedCount >= state.filtered.length) return;
-  const batch = state.filtered.slice(state.renderedCount, state.renderedCount + PAGE_SIZE);
-  batch.forEach(createFrameworkCard);
-  state.renderedCount += batch.length;
-  if (state.renderedCount >= state.filtered.length) observer.disconnect();
-  else observer.observe(sentinel);
-}
+sortSelect.addEventListener('change', () => setFilter('sort', sortSelect.value));
 
-// ── "What's new" detection ─────────────────────────────────────────────────
-function isNew(fw) {
-  const ts = fw.version_updated_at;
-  if (!ts) return false;
-  const days = (Date.now() - new Date(ts).getTime()) / 86400000;
-  return days <= NEW_DAYS;
-}
+toolsTable.querySelectorAll('th[data-sort] button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const [first, second] = btn.parentElement.dataset.sort.split(',');
+    setFilter('sort', state.sort === first ? second : first);
+  });
+});
 
-// ── Helpers ────────────────────────────────────────────────────────────────
-function daysSince(dateStr) {
-  if (!dateStr) return null;
-  return Math.floor((Date.now() - new Date(dateStr).getTime()) / 86400000);
-}
+// ── Rows ───────────────────────────────────────────────────────────────────
+function rowHTML(fw) {
+  const name = escapeHTML(fw.name);
+  const slug = escapeHTML(fw.slug);
+  const version = escapeHTML(fw.latest_stable_version || '–');
+  const licence = escapeHTML(fw.license || '–');
+  const description = escapeHTML(fw.description || '');
+  const status = Object.hasOwn(STATUSES, fw.current_status) ? fw.current_status : 'unknown';
+  const compared = state.compare.includes(fw.slug);
 
-function healthSignal(fw) {
-  const { current_status, version_updated_at } = fw;
-  if (current_status === 'deprecated') {
-    return { label: 'End of life',          color: '#b91c1c', bg: '#fef2f2', dot: '#ef4444', pulse: false };
-  }
-  if (current_status === 'maintenance-only') {
-    return { label: 'Maintenance',   color: '#c2410c', bg: '#fff7ed', dot: '#f97316', pulse: false };
-  }
-  const days = daysSince(version_updated_at);
-  if (days === null) return { label: 'Active',       color: '#15803d', bg: '#f0fdf4', dot: '#22c55e', pulse: true  };
-  if (days <= 30)    return { label: 'Just updated', color: '#15803d', bg: '#f0fdf4', dot: '#22c55e', pulse: true  };
-  if (days <= 180)   return { label: 'Active',       color: '#15803d', bg: '#f0fdf4', dot: '#22c55e', pulse: true  };
-  if (days <= 365)   return { label: 'Slowing down', color: '#4d7c0f', bg: '#f7fee7', dot: '#84cc16', pulse: false };
-  return { label: `${Math.floor(days / 30)}mo stale`, color: '#b45309', bg: '#fffbeb', dot: '#f59e0b', pulse: false };
-}
-
-// ── Card creation ──────────────────────────────────────────────────────────
-function createFrameworkCard(fw) {
-  const {
-    name                 = 'Unknown',
-    logo_url,
-    primary_category     = 'Other',
-    current_status       = 'unknown',
-    initial_release_year,
-    description,
-    latest_stable_version,
-    license,
-    tags                 = [],
-    website_or_repo
-  } = fw;
-
-  const catSlug = primary_category.toLowerCase().replace(/[^a-z0-9]/g, '-');
-  const cardId  = fw.slug || name.toLowerCase().replace(/\s+/g, '-');
-  const h       = healthSignal(fw);
-
-  // Wrapper
-  const wrapper = document.createElement('div');
-  wrapper.className = 'card-wrapper';
-
-  // "What's new" badge
-  if (isNew(fw)) {
-    const badge = document.createElement('span');
-    badge.className = 'new-badge';
-    badge.textContent = 'New';
-    wrapper.appendChild(badge);
-  }
-
-  // Card link + card
-  const cardLink = document.createElement('a');
-  cardLink.href = `details.html?id=${fw.slug}`;
-  cardLink.setAttribute('aria-label', name);
-  cardLink.classList.add('cardContainer');
-  cardLink.dataset.search = name.toLowerCase();
-
-  const card = document.createElement('div');
-  card.className = 'card';
-  card.id = cardId;
-  card.dataset.category = catSlug;
-
-  card.innerHTML = `
-    <div class="front side">
-      <div class="img-container">
-        <img class="image" src="${logo_url || './assets/images/placeholder.png'}" alt="${name} logo" onerror="this.src='./assets/images/placeholder.png';this.onerror=null;">
-      </div>
-      <div class="number"><span>${latest_stable_version || 'N/A'}</span></div>
-      <h3 class="name" title="${name}">${name}</h3>
-      <div class="category">
-        <div class="framework__category__bg ${catSlug}">${primary_category.toUpperCase()}</div>
-      </div>
-      <div class="status-indicator">
-        <span class="status-badge" style="background:${h.bg};color:${h.color}">
-          <span class="status-dot${h.pulse ? ' pulse' : ''}" style="background:${h.dot}"></span>${h.label}
-        </span>
-      </div>
-    </div>
-
-    <div class="back side" aria-hidden="true">
-      <div class="framework-info">
-        <div class="back-name">${name}</div>
-        <div class="description">
-          <p>${description || 'No description available'}</p>
-        </div>
-        <div class="back-bottom">
-          <div class="back-divider"></div>
-          <div class="stats">
-            <div class="stat-item">
-              <span class="label">Released</span>
-              <span class="value">${String(initial_release_year || '????')}</span>
-            </div>
-            <div class="stat-item">
-              <span class="label">Version</span>
-              <span class="value">${latest_stable_version || 'N/A'}</span>
-            </div>
-            <div class="stat-item">
-              <span class="label">License</span>
-              <span class="value">${license || 'Unknown'}</span>
-            </div>
+  return `
+    <tr role="row" data-slug="${slug}">
+      <td role="cell" class="col-name">
+        <div class="tool">
+          ${logoHTML(fw, 24)}
+          <div class="tool-text">
+            <a href="./details.html?id=${encodeURIComponent(fw.slug)}">${name}</a>
+            <p title="${description}">${description}</p>
           </div>
-          ${tags.length ? `<div class="tags">${tags.slice(0, 3).map(t => `<span class="tag">${t}</span>`).join('')}</div>` : ''}
-          ${website_or_repo ? `<div class="links"><span class="repo-link">↗ View Project</span></div>` : ''}
         </div>
-      </div>
-    </div>
-  `;
-
-  cardLink.appendChild(card);
-  wrapper.appendChild(cardLink);
-
-  // Action buttons (favorite + compare)
-  const actions = document.createElement('div');
-  actions.className = 'card-actions';
-
-  // Favorite button
-  const favBtn = document.createElement('button');
-  favBtn.className = 'card-action-btn fav-btn';
-  favBtn.setAttribute('aria-label', 'Add to favorites');
-  favBtn.innerHTML = '<i class="fas fa-star" aria-hidden="true"></i>';
-  favBtn.title = 'Favorite';
-  if (state.favorites.has(fw.slug)) {
-    favBtn.classList.add('favorited');
-    favBtn.setAttribute('aria-pressed', 'true');
-  }
-  favBtn.addEventListener('click', (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    toggleFavorite(fw.slug, favBtn);
-  });
-
-  // Compare button
-  const cmpBtn = document.createElement('button');
-  cmpBtn.className = 'card-action-btn compare-add-btn';
-  cmpBtn.setAttribute('aria-label', 'Add to comparison');
-  cmpBtn.innerHTML = '<i class="fas fa-balance-scale" aria-hidden="true"></i>';
-  cmpBtn.title = 'Compare';
-  if (state.compare.includes(fw.slug)) {
-    cmpBtn.classList.add('in-compare');
-    cmpBtn.setAttribute('aria-pressed', 'true');
-  }
-  cmpBtn.addEventListener('click', (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    toggleCompare(fw, cmpBtn);
-  });
-
-  actions.appendChild(favBtn);
-  actions.appendChild(cmpBtn);
-  wrapper.appendChild(actions);
-
-  frameworkGrid.appendChild(wrapper);
+      </td>
+      <td role="cell" class="col-category">${escapeHTML(fw.primary_category)}</td>
+      <td role="cell" class="col-version" title="${version}">${version}</td>
+      <td role="cell" class="col-status"><span class="status status-${status}">${escapeHTML(statusLabel(fw))}</span></td>
+      <td role="cell" class="col-licence" title="${licence}">${licence}</td>
+      <td role="cell" class="col-released">${escapeHTML(fw.initial_release_year || '–')}</td>
+      <td role="cell" class="col-updated">${formatDate(fw.version_updated_at)}</td>
+      <td role="cell" class="col-actions">
+        <button type="button" class="icon-btn fav-btn" aria-label="Favourite ${name}" title="Favourite" aria-pressed="${state.favorites.has(fw.slug)}"><svg aria-hidden="true"><use href="#icon-star"/></svg></button>
+        <button type="button" class="icon-btn compare-add-btn" aria-label="Compare ${name}" title="Compare" aria-pressed="${compared}"${!compared && state.compare.length >= MAX_COMPARE ? ' disabled' : ''}><svg aria-hidden="true"><use href="#icon-compare"/></svg></button>
+      </td>
+    </tr>`;
 }
+
+toolRows.addEventListener('click', e => {
+  const btn = e.target.closest('.icon-btn');
+  if (!btn) return;
+  const { slug } = btn.closest('tr').dataset;
+  if (btn.classList.contains('fav-btn')) toggleFavorite(slug, btn);
+  else toggleCompare(slug);
+});
 
 // ── Favorites ──────────────────────────────────────────────────────────────
-function toggleFavorite(slug, btn) {
-  if (state.favorites.has(slug)) {
-    state.favorites.delete(slug);
-    btn.classList.remove('favorited');
-    btn.setAttribute('aria-pressed', 'false');
-  } else {
-    state.favorites.add(slug);
-    btn.classList.add('favorited');
-    btn.setAttribute('aria-pressed', 'true');
+function readFavorites() {
+  try {
+    return new Set(JSON.parse(localStorage.getItem('tdx_favs') || '[]'));
+  } catch {
+    return new Set();
   }
+}
+
+function toggleFavorite(slug, btn) {
+  if (!state.favorites.delete(slug)) state.favorites.add(slug);
+  btn.setAttribute('aria-pressed', String(state.favorites.has(slug)));
   localStorage.setItem('tdx_favs', JSON.stringify([...state.favorites]));
 }
 
 // ── Comparison ─────────────────────────────────────────────────────────────
-function toggleCompare(fw, btn) {
-  const idx = state.compare.findIndex(s => s === fw.slug);
-  if (idx !== -1) {
-    state.compare.splice(idx, 1);
-    btn.classList.remove('in-compare');
-    btn.setAttribute('aria-pressed', 'false');
-  } else {
-    if (state.compare.length >= 3) return;
-    state.compare.push(fw.slug);
-    btn.classList.add('in-compare');
-    btn.setAttribute('aria-pressed', 'true');
-  }
-  updateCompareTray();
+function toggleCompare(slug) {
+  if (state.compare.includes(slug)) state.compare = state.compare.filter(s => s !== slug);
+  else if (state.compare.length < MAX_COMPARE) state.compare.push(slug);
+  updateCompare();
 }
 
-function updateCompareTray() {
+function comparedFrameworks() {
+  return state.compare.map(slug => state.all.find(fw => fw.slug === slug));
+}
+
+function updateCompare() {
   writeURL();
   const count = state.compare.length;
   compareTray.hidden = count === 0;
+  document.body.classList.toggle('has-tray', count > 0);
   compareBtn.disabled = count < 2;
 
-  compareSlots.innerHTML = '';
-  state.compare.forEach(slug => {
-    const fw = state.all.find(f => f.slug === slug);
-    if (!fw) return;
-    const slot = document.createElement('div');
-    slot.className = 'compare-slot';
-    slot.innerHTML = `
-      <img src="${fw.logo_url || './assets/images/placeholder.png'}" alt="${fw.name}" onerror="this.src='./assets/images/placeholder.png';this.onerror=null;">
-      <span>${fw.name}</span>
-      <button class="compare-slot-remove" aria-label="Remove ${fw.name}">✕</button>
-    `;
-    slot.querySelector('.compare-slot-remove').addEventListener('click', () => {
-      removeFromCompare(slug);
-    });
-    compareSlots.appendChild(slot);
+  compareSlots.innerHTML = comparedFrameworks().map(fw => `
+    <div class="compare-slot">
+      ${logoHTML(fw, 18)}
+      <span>${escapeHTML(fw.name)}</span>
+      <button type="button" class="compare-slot-remove" data-slug="${escapeHTML(fw.slug)}" aria-label="Remove ${escapeHTML(fw.name)}">✕</button>
+    </div>`).join('');
+
+  toolRows.querySelectorAll('.compare-add-btn').forEach(btn => {
+    const selected = state.compare.includes(btn.closest('tr').dataset.slug);
+    btn.setAttribute('aria-pressed', String(selected));
+    btn.disabled = !selected && count >= MAX_COMPARE;
   });
 }
 
-function removeFromCompare(slug) {
-  state.compare = state.compare.filter(s => s !== slug);
-  // Update pressed state on any visible button
-  document.querySelectorAll('.compare-add-btn').forEach(btn => {
-    const wrapper = btn.closest('.card-wrapper');
-    const link = wrapper && wrapper.querySelector('a.cardContainer');
-    if (link && link.href.includes(`id=${slug}`)) {
-      btn.classList.remove('in-compare');
-      btn.setAttribute('aria-pressed', 'false');
-    }
-  });
-  updateCompareTray();
-}
+compareSlots.addEventListener('click', e => {
+  const btn = e.target.closest('.compare-slot-remove');
+  if (btn) toggleCompare(btn.dataset.slug);
+});
 
 compareClearBtn.addEventListener('click', () => {
   state.compare = [];
-  document.querySelectorAll('.compare-add-btn.in-compare').forEach(btn => {
-    btn.classList.remove('in-compare');
-    btn.setAttribute('aria-pressed', 'false');
-  });
-  updateCompareTray();
+  updateCompare();
 });
 
 compareBtn.addEventListener('click', openCompareModal);
 
 function openCompareModal() {
-  const fws = state.compare.map(slug => state.all.find(f => f.slug === slug)).filter(Boolean);
+  const fws = comparedFrameworks();
   if (fws.length < 2) return;
 
-  compareModalContent.style.gridTemplateColumns = `160px repeat(${fws.length}, 1fr)`;
-
   const rows = [
-    { label: 'Category',  key: fw => fw.primary_category },
-    { label: 'Status',    key: fw => fw.current_status },
-    { label: 'Released',  key: fw => String(fw.initial_release_year || '—') },
-    { label: 'Version',   key: fw => fw.latest_stable_version || '—' },
-    { label: 'License',   key: fw => fw.license || '—' },
-    { label: 'Tags',      key: fw => (fw.tags || []).slice(0, 4).join(', ') || '—' },
+    ['Category', fw => fw.primary_category],
+    ['Status',   statusLabel],
+    ['Released', fw => fw.initial_release_year || '–'],
+    ['Version',  fw => fw.latest_stable_version || '–'],
+    ['Updated',  fw => formatDate(fw.version_updated_at)],
+    ['Licence',  fw => fw.license || '–'],
+    ['Tags',     fw => (fw.tags || []).slice(0, 4).join(', ') || '–'],
   ];
 
-  let html = '';
+  compareModalContent.innerHTML = `
+    <table class="compare-table">
+      <thead>
+        <tr><td></td>${fws.map(fw => `<th scope="col">${logoHTML(fw, 32)}${escapeHTML(fw.name)}</th>`).join('')}</tr>
+      </thead>
+      <tbody>
+        ${rows.map(([label, valueOf]) => `
+          <tr><th scope="row">${label}</th>${fws.map(fw => `<td>${escapeHTML(valueOf(fw))}</td>`).join('')}</tr>`).join('')}
+      </tbody>
+    </table>`;
 
-  // Header row — label placeholder + one col per fw
-  html += `<div class="compare-header-col label-col"></div>`;
-  fws.forEach(fw => {
-    html += `
-      <div class="compare-header-col">
-        <img src="${fw.logo_url || './assets/images/placeholder.png'}" alt="${fw.name}" onerror="this.src='./assets/images/placeholder.png';this.onerror=null;">
-        <div class="compare-header-name">${fw.name}</div>
-      </div>`;
-  });
-
-  // Data rows — each row is a label cell + one value cell per fw (all flat grid children)
-  rows.forEach(row => {
-    html += `<div class="compare-row-label">${row.label}</div>`;
-    fws.forEach(fw => {
-      html += `<div class="compare-row-val">${row.key(fw)}</div>`;
-    });
-  });
-
-  compareModalContent.innerHTML = html;
   compareModal.hidden = false;
   document.body.style.overflow = 'hidden';
+  compareModalClose.focus();
 }
-
-compareModalClose.addEventListener('click', closeCompareModal);
-compareModal.addEventListener('click', (e) => {
-  if (e.target === compareModal) closeCompareModal();
-});
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && !compareModal.hidden) closeCompareModal();
-});
 
 function closeCompareModal() {
   compareModal.hidden = true;
   document.body.style.overflow = '';
+  compareBtn.focus();
 }
 
-// ── Search ─────────────────────────────────────────────────────────────────
-function search_frameworks() {
-  const input = document.getElementById('searchbar').value.toLowerCase().trim();
-  state.search = input;
-  writeURL();
+compareModalClose.addEventListener('click', closeCompareModal);
+compareModal.addEventListener('click', e => {
+  if (e.target === compareModal) closeCompareModal();
+});
 
-  if (!input) {
-    frameworkGrid.style.display = '';
-    resultsEl.style.display = 'none';
+// ── Keyboard ───────────────────────────────────────────────────────────────
+document.addEventListener('keydown', e => {
+  if (!compareModal.hidden) {
+    if (e.key === 'Escape') closeCompareModal();
+    // The close button is the only control in the dialog, so Tab stays on it.
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      compareModalClose.focus();
+    }
     return;
   }
-
-  frameworkGrid.style.display = 'none';
-
-  const matches = state.all.filter(fw =>
-    fw.name.toLowerCase().includes(input) ||
-    (fw.tags || []).some(t => t.toLowerCase().includes(input))
-  );
-
-  if (matches.length === 0) {
-    resultsEl.innerHTML = `<p class="search-no-results">No results for "<strong>${input}</strong>"</p>`;
-  } else {
-    resultsEl.innerHTML = matches.map(fw => `
-      <a href="details.html?id=${fw.slug}" class="search-result-item">
-        <img class="search-result-logo" src="${fw.logo_url || './assets/images/placeholder.png'}" alt="${fw.name} logo" onerror="this.src='./assets/images/placeholder.png'">
-        <span class="search-result-name">${fw.name}</span>
-        <span class="search-result-category">${fw.primary_category}</span>
-        <span class="badge badge-sm badge-${fw.current_status.replace(/[^a-z0-9]/g, '-')}">${fw.current_status}</span>
-      </a>
-    `).join('');
+  const typing = e.target.closest?.('input, textarea, select');
+  if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    e.preventDefault();
+    searchbar.focus();
+    searchbar.select();
   }
-
-  resultsEl.style.display = 'block';
-}
-
-// ── Scroll buttons ─────────────────────────────────────────────────────────
-window.addEventListener('scroll', function () {
-  const top  = document.getElementById('scrollToTopBtn');
-  const down = document.getElementById('scrollToDownBtn');
-  const show = window.scrollY > 100;
-  top.style.display  = show ? 'block' : 'none';
-  down.style.display = show ? 'block' : 'none';
-});
-
-document.getElementById('scrollToTopBtn').addEventListener('click', () => {
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-});
-
-document.getElementById('scrollToDownBtn').addEventListener('click', () => {
-  window.scrollTo({ top: 999999, behavior: 'smooth' });
 });
 
 // ── Boot ───────────────────────────────────────────────────────────────────

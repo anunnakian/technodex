@@ -8,7 +8,7 @@ Patterns that appear across multiple files. Check here before making structural 
 
 `data/frameworks.json` is a flat array consumed identically by both pages:
 
-- **Homepage** (`js/main.js:8`) — fetches the full array, iterates every element to build cards
+- **Homepage** (`js/main.js:8`) — fetches the full array, renders one table row per element
 - **Detail page** (`js/details.js:24`) — fetches the same array, finds one element by `slug`
 
 The `slug` field is the stable identifier linking the two pages. Unlike a numeric index, slugs survive array reordering — but renaming a slug breaks any existing `?id=` URLs.
@@ -19,7 +19,7 @@ The `slug` field is the stable identifier linking the two pages. Unlike a numeri
 
 Navigation between pages passes the entry's `slug` as the `?id=` query parameter.
 
-- Card click → `details.html?id=${fw.slug}` (`js/main.js:95`)
+- Tool name link → `details.html?id=${fw.slug}` (`rowHTML()` in `js/main.js`)
 - Next button → `details.html?id=${_nextSlug}` (`js/details.js:186`), where `_nextSlug` is resolved from `allFrameworks[currentIdx + 1].slug`
 - Back button → `window.history.back()` (`js/details.js:190`)
 - Related tab → name-to-slug lookup: `allFrameworks.find(f => f.name.toLowerCase() === relName.toLowerCase())` (`js/details.js:166`)
@@ -28,56 +28,43 @@ The Related tab is the one place where a display name resolves back to a slug. I
 
 ---
 
-## 3. In-Memory Array Search
+## 3. Homepage State, Filtering and Search
 
-Search filters the `allFrameworks` array directly in memory — not the DOM. On every input event, `search_frameworks()` (`js/main.js`) calls:
+`state` in `js/main.js` is the single source for category, status, sort, search, favourites and compare. Every filter change goes through `setFilter(key, value)`, which writes the URL and calls `applyFilters()`.
 
-```
-allFrameworks.filter(fw => fw.name.toLowerCase().includes(input))
-```
-
-Matches are re-rendered as a separate results list; the card grid is hidden (`frameworkGrid.style.display = "none"`). Clearing the input restores the grid and hides the results. Search is name-only — tags, category, and status are not searched.
+- `applyFilters()` re-renders all matching rows, the filter counts and the sort indicators. There is no paging.
+- `matches(fw, skip)` holds all filter rules. `skip` leaves one filter out, so each option can show how many tools it would give.
+- Search covers names and tags and combines with the other filters.
+- URL parameters: `cat`, `status`, `sort`, `q`, `compare`. `readURL()` ignores unknown values.
+- Values from the JSON or the URL go through `escapeHTML()` before reaching `innerHTML`.
 
 ---
 
-## 4. Category → CSS Class Mapping
+## 4. Status Values
 
-Dynamic coloring for the category icon badge uses a consistent sanitization transform applied in both JS and CSS:
+`STATUSES` in `js/main.js` maps `current_status` to its label; its order is the status sort order. Each value has a `.status-<value>` colour in `css/main.css`. Adding a status requires both.
 
-- **JS** (`js/main.js:49`): `primary_category.toLowerCase().replace(/[^a-z0-9]/g, '-')`
-- **CSS** (`css/main.css:238-251`): `.framework__category__bg.web`, `.framework__category__bg.data`, etc.
-
-Adding a new category requires **both**:
-1. A new CSS rule in `css/main.css` after line 251
-2. A corresponding icon PNG in `assets/images/icons/<category>.png`
-
-The same sanitization pattern applies to status badges: `current_status.replace(/[^a-z0-9]/g, '-')` → `badge-{sanitized-status}` (`js/main.js:56`, `css/main.css:358-375`).
+Status is the only thing shown in colour on the homepage. Categories have no colours or icons.
 
 ---
 
 ## 5. CSS Variable Theming
 
-All colors, radii, and shadows are defined as custom properties on `:root` (`css/main.css:9-36`). Components reference variables, not raw values:
+Homepage, audit and legal colours are custom properties on `:root` in `css/main.css`; use the variables, not raw values. `css/details.css` and `css/consent.css` are separate and have their own values.
 
-- `--accent` (#3b82f6) — interactive elements, focus rings, loader ring, scroll buttons
-- `--text-primary` / `--text-secondary` — all text
-- `--shadow-sm/md/lg` — layered elevation system used consistently across cards and buttons
-- `--cat-*` — one variable per framework category, consumed by `.framework__category__bg` rules
-
-Dark mode exists only for the footer (`css/main.css:589-616`, selector `[data-theme="dark"]`). The toggle mechanism is not yet implemented in JS.
+There is no dark mode. Adding one means covering `css/details.css` too, so visitors do not switch theme between pages.
 
 ---
 
-## 6. Card Flip (3D CSS Transform)
+## 6. Homepage Table Layout
 
-The hover flip is pure CSS — no JS involved.
+One `<table>` serves every screen size; only the CSS changes:
 
-- `.cardContainer` sets `perspective: 1000px` (`css/main.css:105`)
-- `.card` uses `transform-style: preserve-3d` and `transition: transform 0.45s ease`
-- `.back` is pre-rotated `rotateY(180deg)` and uses `backface-visibility: hidden`
-- Hover on `.cardContainer` rotates `.card` to `rotateY(180deg)`, revealing the back
+- From 1200px: sidebar filters and the full table
+- 960 to 1199px: select menus replace the sidebar
+- Below 960px: rows become flex blocks, and a sort menu replaces the column headers
 
-Touch devices override this entirely (`css/main.css:126-135`): the hover media query is `(hover: none)`, so `.back` stays hidden and no flip occurs. The card click handler (which navigates to the detail page) fires on touch instead.
+Explicit ARIA roles in the markup keep table semantics when `display` changes. Sortable headers declare their two sort values in `data-sort`; the first click uses the first one.
 
 ---
 
@@ -93,15 +80,15 @@ To add a fourth tab: add a `<span data-tab-value="#tab_4">` and a `<div id="tab_
 
 ---
 
-## 8. Staggered Async Rendering
+## 8. Event Delegation on Rows
 
-Cards are not rendered all at once. After the JSON fetch resolves, `js/main.js:12-16` inserts one card every 150ms using `await new Promise(r => setTimeout(r, 150))`. This creates a perceived progressive load rather than a large DOM insertion. The spinner hides immediately after the fetch, before rendering begins.
+Rows are re-rendered as HTML strings, so row buttons have no listeners of their own. One click listener on `#toolRows` finds the button and reads the tool from the row's `data-slug`. The compare tray works the same way.
 
 ---
 
 ## 9. Loading States
 
-- Homepage: `.spinner` is shown while `data/frameworks.json` loads; `js/main.js` toggles its `visible` class.
+- Homepage: `#tableMessage` shows "Loading tools…", then is hidden. It is reused for load errors and empty results.
 - Detail page: `details.html` starts with a `.loading-text` message inside `#framework-details`, which the first render replaces.
 
 ---
@@ -113,6 +100,6 @@ Every asset reference across all files uses `./`-prefixed relative paths. No abs
 - HTML links/scripts: `./css/main.css`, `./js/main.js`, `./assets/icons/default/icon.png`
 - JS fetches: `./data/frameworks.json`
 - JSON `logo_url` values: `./assets/images/tech/<slug>.png`
-- Fallback in JS: `'./assets/images/placeholder.png'` (`js/main.js:42`, `js/details.js:94`)
+- Fallback in JS: `'./assets/images/placeholder.png'` (`PLACEHOLDER` in `js/main.js`, `js/details.js:94`)
 
 Any new asset or data reference must follow this convention.

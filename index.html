@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="./css/main.css?v=3" />
+    <link rel="stylesheet" href="./css/main.css?v=4" />
     <link rel="stylesheet" href="./css/consent.css" />
     <link rel="icon" href="./assets/icons/default/icon.png" type="image/x-icon">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,44 +27,81 @@
         </div>
 
         <div class="box" role="search">
-          <label for="searchbar" class="sr-only">Search frameworks</label>
+          <label for="searchbar" class="sr-only">Search by name or tag</label>
           <input
             id="searchbar"
             oninput="search_frameworks()"
-            type="text"
-            placeholder="Search frameworks and tools…"
+            type="search"
+            placeholder="Search by name or tag"
+            autocomplete="off"
+            aria-keyshortcuts="/"
           />
+          <kbd class="search-key" aria-hidden="true">/</kbd>
         </div>
         <a class="header-link" href="./audit.html">Stack audit</a>
       </div>
 
-      <div class="toolbar">
-        <div class="toolbar-left">
-          <div class="filter-bar" id="filterBar" role="group" aria-label="Filter by category">
-            <button class="filter-btn active" data-category="all">All</button>
-          </div>
-        </div>
-        <div class="toolbar-right">
-          <span id="toolCount" class="tool-count"></span>
-          <div class="toolbar-divider"></div>
-          <label for="sortSelect" class="sr-only">Sort by</label>
-          <select id="sortSelect" class="sort-select" aria-label="Sort frameworks">
-            <option value="default">Default</option>
-            <option value="az">Name A → Z</option>
-            <option value="za">Name Z → A</option>
-            <option value="year-asc">Oldest first</option>
-            <option value="year-desc">Newest first</option>
-            <option value="status">Status</option>
-          </select>
-        </div>
-      </div>
+      <div class="layout">
+        <aside class="sidebar" aria-label="Filters">
+          <h2 class="filter-title" id="categoryTitle">Category</h2>
+          <div id="categoryList" role="group" aria-labelledby="categoryTitle"></div>
+          <h2 class="filter-title" id="statusTitle">Status</h2>
+          <div id="statusList" role="group" aria-labelledby="statusTitle"></div>
+        </aside>
 
-      <div class="framework-grid" id="framework-grid"></div>
-      <div id="search-results" class="search-results" style="display:none;"></div>
-      <div class="spinner" role="status" aria-label="Loading frameworks"></div>
-      <button id="scrollToTopBtn" aria-label="Scroll to top"><i class="fas fa-chevron-up" aria-hidden="true"></i></button>
-      <button id="scrollToDownBtn" aria-label="Scroll to bottom"><i class="fas fa-chevron-down" aria-hidden="true"></i></button>
+        <main class="content">
+          <div class="content-head">
+            <h1>Software frameworks and tools</h1>
+            <p id="toolCount" class="tool-count" aria-live="polite"></p>
+          </div>
+
+          <div class="menus">
+            <label>Category <select id="categorySelect"></select></label>
+            <label>Status <select id="statusSelect"></select></label>
+            <label class="sort-menu">Sort
+              <select id="sortSelect">
+                <option value="default">Default</option>
+                <option value="az">Name A to Z</option>
+                <option value="za">Name Z to A</option>
+                <option value="status">Status: active first</option>
+                <option value="status-desc">Status: end of life first</option>
+                <option value="year-desc">Newest first</option>
+                <option value="year-asc">Oldest first</option>
+                <option value="updated-desc">Recently updated</option>
+                <option value="updated-asc">Least recently updated</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- Explicit roles keep the table semantics when small screens switch rows to flex. -->
+          <table class="tools" id="toolsTable" role="table" aria-label="Frameworks and tools" hidden>
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col" class="col-name" data-sort="az,za"><button type="button">Name</button></th>
+                <th role="columnheader" scope="col" class="col-category">Category</th>
+                <th role="columnheader" scope="col" class="col-version">Version</th>
+                <th role="columnheader" scope="col" class="col-status" data-sort="status,status-desc"><button type="button">Status</button></th>
+                <th role="columnheader" scope="col" class="col-licence">Licence</th>
+                <th role="columnheader" scope="col" class="col-released" data-sort="year-desc,year-asc"><button type="button">Released</button></th>
+                <th role="columnheader" scope="col" class="col-updated" data-sort="updated-desc,updated-asc"><button type="button">Updated</button></th>
+                <th role="columnheader" scope="col" class="col-actions"><span class="sr-only">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody id="toolRows" role="rowgroup"></tbody>
+          </table>
+
+          <div class="table-message" id="tableMessage" role="status">
+            <p id="tableMessageText">Loading tools…</p>
+            <button type="button" id="clearFilters" class="btn" hidden>Clear filters</button>
+          </div>
+        </main>
+      </div>
     </div>
+
+    <svg hidden aria-hidden="true">
+      <symbol id="icon-star" viewBox="0 0 16 16"><path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-compare" viewBox="0 0 16 16"><path d="M2 3h4.5v10H2zM9.5 3H14v10H9.5z" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+    </svg>
 
     <!-- Comparison tray -->
     <div id="compareTray" class="compare-tray" aria-live="polite" hidden>
@@ -104,8 +141,7 @@
     </footer>
 
     <script src="./js/consent.js"></script>
-    <script src="./js/main.js?v=2"></script>
-    <script src="https://kit.fontawesome.com/919bc986f5.js" crossorigin="anonymous"></script>
+    <script src="./js/main.js?v=3"></script>
 
   </body>
 </html>
