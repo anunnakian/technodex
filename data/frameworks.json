@@ -8299,5 +8299,36 @@
     "github_repo": "spring-projects/spring-integration",
     "maven_artifact": "org.springframework.integration:spring-integration-core",
     "version_updated_at": "2026-12-21"
+  },
+  {
+    "slug": "vidocq",
+    "name": "Vidocq",
+    "primary_category": "Web",
+    "description": "Modular Java 25 runtime for Jakarta EE and MicroProfile. Built on Java Modules and virtual threads, with wiring generated at build time instead of runtime reflection.",
+    "initial_release_year": 2026,
+    "current_status": "active",
+    "latest_stable_version": "0.5.0",
+    "website_or_repo": "https://vidocq.dev",
+    "license": "EPL-2.0 / EUPL-1.2 / GPL-2.0-or-later",
+    "notable_use_cases": [
+      "MicroProfile microservices",
+      "REST APIs",
+      "modular Java applications"
+    ],
+    "related_frameworks": [
+      "Quarkus",
+      "Helidon",
+      "Micronaut"
+    ],
+    "tags": [
+      "jakarta-ee",
+      "microprofile",
+      "java",
+      "cdi"
+    ],
+    "logo_url": "./assets/images/tech/vidocq.png",
+    "github_repo": "vidocq-stack/vidocq",
+    "maven_artifact": "io.vidocq.runtime:vidocq-runtime-bom",
+    "version_updated_at": "2026-12-02"
   }
 ]
