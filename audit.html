@@ -2,13 +2,6 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4BGFNHTLQH"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-4BGFNHTLQH');
-    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Legacy Java stack audit, from €490 | Technodex</title>
     <meta name="description" content="Still running Struts, RichFaces, iBatis or Hystrix? Get a written audit of your outdated dependencies and a prioritised migration plan, from €490." />
@@ -23,6 +16,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./css/main.css?v=3" />
+    <link rel="stylesheet" href="./css/consent.css" />
     <link rel="stylesheet" href="./css/audit.css" />
   </head>
   <body>
@@ -86,10 +80,13 @@
         <div class="footer-links">
           <a class="footer-link" href="./index.html">All tools</a>
           <a class="footer-link" href="mailto:contact@thoth.fr">Contact</a>
+          <a class="footer-link" href="./legal.html">Legal &amp; privacy</a>
+          <button type="button" class="footer-link" data-cookie-settings>Cookie settings</button>
         </div>
       </div>
     </footer>
 
+    <script src="./js/consent.js"></script>
     <script src="./js/audit.js"></script>
   </body>
 </html>

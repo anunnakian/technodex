@@ -21,7 +21,7 @@ Then open `http://localhost:8080`.
 
 All entries live in `data/frameworks.json`. A GitHub Actions workflow refreshes version numbers every Monday.
 
-After adding or renaming an entry, run `python scripts/generate_sitemap.py`.
+After adding or renaming an entry, run `python scripts/generate_files.py`.
 
 ## Contact
 

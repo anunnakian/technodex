@@ -1,4 +1,4 @@
-/* Audit offer page. Loaded after main.css, which supplies variables, header and footer. */
+/* Audit offer and legal pages. Loaded after main.css, which supplies variables, header and footer. */
 .audit {
   max-width: 720px;
   margin: 0 auto;
@@ -6,7 +6,8 @@
   line-height: 1.65;
 }
 
-.audit section + section { margin-top: 48px; }
+.audit section + section,
+.audit h1 + section { margin-top: 48px; }
 
 .audit h1 {
   font-size: clamp(1.8rem, 6vw, 2.6rem);
@@ -47,3 +48,5 @@
 
 .audit-list { padding-left: 22px; }
 .audit-list li + li { margin-top: 10px; }
+
+button.audit-btn { border: none; font: inherit; font-weight: 600; cursor: pointer; }

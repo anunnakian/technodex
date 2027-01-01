@@ -32,7 +32,7 @@ tabs.forEach((tab) => {
 let _nextSlug = null;
 
 // ── Constants ──────────────────────────────────────────────────────────────
-const RAW_JSON = "https://raw.githubusercontent.com/anunnakian/technodex/main/data/frameworks.json";
+const VERSIONS_JSON = "https://raw.githubusercontent.com/anunnakian/technodex/main/data/versions.json";
 
 const SITE_URL = "https://technodex.fr/";
 
@@ -69,8 +69,8 @@ function healthSignal(fw) {
 }
 
 function buildVersionBadgeUrl(slug, name) {
-  const query = `$[?(@.slug=="${slug}")].latest_stable_version`;
-  return `https://img.shields.io/badge/dynamic/json?url=${encodeURIComponent(RAW_JSON)}&query=${encodeURIComponent(query)}&label=${encodeURIComponent(name)}&color=blue&prefix=v`;
+  const query = `$['${slug}']`;
+  return `https://img.shields.io/badge/dynamic/json?url=${encodeURIComponent(VERSIONS_JSON)}&query=${encodeURIComponent(query)}&label=${encodeURIComponent(name)}&color=blue&prefix=v`;
 }
 
 function buildStatusBadgeUrl(status, name) {

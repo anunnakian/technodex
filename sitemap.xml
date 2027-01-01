@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://technodex.fr/</loc></url>
   <url><loc>https://technodex.fr/audit.html</loc></url>
+  <url><loc>https://technodex.fr/legal.html</loc></url>
   <url><loc>https://technodex.fr/details.html?id=spring-mvc</loc></url>
   <url><loc>https://technodex.fr/details.html?id=apache-struts</loc></url>
   <url><loc>https://technodex.fr/details.html?id=apache-struts-2</loc></url>
