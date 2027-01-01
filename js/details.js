@@ -171,7 +171,7 @@ const displayFrameworkDetails = (fw, allFrameworks) => {
          </button>`
       : ""}
     <div class="names">
-      <span class="japaneseName">${primary_category}</span>
+      <span class="category-label">${primary_category}</span>
       <div class="name">${name}</div>
       <span class="status-badge" style="background:${health.bg};color:${health.color}">
         <span class="status-dot${health.pulse ? " pulse" : ""}" style="background:${health.dot}"></span>
@@ -326,7 +326,7 @@ const displayFrameworkDetails = (fw, allFrameworks) => {
     : `<p style="padding:20px 4px;color:#6b7280;font-size:0.875rem;">No related frameworks listed.</p>`;
 
   document.getElementById("tab_3").innerHTML = `
-    <div class="evolution">${relatedHTML}</div>
+    <div class="related-list">${relatedHTML}</div>
   `;
 };
 
@@ -348,7 +348,3 @@ const backButton = () => {
 };
 
 fetchFrameworkDetails();
-
-window.addEventListener("load", function () {
-  document.querySelector("body").classList.add("loaded");
-});

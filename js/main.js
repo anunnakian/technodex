@@ -14,7 +14,7 @@ const NEW_DAYS = 30; // version updated within this many days counts as "new"
 
 // ── DOM refs ───────────────────────────────────────────────────────────────
 const frameworkGrid  = document.getElementById('framework-grid');
-const loader         = document.querySelector('.lds-ring');
+const loader         = document.querySelector('.spinner');
 const resultsEl      = document.getElementById('search-results');
 const filterBar      = document.getElementById('filterBar');
 const sortSelect     = document.getElementById('sortSelect');
@@ -60,10 +60,10 @@ function writeURL() {
 
 // ── Fetch ──────────────────────────────────────────────────────────────────
 async function fetchFrameworks() {
-  loader.classList.add('ring-active');
+  loader.classList.add('visible');
   const res = await fetch('./data/frameworks.json');
   state.all = await res.json();
-  loader.classList.remove('ring-active');
+  loader.classList.remove('visible');
 
   readURL();
   buildFilterBar();

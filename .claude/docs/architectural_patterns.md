@@ -99,14 +99,10 @@ Cards are not rendered all at once. After the JSON fetch resolves, `js/main.js:1
 
 ---
 
-## 9. Two-Phase Page Loader (Details Page Only)
+## 9. Loading States
 
-`details.html` has a full-screen preloader overlay (`details.html:37-42`) that persists until JS adds `.loaded` to `<body>`.
-
-- CSS (`css/details.css:561-661`): defines split-curtain animation and ring spinner, hidden by `.loaded` class transitions
-- JS (`js/details.js:195-197`): `window.addEventListener("load", () => body.classList.add("loaded"))`
-
-The `load` event fires after all resources (including images) finish loading, so the preloader covers any image flash. The homepage has no equivalent — it uses the inline `.lds-ring` spinner instead.
+- Homepage: `.spinner` is shown while `data/frameworks.json` loads; `js/main.js` toggles its `visible` class.
+- Detail page: `details.html` starts with a `.loading-text` message inside `#framework-details`, which the first render replaces.
 
 ---
 
