@@ -144,16 +144,22 @@ function setFilter(key, value) {
   applyFilters();
 }
 
-// Called from the oninput attribute in index.html.
+// Called from the oninput attribute in index.html. The short delay skips redrawing
+// most of the list for the first letters of a word.
+let searchTimer;
 function search_frameworks() {
-  setFilter('search', searchbar.value.toLowerCase().trim());
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    setFilter('search', searchbar.value.toLowerCase().trim());
+  }, 120);
 }
 
 clearFilters.addEventListener('click', () => {
   state.category = 'all';
   state.status = 'all';
+  clearTimeout(searchTimer);
   searchbar.value = '';
-  search_frameworks();
+  setFilter('search', '');
   searchbar.focus();
 });
 

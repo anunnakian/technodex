@@ -304,7 +304,7 @@ body {
 .tools tbody tr:hover td { background: var(--surface); }
 
 .col-category { width: 84px; }
-.col-version  { width: 124px; }
+.col-version  { width: 134px; }
 .col-status   { width: 116px; }
 .col-licence  { width: 112px; }
 .col-released { width: 86px; }

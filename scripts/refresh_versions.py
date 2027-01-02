@@ -22,6 +22,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from collections import Counter
 from datetime import datetime, timezone
 
 DATA_FILE = "data/frameworks.json"
@@ -108,6 +109,45 @@ def from_rubygems(package: str) -> str | None:
     return data.get("version") if data else None
 
 
+TAG_PRERELEASE_RE = re.compile(
+    r"(?i)(snapshot|alpha|beta|preview|nightly|milestone|draft|incubat|tentative"
+    r"|(?<![a-z])((rc|cr|ea|pre|dev|m)[.-]?\d*|[abc]\d+)(?![a-z\d])"
+    r"|-20\d{6}$|\+\d+$)"  # dated snapshots (4.10.0-20250610), build tags (22+30)
+)
+
+
+def _split_tag(tag: str) -> tuple[str, str | None]:
+    """'rel/release-3.4.1' -> ('release', '3.4.1'). The version is None if the
+    tag has no dotted version."""
+    tag = tag.rsplit("/", 1)[-1]
+    m = re.match(r"(.*?)(\d+\.\d+.*)", tag)
+    prefix, version = m.groups() if m else (re.match(r"\D*", tag).group(), None)
+    return re.sub(r"[-_.]?v?$", "", prefix.lower()), version
+
+
+def _tag_key(v: str):
+    """Compare the leading numbers as ints; a bare version beats a suffixed one."""
+    core = re.match(r"[\d.]+", v).group()
+    return [int(p) for p in core.split(".") if p], v == core, v
+
+
+def highest_stable_tag(tags: list[str]) -> str | None:
+    """Return the highest stable version among the repo's main tag series.
+
+    Repos also tag sub-projects and old schemes (wicket-spring-1.0, go's
+    release.r60.3), so prefixes used less than half as often as the most
+    common one are ignored. Returns None if the main series has no dotted
+    versions (REL_16_3, 2026-01-01): better no update than a wrong one.
+    """
+    stable = [_split_tag(t) for t in tags if not TAG_PRERELEASE_RE.search(t)]
+    series = Counter((prefix, v is not None) for prefix, v in stable)
+    top = max(series.values(), default=0)
+    main = {key for key, count in series.items() if count * 2 >= top}
+    versions = [v for prefix, v in stable
+                if v and (prefix, True) in main and (prefix, False) not in main]
+    return max(versions, key=_tag_key, default=None)
+
+
 def from_github(repo: str, token: str) -> str | None:
     headers = {}
     if token:
@@ -116,17 +156,15 @@ def from_github(repo: str, token: str) -> str | None:
     headers["X-GitHub-Api-Version"] = "2022-11-28"
 
     data = fetch_json(f"https://api.github.com/repos/{repo}/releases/latest", headers)
-    if data and "tag_name" in data:
+    if data and "tag_name" in data and not TAG_PRERELEASE_RE.search(data["tag_name"]):
         v = normalise(data["tag_name"])
         if v:
             return v
 
-    tags = fetch_json(f"https://api.github.com/repos/{repo}/tags?per_page=5", headers)
-    if tags and isinstance(tags, list):
-        for tag in tags:
-            v = normalise(tag.get("name", ""))
-            if v:
-                return v
+    # /tags is paginated and not sorted by version; this returns every tag at once.
+    refs = fetch_json(f"https://api.github.com/repos/{repo}/git/matching-refs/tags/", headers)
+    if refs and isinstance(refs, list):
+        return highest_stable_tag([r.get("ref", "").removeprefix("refs/tags/") for r in refs])
     return None
 
 
