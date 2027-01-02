@@ -165,7 +165,8 @@ body {
   font-weight: 600;
 }
 
-#categoryList { margin-bottom: 18px; }
+#categoryList,
+#statusList { margin-bottom: 18px; }
 
 .filter-btn {
   display: flex;
@@ -616,7 +617,9 @@ body.has-tray { padding-bottom: 58px; }
   .compare-tray-inner { gap: 6px; }
   .compare-modal { padding: 12px; }
   .compare-modal-inner { padding: 40px 14px 16px; }
-  .compare-table tr > :first-child { width: 68px; }
+  .compare-table tr > :first-child { width: 74px; padding-right: 2px; }
+  .compare-table tbody th { font-size: 0.72rem; }
+  .compare-table tbody td { padding-right: 2px; }
   /* iOS zooms the page when a focused field has text under 16px. */
   #searchbar, .menus select { font-size: 1rem; }
 }

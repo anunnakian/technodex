@@ -34,6 +34,8 @@ let _nextSlug = null;
 // ── Constants ──────────────────────────────────────────────────────────────
 const VERSIONS_JSON = "https://raw.githubusercontent.com/anunnakian/technodex/main/data/versions.json";
 
+const MIN_ORG_TOOLS = 3; // same value as in main.js
+
 const SITE_URL = "https://technodex.fr/";
 
 const STATUS_META = {
@@ -92,6 +94,22 @@ function updatePageMeta(fw) {
   canonical.rel = "canonical";
   canonical.href = pageUrl(fw.slug);
   document.head.appendChild(canonical);
+}
+
+// ── Organization ───────────────────────────────────────────────────────────
+// Links to the filtered homepage when the organization is listed in its filter.
+function organizationRow({ organization }, allFrameworks) {
+  if (!organization) return "";
+  const count = allFrameworks.filter(f => f.organization === organization).length;
+  const slug = organization.toLowerCase().replace(/[^a-z0-9]/g, "-"); // as slugify() in main.js
+  const value = count >= MIN_ORG_TOOLS
+    ? `<a href="./index.html?org=${slug}" class="about-link">${organization} (${count} tools)</a>`
+    : `<span class="about-value">${organization}</span>`;
+  return `
+      <div class="about-row">
+        <span class="about-label">Organization</span>
+        ${value}
+      </div>`;
 }
 
 // ── Audit offer (outdated tools only) ──────────────────────────────────────
@@ -256,6 +274,7 @@ const displayFrameworkDetails = (fw, allFrameworks) => {
         <span class="about-label">Category</span>
         <span class="about-value">${primary_category}</span>
       </div>
+      ${organizationRow(fw, allFrameworks)}
       ${tagPills
         ? `<div class="about-row">
              <span class="about-label">Tags</span>

@@ -45,6 +45,7 @@ Each entry in `data/frameworks.json` (`data/frameworks.json:1`):
 | `slug` | string | URL-safe identifier; used as `?id=` param |
 | `name` | string | Display name |
 | `primary_category` | string | Homepage filter; new values appear in the filter list automatically |
+| `organization` | string (optional) | Foundation or company that runs the tool today, by its usual short name (`Apache`, `CNCF`). Subsidiaries with their own brand keep it (`HashiCorp`, `GitHub`). Omit for independent projects. Homepage filter lists those with 3+ tools |
 | `current_status` | string | `active` / `deprecated` / `maintenance-only` |
 | `logo_url` | string\|null | Relative path or null for placeholder |
 | `tags` | string[] | Searchable keywords |
@@ -72,7 +73,7 @@ Navigate to `http://localhost:8080`.
 1. Add an object to `data/frameworks.json` with a unique `slug`
 2. Place the logo at `assets/images/tech/<slug>.png` (148×148px PNG preferred)
 3. `logo_url` must be `"./assets/images/tech/<slug>.png"` or `null` for placeholder
-4. Reuse an existing `primary_category` where one fits
+4. Reuse an existing `primary_category` where one fits, and spell `organization` exactly as in other entries
 5. Run `python scripts/generate_files.py` to update the sitemap and badge versions
 
 To bulk-fetch logos: edit `scripts/framework.json` and run `python scripts/fetch_logos.py` from the repo root.

@@ -30,12 +30,13 @@ The Related tab is the one place where a display name resolves back to a slug. I
 
 ## 3. Homepage State, Filtering and Search
 
-`state` in `js/main.js` is the single source for category, status, sort, search, favourites and compare. Every filter change goes through `setFilter(key, value)`, which writes the URL and calls `applyFilters()`.
+`state` in `js/main.js` is the single source for category, status, organization, sort, search, favourites and compare. Every filter change goes through `setFilter(key, value)`, which writes the URL and calls `applyFilters()`.
 
 - `applyFilters()` re-renders all matching rows, the filter counts and the sort indicators. There is no paging.
 - `matches(fw, skip)` holds all filter rules. `skip` leaves one filter out, so each option can show how many tools it would give.
-- Search covers names and tags and combines with the other filters.
-- URL parameters: `cat`, `status`, `sort`, `q`, `compare`. `readURL()` ignores unknown values.
+- The organization filter lists only organizations with at least `MIN_ORG_TOOLS` tools. `js/details.js` repeats that value and the slug rule to build its `?org=` link; change both together.
+- Search covers names, tags and organizations and combines with the other filters.
+- URL parameters: `cat`, `status`, `org`, `sort`, `q`, `compare`. `readURL()` ignores unknown values.
 - Values from the JSON or the URL go through `escapeHTML()` before reaching `innerHTML`.
 
 ---

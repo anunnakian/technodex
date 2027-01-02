@@ -3,6 +3,7 @@ const state = {
   all: [],           // raw data from JSON
   category: 'all',
   status: 'all',
+  organization: 'all',
   sort: 'default',
   search: '',
   favorites: readFavorites(),
@@ -10,6 +11,7 @@ const state = {
 };
 
 const MAX_COMPARE = 3;
+const MIN_ORG_TOOLS = 3; // smaller organizations are left out of the filter; same value in details.js
 const PLACEHOLDER = './assets/images/placeholder.png';
 
 // In display order, which is also the order used when sorting by status.
@@ -23,8 +25,10 @@ const STATUSES = {
 const searchbar       = document.getElementById('searchbar');
 const categoryList    = document.getElementById('categoryList');
 const statusList      = document.getElementById('statusList');
+const organizationList = document.getElementById('organizationList');
 const categorySelect  = document.getElementById('categorySelect');
 const statusSelect    = document.getElementById('statusSelect');
+const organizationSelect = document.getElementById('organizationSelect');
 const sortSelect      = document.getElementById('sortSelect');
 const toolCount       = document.getElementById('toolCount');
 const toolsTable      = document.getElementById('toolsTable');
@@ -45,8 +49,27 @@ function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 }
 
+function slugify(text) {
+  return text.toLowerCase().replace(/[^a-z0-9]/g, '-');
+}
+
 function categorySlug(fw) {
-  return fw.primary_category.toLowerCase().replace(/[^a-z0-9]/g, '-');
+  return slugify(fw.primary_category);
+}
+
+function organizationSlug(fw) {
+  return slugify(fw.organization || '');
+}
+
+// [slug, name] of each organization with enough tools to be worth a filter.
+function filterOrganizations() {
+  const counts = new Map();
+  state.all.forEach(({ organization: org }) => {
+    if (org) counts.set(org, (counts.get(org) || 0) + 1);
+  });
+  return [...counts]
+    .filter(([, count]) => count >= MIN_ORG_TOOLS)
+    .map(([org]) => [slugify(org), org]);
 }
 
 function statusLabel(fw) {
@@ -71,8 +94,10 @@ function readURL() {
   const cat = p.get('cat');
   const sort = p.get('sort');
   const status = p.get('status');
+  const org = p.get('org');
   if (state.all.some(fw => categorySlug(fw) === cat)) state.category = cat;
   if (Object.hasOwn(STATUSES, status)) state.status = status;
+  if (filterOrganizations().some(([slug]) => slug === org)) state.organization = org;
   if ([...sortSelect.options].some(o => o.value === sort)) state.sort = sort;
   state.search = (p.get('q') || '').toLowerCase().trim();
   state.compare = [...new Set((p.get('compare') || '').split(','))]
@@ -84,6 +109,7 @@ function writeURL() {
   const p = new URLSearchParams();
   if (state.category !== 'all')     p.set('cat',     state.category);
   if (state.status   !== 'all')     p.set('status',  state.status);
+  if (state.organization !== 'all') p.set('org',  state.organization);
   if (state.sort     !== 'default') p.set('sort',    state.sort);
   if (state.search)                 p.set('q',       state.search);
   if (state.compare.length)         p.set('compare', state.compare.join(','));
@@ -115,8 +141,10 @@ async function fetchFrameworks() {
 function matches(fw, skip) {
   if (skip !== 'category' && state.category !== 'all' && categorySlug(fw) !== state.category) return false;
   if (skip !== 'status' && state.status !== 'all' && fw.current_status !== state.status) return false;
+  if (skip !== 'organization' && state.organization !== 'all' && organizationSlug(fw) !== state.organization) return false;
   return !state.search ||
     fw.name.toLowerCase().includes(state.search) ||
+    (fw.organization || '').toLowerCase().includes(state.search) ||
     (fw.tags || []).some(t => t.toLowerCase().includes(state.search));
 }
 
@@ -157,6 +185,7 @@ function search_frameworks() {
 clearFilters.addEventListener('click', () => {
   state.category = 'all';
   state.status = 'all';
+  state.organization = 'all';
   clearTimeout(searchTimer);
   searchbar.value = '';
   setFilter('search', '');
@@ -166,9 +195,10 @@ clearFilters.addEventListener('click', () => {
 // ── Filter lists (sidebar) and menus (small screens) ───────────────────────
 function renderFilters() {
   const categories = new Map(state.all.map(fw => [categorySlug(fw), fw.primary_category]));
-  const sorted = [...categories].sort((a, b) => a[1].localeCompare(b[1]));
-  renderFilter('category', sorted, categorySlug, categoryList, categorySelect);
+  const byLabel = (a, b) => a[1].localeCompare(b[1]);
+  renderFilter('category', [...categories].sort(byLabel), categorySlug, categoryList, categorySelect);
   renderFilter('status', Object.entries(STATUSES), fw => fw.current_status, statusList, statusSelect);
+  renderFilter('organization', filterOrganizations().sort(byLabel), organizationSlug, organizationList, organizationSelect);
 }
 
 function renderFilter(key, options, valueOf, list, select) {
@@ -361,6 +391,7 @@ function openCompareModal() {
 
   const rows = [
     ['Category', fw => fw.primary_category],
+    ['Organization', fw => fw.organization || '–'],
     ['Status',   statusLabel],
     ['Released', fw => fw.initial_release_year || '–'],
     ['Version',  fw => fw.latest_stable_version || '–'],
