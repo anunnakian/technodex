@@ -341,7 +341,7 @@
       "lightweight",
       "rest"
     ],
-    "logo_url": "./assets/images/tech/spark.png",
+    "logo_url": "./assets/images/tech/spark-java.png",
     "github_repo": "perwendel/spark",
     "version_updated_at": "2026-05-18"
   },
@@ -853,7 +853,7 @@
       "cdi",
       "di"
     ],
-    "logo_url": "./assets/images/placeholder.png",
+    "logo_url": "./assets/images/tech/weld.png",
     "github_repo": "weld/core",
     "version_updated_at": "2026-12-15"
   },
@@ -877,7 +877,7 @@
       "ioc",
       "lightweight"
     ],
-    "logo_url": "./assets/images/placeholder.png",
+    "logo_url": "./assets/images/tech/picocontainer.png",
     "github_repo": "picocontainer/picocontainer"
   },
   {
@@ -921,7 +921,7 @@
     "tags": [
       "ioc"
     ],
-    "logo_url": "./assets/images/placeholder.png",
+    "logo_url": "./assets/images/tech/seasar2.png",
     "github_repo": "seasarorg/seasar2",
     "version_updated_at": "2026-05-18"
   },
@@ -972,7 +972,7 @@
       "sql",
       "mapper"
     ],
-    "logo_url": "./assets/images/placeholder.png",
+    "logo_url": "./assets/images/tech/mybatis.png",
     "github_repo": "mybatis/mybatis-3",
     "maven_artifact": "org.mybatis:mybatis",
     "version_updated_at": "2026-11-28"
@@ -1023,7 +1023,7 @@
     "tags": [
       "jpa"
     ],
-    "logo_url": "./assets/images/placeholder.png",
+    "logo_url": "./assets/images/tech/apache-openjpa.png",
     "github_repo": "apache/openjpa",
     "version_updated_at": "2026-12-30",
     "maven_artifact": "org.apache.openjpa:openjpa"
@@ -1046,7 +1046,7 @@
     "tags": [
       "orm"
     ],
-    "logo_url": "./assets/images/placeholder.png",
+    "logo_url": "./assets/images/tech/apache-cayenne.png",
     "github_repo": "apache/cayenne",
     "version_updated_at": "2025-11-19"
   },
@@ -1069,7 +1069,7 @@
       "jpa",
       "nosql"
     ],
-    "logo_url": "./assets/images/placeholder.png",
+    "logo_url": "./assets/images/tech/datanucleus.png",
     "github_repo": "datanucleus/datanucleus-core",
     "version_updated_at": "2026-05-18"
   },
@@ -1091,7 +1091,7 @@
       "sql",
       "dsl"
     ],
-    "logo_url": "./assets/images/placeholder.png",
+    "logo_url": "./assets/images/tech/jooq.png",
     "github_repo": "jOOQ/jOOQ",
     "maven_artifact": "org.jooq:jooq",
     "version_updated_at": "2026-11-28"
@@ -1115,7 +1115,7 @@
       "orm",
       "codegen"
     ],
-    "logo_url": "./assets/images/placeholder.png",
+    "logo_url": "./assets/images/tech/apache-torque.png",
     "github_repo": "apache/db-torque"
   },
   {
@@ -1157,7 +1157,7 @@
       "mongodb",
       "odm"
     ],
-    "logo_url": "./assets/images/placeholder.png",
+    "logo_url": "./assets/images/tech/morphia.png",
     "github_repo": "MorphiaOrg/morphia",
     "maven_artifact": "dev.morphia.morphia:morphia-core",
     "version_updated_at": "2026-11-28"
@@ -1252,7 +1252,7 @@
       "reactive",
       "streams"
     ],
-    "logo_url": "./assets/images/tech/project-reactor.svg",
+    "logo_url": "./assets/images/tech/project-reactor.png",
     "github_repo": "reactor/reactor-core",
     "maven_artifact": "io.projectreactor:reactor-core",
     "version_updated_at": "2026-12-21"
@@ -1304,7 +1304,7 @@
       "reactive",
       "event‑loop"
     ],
-    "logo_url": "./assets/images/placeholder.png",
+    "logo_url": "./assets/images/tech/eclipse-vertx.svg",
     "github_repo": "eclipse-vertx/vert.x",
     "maven_artifact": "io.vertx:vertx-core",
     "version_updated_at": "2026-12-21"
@@ -1331,7 +1331,7 @@
       "actors",
       "concurrency"
     ],
-    "logo_url": "./assets/images/placeholder.png",
+    "logo_url": "./assets/images/tech/akka.svg",
     "github_repo": "akka/akka",
     "version_updated_at": "2026-12-21"
   },
@@ -1356,7 +1356,7 @@
       "streams",
       "reactive"
     ],
-    "logo_url": "./assets/images/placeholder.png",
+    "logo_url": "./assets/images/tech/akka-streams.svg",
     "github_repo": "akka/akka",
     "version_updated_at": "2026-12-21"
   },
@@ -1382,7 +1382,7 @@
       "microservice",
       "reactive"
     ],
-    "logo_url": "./assets/images/placeholder.png",
+    "logo_url": "./assets/images/tech/lagom.png",
     "github_repo": "lagom/lagom",
     "version_updated_at": "2026-05-18"
   },
@@ -1406,7 +1406,7 @@
       "nio",
       "network"
     ],
-    "logo_url": "./assets/images/tech/netty.svg",
+    "logo_url": "./assets/images/tech/netty.png",
     "github_repo": "netty/netty",
     "maven_artifact": "io.netty:netty-all",
     "version_updated_at": "2026-12-15"
@@ -1431,7 +1431,7 @@
     "tags": [
       "reactive"
     ],
-    "logo_url": "./assets/images/placeholder.png",
+    "logo_url": "./assets/images/tech/mutiny.png",
     "github_repo": "smallrye/smallrye-mutiny",
     "version_updated_at": "2026-11-30"
   },
@@ -1501,7 +1501,7 @@
     "tags": [
       "security"
     ],
-    "logo_url": "./assets/images/tech/apache-shiro.svg",
+    "logo_url": "./assets/images/tech/apache-shiro.png",
     "github_repo": "apache/shiro",
     "maven_artifact": "org.apache.shiro:shiro-core",
     "version_updated_at": "2026-11-28"
@@ -1548,7 +1548,7 @@
       "security",
       "sso"
     ],
-    "logo_url": "./assets/images/placeholder.png",
+    "logo_url": "./assets/images/tech/pac4j.png",
     "github_repo": "pac4j/pac4j",
     "version_updated_at": "2026-12-09",
     "maven_artifact": "org.pac4j:pac4j-core"
@@ -1613,7 +1613,7 @@
       "mobile",
       "cross‑platform"
     ],
-    "logo_url": "./assets/images/placeholder.png",
+    "logo_url": "./assets/images/tech/codename-one.png",
     "github_repo": "codenameone/CodenameOne",
     "version_updated_at": "2026-12-28"
   },
@@ -1635,7 +1635,7 @@
       "ios",
       "aot"
     ],
-    "logo_url": "./assets/images/placeholder.png",
+    "logo_url": "./assets/images/tech/robovm.png",
     "github_repo": "MobiDevelop/robovm",
     "version_updated_at": "2026-12-15"
   },
@@ -1659,7 +1659,7 @@
       "mobile",
       "javafx"
     ],
-    "logo_url": "./assets/images/placeholder.png",
+    "logo_url": "./assets/images/tech/gluon-mobile.png",
     "github_repo": "gluonhq/mobile"
   },
   {
@@ -1726,7 +1726,7 @@
       "game",
       "opengl"
     ],
-    "logo_url": "./assets/images/tech/libgdx.svg",
+    "logo_url": "./assets/images/tech/libgdx.png",
     "github_repo": "libgdx/libgdx",
     "version_updated_at": "2026-06-08"
   },
@@ -1749,7 +1749,7 @@
       "game",
       "3d"
     ],
-    "logo_url": "./assets/images/placeholder.png",
+    "logo_url": "./assets/images/tech/jmonkeyengine.png",
     "github_repo": "jMonkeyEngine/jmonkeyengine",
     "version_updated_at": "2026-12-07"
   },
@@ -1774,7 +1774,7 @@
       "opengl",
       "vulkan"
     ],
-    "logo_url": "./assets/images/placeholder.png",
+    "logo_url": "./assets/images/tech/lwjgl.png",
     "github_repo": "LWJGL/lwjgl3",
     "version_updated_at": "2026-08-24"
   },
@@ -1940,7 +1940,7 @@
     "tags": [
       "build"
     ],
-    "logo_url": "./assets/images/tech/apache-ant.svg",
+    "logo_url": "./assets/images/tech/apache-ant.png",
     "github_repo": "apache/ant",
     "version_updated_at": "2026-09-07"
   },
@@ -2013,7 +2013,7 @@
     "tags": [
       "build"
     ],
-    "logo_url": "./assets/images/placeholder.png",
+    "logo_url": "./assets/images/tech/buck.svg",
     "github_repo": "facebook/buck",
     "version_updated_at": "2022-05-05"
   },
@@ -2037,7 +2037,7 @@
       "build",
       "monorepo"
     ],
-    "logo_url": "./assets/images/placeholder.png",
+    "logo_url": "./assets/images/tech/pants.svg",
     "github_repo": "pantsbuild/pants",
     "version_updated_at": "2026-12-21"
   },
@@ -2061,7 +2061,7 @@
     "tags": [
       "dependency"
     ],
-    "logo_url": "./assets/images/tech/apache-ivy.svg",
+    "logo_url": "./assets/images/tech/apache-ivy.png",
     "github_repo": "apache/ant-ivy",
     "version_updated_at": "2026-07-20"
   },
@@ -2086,7 +2086,7 @@
       "build",
       "ruby"
     ],
-    "logo_url": "./assets/images/placeholder.png",
+    "logo_url": "./assets/images/tech/buildr.png",
     "github_repo": "apache/buildr",
     "version_updated_at": "2026-05-18"
   },
@@ -2133,7 +2133,7 @@
     "tags": [
       "testing"
     ],
-    "logo_url": "./assets/images/placeholder.png",
+    "logo_url": "./assets/images/tech/testng.png",
     "github_repo": "cbeust/testng",
     "maven_artifact": "org.testng:testng",
     "version_updated_at": "2026-12-28"
@@ -2158,7 +2158,7 @@
       "bdd",
       "testing"
     ],
-    "logo_url": "./assets/images/placeholder.png",
+    "logo_url": "./assets/images/tech/spock.svg",
     "github_repo": "spockframework/spock",
     "maven_artifact": "org.spockframework:spock-core",
     "version_updated_at": "2026-11-28"
@@ -2181,7 +2181,7 @@
       "mocking",
       "testing"
     ],
-    "logo_url": "./assets/images/tech/mockito.svg",
+    "logo_url": "./assets/images/tech/mockito.png",
     "github_repo": "mockito/mockito",
     "maven_artifact": "org.mockito:mockito-core",
     "version_updated_at": "2026-11-28"
@@ -2206,7 +2206,7 @@
     "tags": [
       "mocking"
     ],
-    "logo_url": "./assets/images/placeholder.png",
+    "logo_url": "./assets/images/tech/easymock.png",
     "github_repo": "easymock/easymock",
     "version_updated_at": "2026-08-24"
   },
@@ -2231,7 +2231,7 @@
       "mocking",
       "bytecode"
     ],
-    "logo_url": "./assets/images/placeholder.png",
+    "logo_url": "./assets/images/tech/powermock.png",
     "github_repo": "powermock/powermock"
   },
   {
@@ -2251,7 +2251,7 @@
     "tags": [
       "mocking"
     ],
-    "logo_url": "./assets/images/placeholder.png",
+    "logo_url": "./assets/images/tech/jmockit.png",
     "github_repo": "jmockit/jmockit1"
   },
   {
@@ -2272,7 +2272,7 @@
       "integration",
       "testing"
     ],
-    "logo_url": "./assets/images/placeholder.png",
+    "logo_url": "./assets/images/tech/arquillian.png",
     "github_repo": "arquillian/arquillian-core",
     "version_updated_at": "2026-05-20"
   },
@@ -2319,7 +2319,7 @@
       "bdd",
       "reporting"
     ],
-    "logo_url": "./assets/images/placeholder.png",
+    "logo_url": "./assets/images/tech/serenity-bdd.png",
     "github_repo": "serenity-bdd/serenity-core",
     "version_updated_at": "2026-05-18"
   },
@@ -2369,7 +2369,7 @@
       "orchestration",
       "iac"
     ],
-    "logo_url": "./assets/images/tech/apache-brooklyn.svg",
+    "logo_url": "./assets/images/tech/apache-brooklyn.png",
     "github_repo": "apache/brooklyn"
   },
   {
@@ -2392,7 +2392,7 @@
     "tags": [
       "circuit‑breaker"
     ],
-    "logo_url": "./assets/images/tech/netflix-hystrix.svg",
+    "logo_url": "./assets/images/tech/netflix-hystrix.png",
     "github_repo": "Netflix/Hystrix"
   },
   {
@@ -2466,7 +2466,7 @@
     "tags": [
       "esb"
     ],
-    "logo_url": "./assets/images/tech/wso2-esb.svg",
+    "logo_url": "./assets/images/tech/wso2-esb.png",
     "github_repo": "wso2/micro-integrator",
     "version_updated_at": "2026-10-19"
   },
@@ -2542,7 +2542,7 @@
       "modularity",
       "runtime"
     ],
-    "logo_url": "./assets/images/tech/osgi.svg"
+    "logo_url": "./assets/images/tech/osgi.png"
   },
   {
     "slug": "apache-karaf",
@@ -2566,7 +2566,7 @@
       "container",
       "osgi"
     ],
-    "logo_url": "./assets/images/tech/apache-karaf.svg",
+    "logo_url": "./assets/images/tech/apache-karaf.png",
     "github_repo": "apache/karaf",
     "version_updated_at": "2026-12-28"
   },
@@ -2615,7 +2615,7 @@
     "tags": [
       "streaming"
     ],
-    "logo_url": "./assets/images/tech/apache-storm.svg",
+    "logo_url": "./assets/images/tech/apache-storm.png",
     "github_repo": "apache/storm",
     "maven_artifact": "org.apache.storm:storm-core",
     "version_updated_at": "2026-11-28"
@@ -3188,7 +3188,7 @@
       "asgi",
       "async"
     ],
-    "logo_url": "./assets/images/placeholder.png",
+    "logo_url": "./assets/images/tech/starlette.svg",
     "github_repo": "encode/starlette",
     "pypi_package": "starlette",
     "version_updated_at": "2026-12-21"
@@ -4237,7 +4237,7 @@
       "database",
       "associations"
     ],
-    "logo_url": "./assets/images/tech/gorm.svg",
+    "logo_url": "./assets/images/tech/gorm.png",
     "github_repo": "go-gorm/gorm",
     "version_updated_at": "2026-06-29"
   },
@@ -4296,7 +4296,7 @@
       "protobuf",
       "streaming"
     ],
-    "logo_url": "./assets/images/placeholder.png",
+    "logo_url": "./assets/images/tech/grpc.png",
     "github_repo": "grpc/grpc-java",
     "maven_artifact": "io.grpc:grpc-core",
     "version_updated_at": "2026-11-28"
@@ -5901,7 +5901,7 @@
       "acid",
       "big-data"
     ],
-    "logo_url": "./assets/images/tech/apache-iceberg.svg",
+    "logo_url": "./assets/images/tech/apache-iceberg.png",
     "github_repo": "apache/iceberg",
     "version_updated_at": "2026-10-05"
   },
@@ -6298,7 +6298,7 @@
       "rest",
       "jetty"
     ],
-    "logo_url": "./assets/images/tech/javalin.svg",
+    "logo_url": "./assets/images/tech/javalin.png",
     "github_repo": "javalin/javalin",
     "maven_artifact": "io.javalin:javalin",
     "version_updated_at": "2026-11-22"
@@ -6330,7 +6330,7 @@
       "jakarta-ee",
       "reference-implementation"
     ],
-    "logo_url": "./assets/images/tech/jersey.svg",
+    "logo_url": "./assets/images/tech/jersey.png",
     "github_repo": "eclipse-ee4j/jersey",
     "maven_artifact": "org.glassfish.jersey.core:jersey-server",
     "version_updated_at": "2026-10-01"
@@ -6779,7 +6779,7 @@
       "xaml",
       "mobile"
     ],
-    "logo_url": "./assets/images/tech/dotnet-maui.svg",
+    "logo_url": "./assets/images/tech/dotnet-maui.png",
     "github_repo": "dotnet/maui",
     "version_updated_at": "2026-12-15"
   },
@@ -6841,7 +6841,7 @@
       "webgl",
       "browser-games"
     ],
-    "logo_url": "./assets/images/placeholder.png",
+    "logo_url": "./assets/images/tech/phaser.png",
     "github_repo": "phaserjs/phaser",
     "npm_package": "phaser",
     "version_updated_at": "2026-12-15"
@@ -6935,7 +6935,7 @@
       "python",
       "indexing"
     ],
-    "logo_url": "./assets/images/placeholder.png",
+    "logo_url": "./assets/images/tech/llamaindex.png",
     "github_repo": "run-llama/llama_index",
     "pypi_package": "llama-index",
     "version_updated_at": "2026-11-13"
@@ -7189,7 +7189,7 @@
       "ml",
       "distributed"
     ],
-    "logo_url": "./assets/images/placeholder.png",
+    "logo_url": "./assets/images/tech/xgboost.png",
     "github_repo": "dmlc/xgboost",
     "pypi_package": "xgboost",
     "version_updated_at": "2026-12-28"
@@ -8014,7 +8014,7 @@
       "fault-tolerance",
       "java"
     ],
-    "logo_url": "./assets/images/tech/resilience4j.svg",
+    "logo_url": "./assets/images/tech/resilience4j.png",
     "github_repo": "resilience4j/resilience4j",
     "maven_artifact": "io.github.resilience4j:resilience4j-core",
     "version_updated_at": "2026-03-14"
@@ -8397,7 +8397,7 @@
       "scala",
       "fork"
     ],
-    "logo_url": "./assets/images/tech/apache-pekko.svg",
+    "logo_url": "./assets/images/tech/apache-pekko.png",
     "github_repo": "apache/pekko",
     "maven_artifact": "org.apache.pekko:pekko-actor_3",
     "version_updated_at": "2026-12-28"
@@ -8428,7 +8428,7 @@
       "multiplatform",
       "dsl"
     ],
-    "logo_url": "./assets/images/tech/koin.svg",
+    "logo_url": "./assets/images/tech/koin.png",
     "github_repo": "InsertKoinIO/koin",
     "maven_artifact": "io.insert-koin:koin-core",
     "version_updated_at": "2026-06-15"
